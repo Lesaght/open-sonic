@@ -2,17 +2,33 @@
 
 # 🌀 SoniCPort
 
-### Sonic the Hedgehog (Sonic 1) — игровой порт на C и SDL2
+### Sonic the Hedgehog · классический Sonic 1 на современных платформах
 
-[![Release](https://img.shields.io/github/v/release/Lesaght/open-sonic?style=for-the-badge&logo=github&label=release)](https://github.com/Lesaght/open-sonic/releases)
-[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20iOS%20%7C%20Android-2675BF?style=for-the-badge)](#-поддерживаемые-платформы)
-[![Telegram](https://img.shields.io/badge/Full%20builds-Telegram-2AABEE?style=for-the-badge&logo=telegram)](https://t.me/sonic28/107)
+<p>
+  <a href="https://github.com/Lesaght/open-sonic/releases"><img src="https://img.shields.io/github/v/release/Lesaght/open-sonic?style=flat-square&logo=github&label=Latest%20release" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/language-C-555555?style=flat-square&logo=c" alt="C">
+  <img src="https://img.shields.io/badge/graphics-SDL2-1f6feb?style=flat-square" alt="SDL2">
+  <img src="https://img.shields.io/badge/build-CMake-064F8C?style=flat-square&logo=cmake" alt="CMake">
+  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20iOS%20%7C%20Android-2ea44f?style=flat-square" alt="Platforms">
+</p>
 
-**Классический Sonic the Hedgehog — на компьютере и мобильных устройствах.**
+**Беги, прыгай и исследуй знакомые уровни — теперь на компьютере и мобильных устройствах.**
 
-[Скачать](https://github.com/Lesaght/open-sonic/releases) · [Возможности](#-возможности) · [Сборка](#-сборка-из-исходников) · [Сообщить о проблеме](https://github.com/Lesaght/open-sonic/issues)
+[⬇ Скачать игру](https://github.com/Lesaght/open-sonic/releases) · [✨ Возможности](#-возможности) · [🔧 Сборка](#-сборка-из-исходников) · [🐛 Сообщить об ошибке](https://github.com/Lesaght/open-sonic/issues)
 
 </div>
+
+<table>
+<tr>
+<td align="center" width="25%"><strong>🌍 Языки</strong><br>Русский / English</td>
+<td align="center" width="25%"><strong>💾 Сохранения</strong><br>3 слота + автосохранение</td>
+<td align="center" width="25%"><strong>🎵 Звук</strong><br>MP3 + WAV</td>
+<td align="center" width="25%"><strong>📱 Платформы</strong><br>Desktop + Mobile</td>
+</tr>
+</table>
+
+> **В двух словах:** SoniCPort — неофициальный порт Sonic 1 на C и SDL2. Исходный код, игровые ресурсы и инструкции по сборке находятся в этом репозитории.
+
 
 ---
 
