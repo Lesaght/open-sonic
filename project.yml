@@ -1,0 +1,131 @@
+name: SoniCPort
+
+options:
+  bundleIdPrefix: hk.GameHub
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    ENABLE_BITCODE: NO
+    CLANG_ENABLE_MODULES: NO
+
+targets:
+  SoniCPort:
+    type: application
+    platform: iOS
+    sources:
+      - path: src
+        excludes:
+          - "GM_SSRG.c"
+          - "GM_SSRG.h"
+          - "DevConsoleClient.c"
+          - "Resource/**"
+          - "**/*.inc"
+          # Unused SMPS (Mega Drive FM) driver: this port plays MP3s instead.
+          - "Backend/SDL2/SMPS/**"
+      # mpg123 is compiled straight into the app: a generic C build with no
+      # architecture-specific assembly or SIMD variants (those are x86 /
+      # Altivec / NEON only and do not assemble for arm64 iOS).
+      - path: android/app/jni/mpg123/libmpg123
+        excludes:
+          - "*.S"
+          - "*.h"
+          - "*.am"
+          - "dct64_altivec.c"
+          - "dct64_i386.c"
+          - "dct64_i486.c"
+          - "synth_8bit.c"
+          - "synth_s32.c"
+          - "synth_real.c"
+          - "synth_altivec.c"
+          - "synth_i486.c"
+          - "getcpuflags_arm.c"
+          - "calctables.c"
+          - "testcpu.c"
+      - path: android/app/jni/mpg123/compat/compat.c
+      - path: android/app/jni/mpg123/compat/compat_str.c
+      - path: ios/resources/AppIcon.png
+        buildPhase: resources
+      - path: audio_source
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: hk.GameHub.SoniCPort
+        PRODUCT_NAME: SoniCPort
+        INFOPLIST_FILE: ios/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: 9Z4MPTMZNP
+        TARGETED_DEVICE_FAMILY: "1,2"
+        HEADER_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(SRCROOT)/src"
+          - "$(SRCROOT)/src/Resource"
+          - "$(SRCROOT)/lib/SDL/include"
+          - "$(SRCROOT)/ios/config"
+          - "$(SRCROOT)/android/app/jni/mpg123/include"
+          - "$(SRCROOT)/android/app/jni/mpg123"
+          - "$(SRCROOT)/android/app/jni/mpg123/libmpg123"
+          - "$(SRCROOT)/android/app/jni/mpg123/common"
+          - "$(SRCROOT)/android/app/jni/mpg123/compat"
+        LIBRARY_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(SRCROOT)/build-ios/xcode-sdl/$(PLATFORM_NAME)"
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-lSDL2"
+          - "-liconv"
+          - "-lz"
+        GCC_PREPROCESSOR_DEFINITIONS:
+          - "$(inherited)"
+          - "SCP_REV01=1"
+          - "SCP_BACKEND_SDL2=1"
+          - "SCP_LIL_ENDIAN=1"
+          - "HAVE_CONFIG_H=1"
+          - "OPT_GENERIC=1"
+          - "REAL_IS_FLOAT=1"
+        GCC_C_LANGUAGE_STANDARD: c99
+        CLANG_WARN_DOCUMENTATION_COMMENTS: NO
+        GCC_WARN_ABOUT_RETURN_TYPE: NO
+    dependencies:
+      - sdk: UIKit.framework
+      - sdk: Foundation.framework
+      - sdk: CoreFoundation.framework
+      - sdk: CoreGraphics.framework
+      - sdk: QuartzCore.framework
+      - sdk: Metal.framework
+      - sdk: OpenGLES.framework
+      - sdk: CoreVideo.framework
+      - sdk: CoreAudio.framework
+      - sdk: AudioToolbox.framework
+      - sdk: AVFoundation.framework
+      - sdk: GameController.framework
+      - sdk: CoreMotion.framework
+      - sdk: CoreHaptics.framework
+      - sdk: CoreBluetooth.framework
+    preBuildScripts:
+      - name: Build SDL2 static library
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          OUT="$SRCROOT/build-ios/xcode-sdl/${PLATFORM_NAME}"
+          if [ -f "$OUT/libSDL2.a" ] && xcrun lipo "$OUT/libSDL2.a" -verify_arch $ARCHS; then
+            exit 0
+          fi
+          mkdir -p "$OUT"
+          echo "Building SDL2 for ${PLATFORM_NAME}..."
+          xcodebuild -project "$SRCROOT/lib/SDL/Xcode/SDL/SDL.xcodeproj" \
+            -target "Static Library-iOS" -configuration Release \
+            -sdk "$PLATFORM_NAME" IPHONEOS_DEPLOYMENT_TARGET=17.0 \
+            ARCHS="$ARCHS" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO \
+            SYMROOT="$OUT/build" build
+          FOUND="$OUT/build/Release-$PLATFORM_NAME/libSDL2.a"
+          if [ ! -f "$FOUND" ]; then
+            echo "error: libSDL2.a not found after building SDL2" >&2
+            exit 1
+          fi
+          cp "$FOUND" "$OUT/libSDL2.a"

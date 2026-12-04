@@ -1,0 +1,1284 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00DD5DE8603D731725215086 /* BossMarble.c in Sources */ = {isa = PBXBuildFile; fileRef = E5D9618091815D0CAF43D640 /* BossMarble.c */; };
+		02B68D62D2CFD94332DF56BA /* BossFire.c in Sources */ = {isa = PBXBuildFile; fileRef = 54E20D20B4D0628442DE70A1 /* BossFire.c */; };
+		06A987E6F7ADF5F8813B46FB /* Input.c in Sources */ = {isa = PBXBuildFile; fileRef = 23EDA49DC55D078C1AE7A5B3 /* Input.c */; };
+		AB83961D810241FCA82C1001 /* Menu.c in Sources */ = {isa = PBXBuildFile; fileRef = BC83961D810241FCA82C1001 /* Menu.c */; };
+		5A05961D810241FCA82C1001 /* Storage.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A06961D810241FCA82C1001 /* Storage.c */; };
+		AB83961D810241FCA82C1002 /* SafeArea.m in Sources */ = {isa = PBXBuildFile; fileRef = BC83961D810241FCA82C1002 /* SafeArea.m */; };
+		0886B1D9782A7D47E850DA59 /* Saw.c in Sources */ = {isa = PBXBuildFile; fileRef = D2A1E5F55404CF89D73683A3 /* Saw.c */; };
+		0987244C7E57CE345E67740C /* stringbuf.c in Sources */ = {isa = PBXBuildFile; fileRef = FD7724A351C7AEBA8F366B6E /* stringbuf.c */; };
+		09A0F5D9A1A7B8444F222F95 /* Joypad.c in Sources */ = {isa = PBXBuildFile; fileRef = 39D0A4BC9CBD2C27FE66A44F /* Joypad.c */; };
+		0D88FA008CA4D8AAD61FB515 /* GameOverCard.c in Sources */ = {isa = PBXBuildFile; fileRef = 7ED7A2BC24389861705B8ECF /* GameOverCard.c */; };
+		0F77754444D73D48809989CF /* BossLabyrinth.c in Sources */ = {isa = PBXBuildFile; fileRef = 1247F007AECF2260EC032384 /* BossLabyrinth.c */; };
+		100A014B96280BFD1CC7576B /* Main.c in Sources */ = {isa = PBXBuildFile; fileRef = A01D8040B8CA5AEC4C2ABCA4 /* Main.c */; };
+		1423522D7F362F5440D87916 /* Signpost.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D06C76E3258975D413EB068 /* Signpost.c */; };
+		15A732C23F1A83E5DDF42B2B /* GlassBlock.c in Sources */ = {isa = PBXBuildFile; fileRef = A61AE65B7EEDA6AF82857BCC /* GlassBlock.c */; };
+		1609676A1038568F88C3DC22 /* Newtron.c in Sources */ = {isa = PBXBuildFile; fileRef = 4A8EFF05613B68984A24489D /* Newtron.c */; };
+		1627DB7D8B0A59DD682E7508 /* SpecialStage.c in Sources */ = {isa = PBXBuildFile; fileRef = EBA57504492C1C290643DC89 /* SpecialStage.c */; };
+		181AC069D5C9EC9C35673BBC /* VanishingPlatform.c in Sources */ = {isa = PBXBuildFile; fileRef = 1A38B9E2101BA44F25327917 /* VanishingPlatform.c */; };
+		181BA9ACF21744C1FDB2F274 /* Ending.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A5100E1A2EF8A0727F88895 /* Ending.c */; };
+		1A28E0B6CB3E3FF19FD7B372 /* GHZEdge.c in Sources */ = {isa = PBXBuildFile; fileRef = 75B2C299EFE2E4A431A17C1C /* GHZEdge.c */; };
+		1B5C7B3870720E7AB78B4937 /* tabinit.c in Sources */ = {isa = PBXBuildFile; fileRef = D73495FAFF1DE7965D664C78 /* tabinit.c */; };
+		1D28545F839D06EDE5990619 /* HUD.c in Sources */ = {isa = PBXBuildFile; fileRef = E94DD0F7615F293B1FEF35C0 /* HUD.c */; };
+		1D4A685FB477872578DA7033 /* SBZConveyor.c in Sources */ = {isa = PBXBuildFile; fileRef = B98A64AB71C0D8CABB13F16A /* SBZConveyor.c */; };
+		20E556D3908E634FE58A77C1 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2AD0A88E21706BE6160D6DCE /* QuartzCore.framework */; };
+		21928648A764E02C4DF25421 /* Game.c in Sources */ = {isa = PBXBuildFile; fileRef = 7F117E8D010C0D6D1696415E /* Game.c */; };
+		21E14C8A6EC654537BAA7BA8 /* CoreBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33ADAB3934ABBCE414D1F9C5 /* CoreBluetooth.framework */; };
+		250C342F0CFDAC4D3CC47BEA /* BossGreenHill.c in Sources */ = {isa = PBXBuildFile; fileRef = C9E67D6FBF4E1AC8E2AF1CB4 /* BossGreenHill.c */; };
+		2545727401DAF0E239B97097 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 43C966381C9D10AA14FDDCF6 /* CoreGraphics.framework */; };
+		26511A45B64CA85E027AF046 /* RotatingJunction.c in Sources */ = {isa = PBXBuildFile; fileRef = FA2CB84EAB10A6BA4543AC14 /* RotatingJunction.c */; };
+		26B1E83BF8DB1455482AB522 /* WaterSurface.c in Sources */ = {isa = PBXBuildFile; fileRef = 74BB6578EADB7A635A51C427 /* WaterSurface.c */; };
+		26EA0C278A6B335193295ADC /* Nemesis.c in Sources */ = {isa = PBXBuildFile; fileRef = B933B6F9B6E3E240908F5B4B /* Nemesis.c */; };
+		290580BDFE06C7C527356CB7 /* compat.c in Sources */ = {isa = PBXBuildFile; fileRef = 59094DA2A74175609AE61576 /* compat.c */; };
+		2B99956F3BCF90AECA629C93 /* Credits.c in Sources */ = {isa = PBXBuildFile; fileRef = 2B4B010A5163DF6EA4ABC82E /* Credits.c */; };
+		2DAA86BD8695536201008289 /* parse.c in Sources */ = {isa = PBXBuildFile; fileRef = CE6A7CE8683D1BAC5B457F83 /* parse.c */; };
+		2FD0BA4BBA925EC35CD9A19B /* Spikes.c in Sources */ = {isa = PBXBuildFile; fileRef = 53A9D253C1F27F9057AD482F /* Spikes.c */; };
+		2FEBF23ED8E56510AAE9FF22 /* LZBlocks.c in Sources */ = {isa = PBXBuildFile; fileRef = F7D04E7E94BD4169818BC1E7 /* LZBlocks.c */; };
+		305D8374F88A20150CF76C9B /* LevelDraw.c in Sources */ = {isa = PBXBuildFile; fileRef = C747A6A2AE1D72B227581A55 /* LevelDraw.c */; };
+		307E0D6DBEAEF98B38175AC9 /* BossSpringYard.c in Sources */ = {isa = PBXBuildFile; fileRef = 41B0923CBF0A2662D0BDEF5F /* BossSpringYard.c */; };
+		30DEB4F851B9F76955B533A9 /* ObjectAssets.c in Sources */ = {isa = PBXBuildFile; fileRef = F1F378410E7A8E84F1F31A3B /* ObjectAssets.c */; };
+		331E32BC17AF1E018C3B5044 /* Bomb.c in Sources */ = {isa = PBXBuildFile; fileRef = E34868D3C6AA6AA594728533 /* Bomb.c */; };
+		345AB1FA45786175FF7528C5 /* SpikeBall.c in Sources */ = {isa = PBXBuildFile; fileRef = 8378103A1607B5B9E65D2228 /* SpikeBall.c */; };
+		347C29A15F307A75015F5CC9 /* BossStarLight.c in Sources */ = {isa = PBXBuildFile; fileRef = F3194320CA0DB363DC4463CB /* BossStarLight.c */; };
+		35790D1D3044CAAB4F8150B0 /* Spring.c in Sources */ = {isa = PBXBuildFile; fileRef = CD8C7C4A7233DD06AD5BAAC1 /* Spring.c */; };
+		388C3F20CC88EF0A64FBC6E4 /* LevelCollision.c in Sources */ = {isa = PBXBuildFile; fileRef = E1D2A0956497CF09354609FA /* LevelCollision.c */; };
+		39950A5331E6F334DACE4467 /* ChainStomp.c in Sources */ = {isa = PBXBuildFile; fileRef = B2492D8DEB9C2CB803B858AC /* ChainStomp.c */; };
+		3AABB98D853A87CD3A4AE280 /* LavaMaker.c in Sources */ = {isa = PBXBuildFile; fileRef = 8E636EDBB52F75BCB2E26EED /* LavaMaker.c */; };
+		3D116366CD617317F7F3A06C /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 217F2EF11F87DF076DFA23D1 /* CoreMotion.framework */; };
+		407B08BB06494410C6F82588 /* optimize.c in Sources */ = {isa = PBXBuildFile; fileRef = 05EC52DA6F6AD59B8A5733EC /* optimize.c */; };
+		45766F29A96B00A299CAC4B9 /* RunningDisc.c in Sources */ = {isa = PBXBuildFile; fileRef = 68A2ACB989649BBDBFC195A1 /* RunningDisc.c */; };
+		45A18C171C7E6043702B99B9 /* Pole.c in Sources */ = {isa = PBXBuildFile; fileRef = 77F7B586AEFE0B66C04B7C16 /* Pole.c */; };
+		464B6C8031698FF1772FC510 /* Checkpoint.c in Sources */ = {isa = PBXBuildFile; fileRef = 717A5535A15E9977D9A45C15 /* Checkpoint.c */; };
+		481A248A3CDEA643096168D0 /* ShieldInvincibility.c in Sources */ = {isa = PBXBuildFile; fileRef = 17A0FAD29D85886E66911DC0 /* ShieldInvincibility.c */; };
+		48B2B4CA1A02880F495CC609 /* Video.c in Sources */ = {isa = PBXBuildFile; fileRef = ABAF9719EE1C7007A66ED4C4 /* Video.c */; };
+		4AF3F599285DC22F68B0AE9E /* HUD.c in Sources */ = {isa = PBXBuildFile; fileRef = A30DDC76BC46C0D22AE88027 /* HUD.c */; };
+		505BB50E6228AF2319B2BCE8 /* SpinConveyor.c in Sources */ = {isa = PBXBuildFile; fileRef = 103041D09A63ACA3641E7CBE /* SpinConveyor.c */; };
+		5117815B713852B2A3E92113 /* SpecialResult.c in Sources */ = {isa = PBXBuildFile; fileRef = 874B669A66B63AB0B16E57BC /* SpecialResult.c */; };
+		520E15214D72C7A9D004AEE4 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4394101388EC29BFB85A91DB /* CoreFoundation.framework */; };
+		544EB5048A0CA0D0B67DA1E2 /* MegaDrive.c in Sources */ = {isa = PBXBuildFile; fileRef = 2FCD634A6B8253058D724116 /* MegaDrive.c */; };
+		54E9ADCFBE2C5EB3EF9F0510 /* SpecialStageBG.c in Sources */ = {isa = PBXBuildFile; fileRef = C6A8B7173D70944896D90F49 /* SpecialStageBG.c */; };
+		55114C68ADCB2DF94205AFCA /* Roller.c in Sources */ = {isa = PBXBuildFile; fileRef = 8BEA10EAF314ACB599B571B4 /* Roller.c */; };
+		57065EF769ACCAC3A08D16D5 /* GirderBlock.c in Sources */ = {isa = PBXBuildFile; fileRef = A09689A1E1705935E701C07D /* GirderBlock.c */; };
+		5816855A3D208DF1A83A6E58 /* feature.c in Sources */ = {isa = PBXBuildFile; fileRef = 41D9074DBCB2D468217676DC /* feature.c */; };
+		5825B3440827C6A646EAFE59 /* Elevator.c in Sources */ = {isa = PBXBuildFile; fileRef = 2431C174550BD04D88449276 /* Elevator.c */; };
+		5BE6B6FA4C9C9A76059F9CF5 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03D1BCA52204FDD77D6C8C50 /* CoreAudio.framework */; };
+		5C57D08153385F05C608D1BE /* TitleSonic.c in Sources */ = {isa = PBXBuildFile; fileRef = 27B34B4F67405553BEA6ECB2 /* TitleSonic.c */; };
+		5C9C5A78CCA5918F533E4BFA /* icy.c in Sources */ = {isa = PBXBuildFile; fileRef = 11E1BEE910DB15DE16F36DB1 /* icy.c */; };
+		5D5119CCCDDC8DD4AA54B479 /* Basaran.c in Sources */ = {isa = PBXBuildFile; fileRef = DD888458A8184FD725ACFDA2 /* Basaran.c */; };
+		5E091CA0165B26A2796CBB24 /* dither.c in Sources */ = {isa = PBXBuildFile; fileRef = 6F8D767D1F58FA0EDA4BD60D /* dither.c */; };
+		5E29740D77B4AE0CD85E4FE5 /* AppIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 69EA05D6D62AF0FBE44C9FE1 /* AppIcon.png */; };
+		655BF9E5674DFC0C0C926A3F /* FlapDoor.c in Sources */ = {isa = PBXBuildFile; fileRef = F596ED748ABB0941BB82AC14 /* FlapDoor.c */; };
+		656B6F657AE0E0CEEE284E3B /* Yadrin.c in Sources */ = {isa = PBXBuildFile; fileRef = DE89C915CFEA49031AA9303A /* Yadrin.c */; };
+		6609B62B36EC6AFAEF4FA152 /* TitleCard.c in Sources */ = {isa = PBXBuildFile; fileRef = 01E399D81B50151AA16C93B2 /* TitleCard.c */; };
+		66465AB237CD759B8FFDBC54 /* readers.c in Sources */ = {isa = PBXBuildFile; fileRef = 4B17F18006C61CAF695DC0D6 /* readers.c */; };
+		6849D503F7CB8D13E80C7AF0 /* GrassFire.c in Sources */ = {isa = PBXBuildFile; fileRef = 7452F012617D0CDB4B3CFB05 /* GrassFire.c */; };
+		68778597776A270D34562332 /* format.c in Sources */ = {isa = PBXBuildFile; fileRef = 8ADA04FD0D6D8EEEF7ECF946 /* format.c */; };
+		68BCCC8ACD69E15971914EB5 /* Palette.c in Sources */ = {isa = PBXBuildFile; fileRef = 47CFE4BE9BB908E499B38D1C /* Palette.c */; };
+		6ABD81E58CB265CEAAF4EACC /* HiddenBonus.c in Sources */ = {isa = PBXBuildFile; fileRef = D63C0B4FB2FD5A5D45E70EA9 /* HiddenBonus.c */; };
+		6AC33DE685C39CB2D793E340 /* GHZBridge.c in Sources */ = {isa = PBXBuildFile; fileRef = FC36DCE4D32A1C539B0261D8 /* GHZBridge.c */; };
+		6C142287DB297E88AAD91E8D /* Render.c in Sources */ = {isa = PBXBuildFile; fileRef = 4717974B39C68EF4C7DAB226 /* Render.c */; };
+		6CE01C2F7BE30F37C5263406 /* compat_str.c in Sources */ = {isa = PBXBuildFile; fileRef = 53827088DF38B128F908E37F /* compat_str.c */; };
+		6D62AD85E5B99C1540A2E676 /* Burrobot.c in Sources */ = {isa = PBXBuildFile; fileRef = F483F7AC9FA171BFE005B059 /* Burrobot.c */; };
+		6F70BC243C0A945674B003CD /* Platform.c in Sources */ = {isa = PBXBuildFile; fileRef = 1F57BDB1C87C1F595D888381 /* Platform.c */; };
+		71445E6A7CFD178EFDEFA5AD /* LavaGeyser.c in Sources */ = {isa = PBXBuildFile; fileRef = BA91C35B6DA42F248A625628 /* LavaGeyser.c */; };
+		73AD7926D9FB999D15E28A07 /* MarbleBrick.c in Sources */ = {isa = PBXBuildFile; fileRef = 172FDC5049555058AD0BC307 /* MarbleBrick.c */; };
+		7508202C2DBE01B459B7C294 /* Gargoyle.c in Sources */ = {isa = PBXBuildFile; fileRef = 916DAC0BF68FE63774383AFE /* Gargoyle.c */; };
+		76C5D5EE1518400760E4AA6F /* lfs_wrap.c in Sources */ = {isa = PBXBuildFile; fileRef = 610D4F976DFFCCA86082F547 /* lfs_wrap.c */; };
+		77FF00A39B4D89695AC52D7E /* AirBubbles.c in Sources */ = {isa = PBXBuildFile; fileRef = C5A4068CD261C403AEB22B7C /* AirBubbles.c */; };
+		781843ECFE7D73467E5E428D /* BossBall.c in Sources */ = {isa = PBXBuildFile; fileRef = 32C9B9A4E36D1305D01AED2D /* BossBall.c */; };
+		7B03C62FD07797B76DC6862D /* CoreHaptics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4438535546DA27E5DD430C58 /* CoreHaptics.framework */; };
+		7D27E0E46A9738B799728CF4 /* SmallDoor.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B5A84500B8AE30E9754294B /* SmallDoor.c */; };
+		810159D795E2D6AF19F91D38 /* SmashBlock.c in Sources */ = {isa = PBXBuildFile; fileRef = BC03E50803A61785D3D2F520 /* SmashBlock.c */; };
+		81B159E86966A82B60405F9C /* LZConveyor.c in Sources */ = {isa = PBXBuildFile; fileRef = A2D70583CA6707E5850C407D /* LZConveyor.c */; };
+		84B8A17C12EF4F1CA63F958E /* MovingBlock.c in Sources */ = {isa = PBXBuildFile; fileRef = 07CEDF06D15C5AE904B48B1B /* MovingBlock.c */; };
+		8677DF4BDEF6B3A503D88981 /* Sonic.c in Sources */ = {isa = PBXBuildFile; fileRef = C297A790501E8E8E3C9C9776 /* Sonic.c */; };
+		89D3C9C0A28379A35FA7CED3 /* layer2.c in Sources */ = {isa = PBXBuildFile; fileRef = 9402E2394482188FB288B08D /* layer2.c */; };
+		8A125D3DD760DB33240119E2 /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 06BB576C4B165AA192785A22 /* CoreVideo.framework */; };
+		8B44AD410522CB32CBA9924F /* SpecialSonic.c in Sources */ = {isa = PBXBuildFile; fileRef = 0E4EE34D5B9504B2286964F8 /* SpecialSonic.c */; };
+		8C1C60ED7AE258D5C06124F1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C78D8D6C3B06A2C78E4C0D2 /* Foundation.framework */; };
+		8DCB587CA0510840543E38F8 /* FloatingBlock.c in Sources */ = {isa = PBXBuildFile; fileRef = B5A0E9379B7988E64823F73B /* FloatingBlock.c */; };
+		8E5D89561F99B0C2F0856D16 /* GM_Level.c in Sources */ = {isa = PBXBuildFile; fileRef = B5CCC9DC754EA65CBDA3DB95 /* GM_Level.c */; };
+		8F000D4B7997E4B2088F0728 /* GM_Ending.c in Sources */ = {isa = PBXBuildFile; fileRef = 135A988CFBAF4E837B331C98 /* GM_Ending.c */; };
+		911DCA48BDA6381A9ABA2CA0 /* Staircase.c in Sources */ = {isa = PBXBuildFile; fileRef = 3E90FF1FC7FFC933EA7C4903 /* Staircase.c */; };
+		954CD60B8547AAD9DA3C1C39 /* LZWaterfall.c in Sources */ = {isa = PBXBuildFile; fileRef = EB5D6E7E7D6AA397569D2000 /* LZWaterfall.c */; };
+		959A0CA3FB31A7FD45907CB6 /* BallHog.c in Sources */ = {isa = PBXBuildFile; fileRef = 9FF6F9F2BA2B940D1CC8234F /* BallHog.c */; };
+		95CA4AE107DE64A48FE0E8B4 /* Crabmeat.c in Sources */ = {isa = PBXBuildFile; fileRef = 8BD5A272C9E7686E54930C76 /* Crabmeat.c */; };
+		99A1CD732B59B9BC4144D036 /* Collapse.c in Sources */ = {isa = PBXBuildFile; fileRef = 66B6FDB7C103112EAE3BD726 /* Collapse.c */; };
+		9A0804A406DC05C3856CD712 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C05DDE966CBE200C85F6C30 /* AVFoundation.framework */; };
+		9A71EA592A83A4AD29B5D297 /* BossBlock.c in Sources */ = {isa = PBXBuildFile; fileRef = 814A511144D977D472733189 /* BossBlock.c */; };
+		9CBD98614BD0D64A5ADFB35F /* LevelFixtures.c in Sources */ = {isa = PBXBuildFile; fileRef = D5DBD822D54853C9709F32D0 /* LevelFixtures.c */; };
+		A066B2D650DE3B4078C1A5E9 /* Motobug.c in Sources */ = {isa = PBXBuildFile; fileRef = 65BD2C928C25718CB015474A /* Motobug.c */; };
+		A089D4DD46B957096F090416 /* Caterkiller.c in Sources */ = {isa = PBXBuildFile; fileRef = 2CE2073764A86ACA7332BB43 /* Caterkiller.c */; };
+		A0AAB9B2CA8EB03E02CB0A67 /* Monitor.c in Sources */ = {isa = PBXBuildFile; fileRef = 9D290A231ED5EB4E59CC4A28 /* Monitor.c */; };
+		A0D4022861273ECF4710FD1D /* Chopper.c in Sources */ = {isa = PBXBuildFile; fileRef = 0901D56281765FA56D65014E /* Chopper.c */; };
+		A27DDF1A1EA93A591C5BC697 /* LZWaterFeatures.c in Sources */ = {isa = PBXBuildFile; fileRef = F64537EB0DF653F245FEFC6C /* LZWaterFeatures.c */; };
+		A3875A5B4AA5F8E6A62F83F3 /* GiantRing.c in Sources */ = {isa = PBXBuildFile; fileRef = 225DA81DA166CBC57B6381F3 /* GiantRing.c */; };
+		A4C8913EBBD4F26E817E00C8 /* Flamethrower.c in Sources */ = {isa = PBXBuildFile; fileRef = B1D5597FB0EEEE760BBFD709 /* Flamethrower.c */; };
+		AB20AA0B4097E3A95FA12F2E /* ScrapEggman.c in Sources */ = {isa = PBXBuildFile; fileRef = 6B5AA8215A1CABEDA816E342 /* ScrapEggman.c */; };
+		ABEC7502308F15277E10814A /* DevConsoleServer.c in Sources */ = {isa = PBXBuildFile; fileRef = E637E5026729BDF95F5E16EA /* DevConsoleServer.c */; };
+		AD7284E5CAC952AB3A5B7AA5 /* Orbinaut.c in Sources */ = {isa = PBXBuildFile; fileRef = 870B02A23272390825FDA9FF /* Orbinaut.c */; };
+		AF0668E9A0BFB9DDB085B855 /* BossFinal.c in Sources */ = {isa = PBXBuildFile; fileRef = A7A23A6E990DDE9A5E08586C /* BossFinal.c */; };
+		AF79121D628EE7C10A8D0A8F /* LavaBall.c in Sources */ = {isa = PBXBuildFile; fileRef = 087D0CA4F400BA8EF38A667B /* LavaBall.c */; };
+		B04A5E965780114A9EE205C2 /* layer3.c in Sources */ = {isa = PBXBuildFile; fileRef = 52FC33E4402F882B6D46855F /* layer3.c */; };
+		B09599B45FDBA85678AC062C /* Level.c in Sources */ = {isa = PBXBuildFile; fileRef = 7D97F750A6B1C74F3C4643E6 /* Level.c */; };
+		B09B687F0A47374E0E6036BB /* GM_Title.c in Sources */ = {isa = PBXBuildFile; fileRef = 84144148F74C8B61BBB28AA4 /* GM_Title.c */; };
+		5A04687F0A47374E0E6036BB /* SaveGame.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A034148F74C8B61BBB28AA4 /* SaveGame.c */; };
+		B43BAAE51AEE84C0336F17EF /* GeyserMaker.c in Sources */ = {isa = PBXBuildFile; fileRef = D549CEE745C73D13D34A3517 /* GeyserMaker.c */; };
+		B63EBF359FCDACE3F1A2B627 /* Demo.c in Sources */ = {isa = PBXBuildFile; fileRef = CF8AD4BDD7996AA5863FE58B /* Demo.c */; };
+		B6B4E134DE0651A04FBC8E40 /* LavaWall.c in Sources */ = {isa = PBXBuildFile; fileRef = 693585B8ACC77278097591E6 /* LavaWall.c */; };
+		B779FD6E0732C4ED5B0295EB /* Sound.c in Sources */ = {isa = PBXBuildFile; fileRef = 0CE3409323BB8A346E2EFB30 /* Sound.c */; };
+		BAFF838427A0ECE64F7DC989 /* Capsule.c in Sources */ = {isa = PBXBuildFile; fileRef = 282562F9A9C58BED226FDDF1 /* Capsule.c */; };
+		BBACE20457E41B3D200884AE /* DrownCount.c in Sources */ = {isa = PBXBuildFile; fileRef = 70B848F9714BF0B38FE3E26B /* DrownCount.c */; };
+		BD0FEA6EC521DC9DD2D0AFA5 /* LargeGrass.c in Sources */ = {isa = PBXBuildFile; fileRef = 7E47A56494F940FAEBCEDFAE /* LargeGrass.c */; };
+		BD991487632E0F0044FFA045 /* PaletteCycle.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C347A8ADA32593082B15F34 /* PaletteCycle.c */; };
+		BFFDA15AC9DA4E9141AE358F /* Harpoon.c in Sources */ = {isa = PBXBuildFile; fileRef = D4465C725377356D38C8F2F4 /* Harpoon.c */; };
+		C03D79769124B621741E6865 /* frame.c in Sources */ = {isa = PBXBuildFile; fileRef = D846CD973CA566E8ADBC3C40 /* frame.c */; };
+		C462A4251326DEBA3C262F6A /* Electrocuter.c in Sources */ = {isa = PBXBuildFile; fileRef = FC042B01BD3E35ACA6093804 /* Electrocuter.c */; };
+		C6DC0C3AA28AB0F25B5B644B /* GM_Special.c in Sources */ = {isa = PBXBuildFile; fileRef = F432E80CBBD630B6A75F02B8 /* GM_Special.c */; };
+		C839070A7959F47620E247F3 /* equalizer.c in Sources */ = {isa = PBXBuildFile; fileRef = 870D20EAE04E833B90D1F55A /* equalizer.c */; };
+		C9EBCBAC4A1699F9A59252A3 /* BuzzBomber.c in Sources */ = {isa = PBXBuildFile; fileRef = 13FD62FBC385A5A0113A86BE /* BuzzBomber.c */; };
+		CBE6F4345E4B570883599A33 /* Cannonball.c in Sources */ = {isa = PBXBuildFile; fileRef = CBF08CCBCF8B109C5BCC8A79 /* Cannonball.c */; };
+		CD6218FDA23966CCD1A8058A /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B88DBEB3EDF484F853A2C105 /* UIKit.framework */; };
+		CE8F4B34D86743A4CAFB14FF /* icy2utf8.c in Sources */ = {isa = PBXBuildFile; fileRef = 2854755F4D9607ABD5675E8F /* icy2utf8.c */; };
+		D01F2E793ACFE7610E7DEF5D /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1380DAC082B50C79606DFDCB /* OpenGLES.framework */; };
+		D0662BD12C8F8DBA4A792CB4 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2B4E1FA370D9D140D18814B5 /* AudioToolbox.framework */; };
+		D0B6DBB9C629F93BD653967B /* PSB.c in Sources */ = {isa = PBXBuildFile; fileRef = 1345FD52E177678DCEE6FF05 /* PSB.c */; };
+		D24A6048B6739356586CA623 /* LevelScroll.c in Sources */ = {isa = PBXBuildFile; fileRef = A21AF55E7D5B82927DE31E3A /* LevelScroll.c */; };
+		D2D0075981CF559F6669334C /* audio_source in Resources */ = {isa = PBXBuildFile; fileRef = 402A2E4F82ECDA369A8725C5 /* audio_source */; };
+		D42F8EF2AE0081D18AFC07D1 /* MathUtil.c in Sources */ = {isa = PBXBuildFile; fileRef = 1AA8888657FFAC12CCD5395E /* MathUtil.c */; };
+		D49324F50152A7D88EDDDB87 /* dct64.c in Sources */ = {isa = PBXBuildFile; fileRef = CFEF511120600888CB65716F /* dct64.c */; };
+		D644E9A3B392686A683FC7F2 /* Explosion.c in Sources */ = {isa = PBXBuildFile; fileRef = 09C9B301F47B5B2EB2D7DDB3 /* Explosion.c */; };
+		D8351A3AAE2B1CEE452174E0 /* index.c in Sources */ = {isa = PBXBuildFile; fileRef = EBA1264DA38897DE9F953E2D /* index.c */; };
+		D841117E16EAE595B661BC64 /* Teleporter.c in Sources */ = {isa = PBXBuildFile; fileRef = E36FBFDDA8122F928CFCCD19 /* Teleporter.c */; };
+		D9F0287C294BF8F8632A1BFF /* Fan.c in Sources */ = {isa = PBXBuildFile; fileRef = A474DD08D34D0AEA9CD7AFD6 /* Fan.c */; };
+		DB1AD0CA0C0D48EE7AEB100D /* Ring.c in Sources */ = {isa = PBXBuildFile; fileRef = 1AB58BEBAACB1A9F496D6AA8 /* Ring.c */; };
+		DCB84AB55C092BA86AB92FC8 /* GameController.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9ED91E516B4B3F9D29AB67C6 /* GameController.framework */; };
+		DE9D76C9703C96C7E0DC02CE /* Button.c in Sources */ = {isa = PBXBuildFile; fileRef = B7FCC47D36FD4C5D931C1D10 /* Button.c */; };
+		DFC5948D98CFDA705E6516FA /* PushBlock.c in Sources */ = {isa = PBXBuildFile; fileRef = 865EB30FDD6A524647610E7B /* PushBlock.c */; };
+		E2DAB768DE63AB0411365AE5 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C8E2D4A28007FE6D24D06678 /* Metal.framework */; };
+		E3DEDC2126CEB31FD1343D16 /* ScrapStomp.c in Sources */ = {isa = PBXBuildFile; fileRef = 40E24326734FFE34828FB4B6 /* ScrapStomp.c */; };
+		E4583C9FF7D5DC043F8EC036 /* Object.c in Sources */ = {isa = PBXBuildFile; fileRef = ABD9E3756C1FEDBC3C616E41 /* Object.c */; };
+		E658EF751A3D9EBB59817890 /* PLC.c in Sources */ = {isa = PBXBuildFile; fileRef = 18F0391B90037E858B85E315 /* PLC.c */; };
+		E75CEA56CAF6E008E0EAB25C /* GHZRock.c in Sources */ = {isa = PBXBuildFile; fileRef = 39536D8B771A4EC5EA4ACD10 /* GHZRock.c */; };
+		ED9EA4DD031ED764FDE7E13B /* Seesaw.c in Sources */ = {isa = PBXBuildFile; fileRef = 0FAB90C25B3D7FB57FEE5093 /* Seesaw.c */; };
+		F0529D4FC02A793BC46C8683 /* SpinPlatform.c in Sources */ = {isa = PBXBuildFile; fileRef = DF3E597AED8F196D0379E11D /* SpinPlatform.c */; };
+		F0E0EA11CB802B88510FEEAC /* Bumper.c in Sources */ = {isa = PBXBuildFile; fileRef = E3AE7DFB71E30D01ADC4E9A9 /* Bumper.c */; };
+		F2B3FD8C34A83B22A4B39F18 /* synth.c in Sources */ = {isa = PBXBuildFile; fileRef = 74A216B532CE34CD785A372B /* synth.c */; };
+		F4A39B82A7879A30575700AF /* libmpg123.c in Sources */ = {isa = PBXBuildFile; fileRef = 7CD7A0571BADCA0AFCD364D6 /* libmpg123.c */; };
+		F6219D07A28B89D2A3A101B9 /* GM_Sega.c in Sources */ = {isa = PBXBuildFile; fileRef = 5C542182F3F827F9346AB583 /* GM_Sega.c */; };
+		F69E0F00C3F56EBAE05C85FF /* Kosinski.c in Sources */ = {isa = PBXBuildFile; fileRef = C0A09BF6BF8396BBAFD0F05B /* Kosinski.c */; };
+		F9417BE587266BCBE586EF99 /* ntom.c in Sources */ = {isa = PBXBuildFile; fileRef = 1E34AC0D95FCE3DCF09174B0 /* ntom.c */; };
+		FAF0F268BE2DFB1C7F4066BA /* id3.c in Sources */ = {isa = PBXBuildFile; fileRef = 785E8051D657B94BCEAA973E /* id3.c */; };
+		FBF5B2A3216A88E00857049A /* VDP.c in Sources */ = {isa = PBXBuildFile; fileRef = 4F8FC5C4FB9011371C009F9E /* VDP.c */; };
+		FC215E6CF104ADD2263A0179 /* layer1.c in Sources */ = {isa = PBXBuildFile; fileRef = FC53E7794212CFC1DE337099 /* layer1.c */; };
+		FE880DACF1D02F41F9C9C576 /* System.c in Sources */ = {isa = PBXBuildFile; fileRef = F04B75B2A54DA6DC7CBFDF0B /* System.c */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		01E399D81B50151AA16C93B2 /* TitleCard.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = TitleCard.c; sourceTree = "<group>"; };
+		02ED9177FCFC7E3A493FFDB0 /* ScrapEggman.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScrapEggman.h; sourceTree = "<group>"; };
+		03D1BCA52204FDD77D6C8C50 /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
+		05EC52DA6F6AD59B8A5733EC /* optimize.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = optimize.c; sourceTree = "<group>"; };
+		06AA120967312594A0026FAA /* Gargoyle.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Gargoyle.h; sourceTree = "<group>"; };
+		06BB576C4B165AA192785A22 /* CoreVideo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreVideo.framework; path = System/Library/Frameworks/CoreVideo.framework; sourceTree = SDKROOT; };
+		07CEDF06D15C5AE904B48B1B /* MovingBlock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = MovingBlock.c; sourceTree = "<group>"; };
+		087D0CA4F400BA8EF38A667B /* LavaBall.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LavaBall.c; sourceTree = "<group>"; };
+		0901D56281765FA56D65014E /* Chopper.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Chopper.c; sourceTree = "<group>"; };
+		0909867D4530A91B8B8DF5C4 /* Harpoon.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Harpoon.h; sourceTree = "<group>"; };
+		09C9B301F47B5B2EB2D7DDB3 /* Explosion.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Explosion.c; sourceTree = "<group>"; };
+		0CE3409323BB8A346E2EFB30 /* Sound.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sound.c; sourceTree = "<group>"; };
+		0E4EE34D5B9504B2286964F8 /* SpecialSonic.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpecialSonic.c; sourceTree = "<group>"; };
+		0FAB90C25B3D7FB57FEE5093 /* Seesaw.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Seesaw.c; sourceTree = "<group>"; };
+		0FD37D29B242C7729FD847F1 /* MathUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MathUtil.h; sourceTree = "<group>"; };
+		103041D09A63ACA3641E7CBE /* SpinConveyor.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpinConveyor.c; sourceTree = "<group>"; };
+		11E1BEE910DB15DE16F36DB1 /* icy.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = icy.c; sourceTree = "<group>"; };
+		1247F007AECF2260EC032384 /* BossLabyrinth.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BossLabyrinth.c; sourceTree = "<group>"; };
+		1345FD52E177678DCEE6FF05 /* PSB.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = PSB.c; sourceTree = "<group>"; };
+		135A988CFBAF4E837B331C98 /* GM_Ending.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GM_Ending.c; sourceTree = "<group>"; };
+		1380DAC082B50C79606DFDCB /* OpenGLES.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGLES.framework; path = System/Library/Frameworks/OpenGLES.framework; sourceTree = SDKROOT; };
+		13FD62FBC385A5A0113A86BE /* BuzzBomber.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BuzzBomber.c; sourceTree = "<group>"; };
+		14103548F0B9AA7C4235C0A7 /* FlapDoor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FlapDoor.h; sourceTree = "<group>"; };
+		172FDC5049555058AD0BC307 /* MarbleBrick.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = MarbleBrick.c; sourceTree = "<group>"; };
+		17A0FAD29D85886E66911DC0 /* ShieldInvincibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ShieldInvincibility.c; sourceTree = "<group>"; };
+		18DC6FD9DCBC4E8C585B0D50 /* Seesaw.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Seesaw.h; sourceTree = "<group>"; };
+		18F0391B90037E858B85E315 /* PLC.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = PLC.c; sourceTree = "<group>"; };
+		1A38B9E2101BA44F25327917 /* VanishingPlatform.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = VanishingPlatform.c; sourceTree = "<group>"; };
+		1AA8888657FFAC12CCD5395E /* MathUtil.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = MathUtil.c; sourceTree = "<group>"; };
+		1AB58BEBAACB1A9F496D6AA8 /* Ring.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Ring.c; sourceTree = "<group>"; };
+		1C347A8ADA32593082B15F34 /* PaletteCycle.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = PaletteCycle.c; sourceTree = "<group>"; };
+		1C78D8D6C3B06A2C78E4C0D2 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		1D06C76E3258975D413EB068 /* Signpost.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Signpost.c; sourceTree = "<group>"; };
+		1E2CCEE7D945B54105FD77BC /* Kosinski.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Kosinski.h; sourceTree = "<group>"; };
+		1E34AC0D95FCE3DCF09174B0 /* ntom.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ntom.c; sourceTree = "<group>"; };
+		1F38E2E48C8835A27A1E5B8A /* Flamethrower.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Flamethrower.h; sourceTree = "<group>"; };
+		1F57BDB1C87C1F595D888381 /* Platform.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Platform.c; sourceTree = "<group>"; };
+		201401F0E65643EF7294A744 /* MovingBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MovingBlock.h; sourceTree = "<group>"; };
+		2118D772BC3420F2BEDA9282 /* Teleporter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Teleporter.h; sourceTree = "<group>"; };
+		217F2EF11F87DF076DFA23D1 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		225DA81DA166CBC57B6381F3 /* GiantRing.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GiantRing.c; sourceTree = "<group>"; };
+		22D09FFF1DC253666DBC626C /* SpikeBall.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpikeBall.h; sourceTree = "<group>"; };
+		23EDA49DC55D078C1AE7A5B3 /* Input.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Input.c; sourceTree = "<group>"; };
+		BC83961D810241FCA82C1001 /* Menu.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Menu.c; sourceTree = "<group>"; };
+		5A06961D810241FCA82C1001 /* Storage.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Storage.c; sourceTree = "<group>"; };
+		BC83961D810241FCA82C1002 /* SafeArea.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SafeArea.m; sourceTree = "<group>"; };
+		2431C174550BD04D88449276 /* Elevator.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Elevator.c; sourceTree = "<group>"; };
+		254B2192E872B76E9C0CD68D /* Elevator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Elevator.h; sourceTree = "<group>"; };
+		267E22D88E5FA249EB420753 /* ScrapStomp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScrapStomp.h; sourceTree = "<group>"; };
+		2687C16E4D2FCFFC2078C3D2 /* Orbinaut.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Orbinaut.h; sourceTree = "<group>"; };
+		27B34B4F67405553BEA6ECB2 /* TitleSonic.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = TitleSonic.c; sourceTree = "<group>"; };
+		282562F9A9C58BED226FDDF1 /* Capsule.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Capsule.c; sourceTree = "<group>"; };
+		2854755F4D9607ABD5675E8F /* icy2utf8.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = icy2utf8.c; sourceTree = "<group>"; };
+		296BDE3576C0BE4592DB2C2E /* GM_Special.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GM_Special.h; sourceTree = "<group>"; };
+		29D2698AAAF5E94DB3661903 /* GM_Level.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GM_Level.h; sourceTree = "<group>"; };
+		2AD0A88E21706BE6160D6DCE /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		2B4B010A5163DF6EA4ABC82E /* Credits.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Credits.c; sourceTree = "<group>"; };
+		2B4E1FA370D9D140D18814B5 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		2CE2073764A86ACA7332BB43 /* Caterkiller.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Caterkiller.c; sourceTree = "<group>"; };
+		2D619DBE271C881758ED2485 /* BossSpringYard.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BossSpringYard.h; sourceTree = "<group>"; };
+		2EF64766EDDC08804D02C21B /* BossStarLight.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BossStarLight.h; sourceTree = "<group>"; };
+		2FCD634A6B8253058D724116 /* MegaDrive.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = MegaDrive.c; sourceTree = "<group>"; };
+		2FDCABA76F5A63ACDD993CC6 /* SpinConveyor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpinConveyor.h; sourceTree = "<group>"; };
+		30A56C7384B78F714D6AB3E0 /* SpecialSonic.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpecialSonic.h; sourceTree = "<group>"; };
+		32C9B9A4E36D1305D01AED2D /* BossBall.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BossBall.c; sourceTree = "<group>"; };
+		33ADAB3934ABBCE414D1F9C5 /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
+		35D32777DDCC4247CE0846FB /* DevConsole.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DevConsole.h; sourceTree = "<group>"; };
+		35F043678FE8EF4DE8DE143A /* Sound.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sound.h; sourceTree = "<group>"; };
+		39536D8B771A4EC5EA4ACD10 /* GHZRock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GHZRock.c; sourceTree = "<group>"; };
+		39D0A4BC9CBD2C27FE66A44F /* Joypad.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Joypad.c; sourceTree = "<group>"; };
+		3AD7B46B5E171B1E99C7B440 /* BallHog.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BallHog.h; sourceTree = "<group>"; };
+		3BBA03579B7AA0889335F1B4 /* Nemesis.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Nemesis.h; sourceTree = "<group>"; };
+		3C05DDE966CBE200C85F6C30 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		3D06734F2F915BA3622AB522 /* SmashBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SmashBlock.h; sourceTree = "<group>"; };
+		3E90FF1FC7FFC933EA7C4903 /* Staircase.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Staircase.c; sourceTree = "<group>"; };
+		402A2E4F82ECDA369A8725C5 /* audio_source */ = {isa = PBXFileReference; lastKnownFileType = folder; path = audio_source; sourceTree = SOURCE_ROOT; };
+		40E24326734FFE34828FB4B6 /* ScrapStomp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ScrapStomp.c; sourceTree = "<group>"; };
+		41B0923CBF0A2662D0BDEF5F /* BossSpringYard.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BossSpringYard.c; sourceTree = "<group>"; };
+		41D9074DBCB2D468217676DC /* feature.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = feature.c; sourceTree = "<group>"; };
+		4394101388EC29BFB85A91DB /* CoreFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreFoundation.framework; path = System/Library/Frameworks/CoreFoundation.framework; sourceTree = SDKROOT; };
+		43C966381C9D10AA14FDDCF6 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		4438535546DA27E5DD430C58 /* CoreHaptics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreHaptics.framework; path = System/Library/Frameworks/CoreHaptics.framework; sourceTree = SDKROOT; };
+		4717974B39C68EF4C7DAB226 /* Render.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Render.c; sourceTree = "<group>"; };
+		474058C6EAF5CC7ECFB5FAE4 /* Saw.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Saw.h; sourceTree = "<group>"; };
+		47CFE4BE9BB908E499B38D1C /* Palette.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Palette.c; sourceTree = "<group>"; };
+		482F0BC4F30869DD4470FCFB /* LZWaterFeatures.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LZWaterFeatures.h; sourceTree = "<group>"; };
+		48443BB4DEB64B9041EE1A3E /* LavaBall.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LavaBall.h; sourceTree = "<group>"; };
+		48F03FDCAC5A1616F7D42A86 /* SoniCPort.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SoniCPort.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4A8EFF05613B68984A24489D /* Newtron.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Newtron.c; sourceTree = "<group>"; };
+		4B17F18006C61CAF695DC0D6 /* readers.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = readers.c; sourceTree = "<group>"; };
+		4C850C104EC115AA0E5AB95D /* Video.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Video.h; sourceTree = "<group>"; };
+		4F8FC5C4FB9011371C009F9E /* VDP.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = VDP.c; sourceTree = "<group>"; };
+		52FC33E4402F882B6D46855F /* layer3.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = layer3.c; sourceTree = "<group>"; };
+		53827088DF38B128F908E37F /* compat_str.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = compat_str.c; sourceTree = "<group>"; };
+		53A9D253C1F27F9057AD482F /* Spikes.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Spikes.c; sourceTree = "<group>"; };
+		54E20D20B4D0628442DE70A1 /* BossFire.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BossFire.c; sourceTree = "<group>"; };
+		54F79DC2E2613E91DD4E6542 /* MarbleBrick.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MarbleBrick.h; sourceTree = "<group>"; };
+		5741E4725FBE85BE025C028F /* DevConsoleNet.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DevConsoleNet.h; sourceTree = "<group>"; };
+		57E50D7877A006ECEEE22660 /* Demo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Demo.h; sourceTree = "<group>"; };
+		59094DA2A74175609AE61576 /* compat.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = compat.c; sourceTree = "<group>"; };
+		5A5100E1A2EF8A0727F88895 /* Ending.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Ending.c; sourceTree = "<group>"; };
+		5B5A84500B8AE30E9754294B /* SmallDoor.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SmallDoor.c; sourceTree = "<group>"; };
+		5C542182F3F827F9346AB583 /* GM_Sega.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GM_Sega.c; sourceTree = "<group>"; };
+		5CE09A2FB6B94CFFF8BC0A28 /* Level.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Level.h; sourceTree = "<group>"; };
+		610D4F976DFFCCA86082F547 /* lfs_wrap.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = lfs_wrap.c; sourceTree = "<group>"; };
+		64B649DA7BDEE483792F40C3 /* Constants.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
+		65BD2C928C25718CB015474A /* Motobug.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Motobug.c; sourceTree = "<group>"; };
+		66B6FDB7C103112EAE3BD726 /* Collapse.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Collapse.c; sourceTree = "<group>"; };
+		68A2ACB989649BBDBFC195A1 /* RunningDisc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = RunningDisc.c; sourceTree = "<group>"; };
+		693585B8ACC77278097591E6 /* LavaWall.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LavaWall.c; sourceTree = "<group>"; };
+		69EA05D6D62AF0FBE44C9FE1 /* AppIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppIcon.png; sourceTree = "<group>"; };
+		6B5AA8215A1CABEDA816E342 /* ScrapEggman.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ScrapEggman.c; sourceTree = "<group>"; };
+		6EAFC93B283ED09A1143C7CF /* ChainStomp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChainStomp.h; sourceTree = "<group>"; };
+		6F8D767D1F58FA0EDA4BD60D /* dither.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = dither.c; sourceTree = "<group>"; };
+		70B848F9714BF0B38FE3E26B /* DrownCount.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = DrownCount.c; sourceTree = "<group>"; };
+		717A5535A15E9977D9A45C15 /* Checkpoint.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Checkpoint.c; sourceTree = "<group>"; };
+		744E740D0C23BC8FEA0056BB /* Electrocuter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Electrocuter.h; sourceTree = "<group>"; };
+		7452F012617D0CDB4B3CFB05 /* GrassFire.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GrassFire.c; sourceTree = "<group>"; };
+		74A216B532CE34CD785A372B /* synth.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = synth.c; sourceTree = "<group>"; };
+		74BB6578EADB7A635A51C427 /* WaterSurface.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = WaterSurface.c; sourceTree = "<group>"; };
+		751F553910397D691965112F /* Palette.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Palette.h; sourceTree = "<group>"; };
+		755A7493687621236A0CE6C0 /* GirderBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GirderBlock.h; sourceTree = "<group>"; };
+		757DFB3C103AC629067E9CBB /* LZWaterfall.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LZWaterfall.h; sourceTree = "<group>"; };
+		75B2C299EFE2E4A431A17C1C /* GHZEdge.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GHZEdge.c; sourceTree = "<group>"; };
+		77F7B586AEFE0B66C04B7C16 /* Pole.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Pole.c; sourceTree = "<group>"; };
+		785E8051D657B94BCEAA973E /* id3.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = id3.c; sourceTree = "<group>"; };
+		7CD7A0571BADCA0AFCD364D6 /* libmpg123.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = libmpg123.c; sourceTree = "<group>"; };
+		7D79740833C670FBC901D4F0 /* LavaWall.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LavaWall.h; sourceTree = "<group>"; };
+		7D97F750A6B1C74F3C4643E6 /* Level.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Level.c; sourceTree = "<group>"; };
+		7E47A56494F940FAEBCEDFAE /* LargeGrass.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LargeGrass.c; sourceTree = "<group>"; };
+		7ED7A2BC24389861705B8ECF /* GameOverCard.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GameOverCard.c; sourceTree = "<group>"; };
+		7F117E8D010C0D6D1696415E /* Game.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Game.c; sourceTree = "<group>"; };
+		7F7171181DCF43196C133784 /* Cannonball.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Cannonball.h; sourceTree = "<group>"; };
+		8024F9D0882235EC614D303A /* GrassFire.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GrassFire.h; sourceTree = "<group>"; };
+		814A511144D977D472733189 /* BossBlock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BossBlock.c; sourceTree = "<group>"; };
+		826FA4772480A43CBC1E2AB7 /* Object.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Object.h; sourceTree = "<group>"; };
+		8378103A1607B5B9E65D2228 /* SpikeBall.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpikeBall.c; sourceTree = "<group>"; };
+		84144148F74C8B61BBB28AA4 /* GM_Title.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GM_Title.c; sourceTree = "<group>"; };
+		5A034148F74C8B61BBB28AA4 /* SaveGame.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SaveGame.c; sourceTree = "<group>"; };
+		84A1C06EFBB2A22495C94B50 /* GiantRing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GiantRing.h; sourceTree = "<group>"; };
+		865EB30FDD6A524647610E7B /* PushBlock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = PushBlock.c; sourceTree = "<group>"; };
+		870B02A23272390825FDA9FF /* Orbinaut.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Orbinaut.c; sourceTree = "<group>"; };
+		870D20EAE04E833B90D1F55A /* equalizer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = equalizer.c; sourceTree = "<group>"; };
+		874B669A66B63AB0B16E57BC /* SpecialResult.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpecialResult.c; sourceTree = "<group>"; };
+		89DDD1C50D5CAE6E241E9876 /* HUD.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HUD.h; sourceTree = "<group>"; };
+		8ADA04FD0D6D8EEEF7ECF946 /* format.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = format.c; sourceTree = "<group>"; };
+		8B554E03A1F5B41150607C53 /* WaterSurface.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WaterSurface.h; sourceTree = "<group>"; };
+		8BD5A272C9E7686E54930C76 /* Crabmeat.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Crabmeat.c; sourceTree = "<group>"; };
+		8BEA10EAF314ACB599B571B4 /* Roller.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Roller.c; sourceTree = "<group>"; };
+		8E636EDBB52F75BCB2E26EED /* LavaMaker.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LavaMaker.c; sourceTree = "<group>"; };
+		916DAC0BF68FE63774383AFE /* Gargoyle.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Gargoyle.c; sourceTree = "<group>"; };
+		924220841A7864B0EA11DE77 /* BossGreenHill.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BossGreenHill.h; sourceTree = "<group>"; };
+		936B336DFD2972D133C2DC45 /* GM_Sega.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GM_Sega.h; sourceTree = "<group>"; };
+		9402E2394482188FB288B08D /* layer2.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = layer2.c; sourceTree = "<group>"; };
+		952FFE711F55C1C6FBCC5F5B /* SpinPlatform.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpinPlatform.h; sourceTree = "<group>"; };
+		9797601E55E78CD8A77C876E /* Macros.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Macros.h; sourceTree = "<group>"; };
+		9D290A231ED5EB4E59CC4A28 /* Monitor.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Monitor.c; sourceTree = "<group>"; };
+		9DD682CA00D0432848B7C893 /* Joypad.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Joypad.h; sourceTree = "<group>"; };
+		9E5AD5B9C23277205D875ABA /* MegaDrive.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MegaDrive.h; sourceTree = "<group>"; };
+		9ED91E516B4B3F9D29AB67C6 /* GameController.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameController.framework; path = System/Library/Frameworks/GameController.framework; sourceTree = SDKROOT; };
+		9FF6F9F2BA2B940D1CC8234F /* BallHog.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BallHog.c; sourceTree = "<group>"; };
+		A01D8040B8CA5AEC4C2ABCA4 /* Main.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Main.c; sourceTree = "<group>"; };
+		A09689A1E1705935E701C07D /* GirderBlock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GirderBlock.c; sourceTree = "<group>"; };
+		A21AF55E7D5B82927DE31E3A /* LevelScroll.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LevelScroll.c; sourceTree = "<group>"; };
+		A2D70583CA6707E5850C407D /* LZConveyor.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LZConveyor.c; sourceTree = "<group>"; };
+		A2F4D0B30323C50602D4B9B0 /* DrownCount.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DrownCount.h; sourceTree = "<group>"; };
+		A30DDC76BC46C0D22AE88027 /* HUD.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = HUD.c; sourceTree = "<group>"; };
+		A474DD08D34D0AEA9CD7AFD6 /* Fan.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Fan.c; sourceTree = "<group>"; };
+		A61AE65B7EEDA6AF82857BCC /* GlassBlock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GlassBlock.c; sourceTree = "<group>"; };
+		A6507F53D754D500AA08C08C /* SmallDoor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SmallDoor.h; sourceTree = "<group>"; };
+		A6843519F1C364434E874DDC /* GM_Ending.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GM_Ending.h; sourceTree = "<group>"; };
+		A7A23A6E990DDE9A5E08586C /* BossFinal.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BossFinal.c; sourceTree = "<group>"; };
+		A8CC01C7AFBFBEEB4E03C2F9 /* Render.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Render.h; sourceTree = "<group>"; };
+		AA14CC30CF81E3E4549CAEC4 /* LZConveyor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LZConveyor.h; sourceTree = "<group>"; };
+		AA1CA7F5A78A1D620109B9BC /* Game.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Game.h; sourceTree = "<group>"; };
+		AB107AEF4720B5F021D32844 /* RotatingJunction.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RotatingJunction.h; sourceTree = "<group>"; };
+		ABAF9719EE1C7007A66ED4C4 /* Video.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Video.c; sourceTree = "<group>"; };
+		ABD9E3756C1FEDBC3C616E41 /* Object.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Object.c; sourceTree = "<group>"; };
+		ACD6E1855DFF33DF24253C93 /* RunningDisc.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RunningDisc.h; sourceTree = "<group>"; };
+		AD0A8D8B4A8D79055E505022 /* Pole.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Pole.h; sourceTree = "<group>"; };
+		B1D5597FB0EEEE760BBFD709 /* Flamethrower.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Flamethrower.c; sourceTree = "<group>"; };
+		B2492D8DEB9C2CB803B858AC /* ChainStomp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ChainStomp.c; sourceTree = "<group>"; };
+		B278BF9E7EA6C992B522C8BA /* BossBall.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BossBall.h; sourceTree = "<group>"; };
+		B30CE322B1E351BF9EF51D4F /* BossMarble.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BossMarble.h; sourceTree = "<group>"; };
+		B4EE2A49EF01EEA13C8FE8C9 /* BossBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BossBlock.h; sourceTree = "<group>"; };
+		B5A0E9379B7988E64823F73B /* FloatingBlock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = FloatingBlock.c; sourceTree = "<group>"; };
+		B5CCC9DC754EA65CBDA3DB95 /* GM_Level.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GM_Level.c; sourceTree = "<group>"; };
+		B74DED0859AD4995DF334410 /* Ending.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Ending.h; sourceTree = "<group>"; };
+		B77D03D9D82ED6D11C286C58 /* LevelDraw.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LevelDraw.h; sourceTree = "<group>"; };
+		B7FCC47D36FD4C5D931C1D10 /* Button.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Button.c; sourceTree = "<group>"; };
+		B886E249CDC97C5AAF7BB3E9 /* GM_Title.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GM_Title.h; sourceTree = "<group>"; };
+		B88DBEB3EDF484F853A2C105 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		B8B15657CF64B3584D487CCB /* Checkpoint.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Checkpoint.h; sourceTree = "<group>"; };
+		B933B6F9B6E3E240908F5B4B /* Nemesis.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Nemesis.c; sourceTree = "<group>"; };
+		B98A64AB71C0D8CABB13F16A /* SBZConveyor.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SBZConveyor.c; sourceTree = "<group>"; };
+		BA400A125EF20152762B43AB /* Fan.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Fan.h; sourceTree = "<group>"; };
+		BA91C35B6DA42F248A625628 /* LavaGeyser.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LavaGeyser.c; sourceTree = "<group>"; };
+		BC03E50803A61785D3D2F520 /* SmashBlock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SmashBlock.c; sourceTree = "<group>"; };
+		BC665DFDF5594763AFACEA2A /* FloatingBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FloatingBlock.h; sourceTree = "<group>"; };
+		BD571255155B9F378C48A2EA /* Yadrin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Yadrin.h; sourceTree = "<group>"; };
+		BF27281505CF374FECC466AC /* LevelScroll.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LevelScroll.h; sourceTree = "<group>"; };
+		C0A09BF6BF8396BBAFD0F05B /* Kosinski.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Kosinski.c; sourceTree = "<group>"; };
+		C11DE926F26C1542B09F6259 /* SpecialResult.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpecialResult.h; sourceTree = "<group>"; };
+		C145C80340DFC464FA83C6B2 /* VDP.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VDP.h; sourceTree = "<group>"; };
+		C1DF1FF5F55AB8BCAF38BD05 /* ObjectAssets.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ObjectAssets.h; sourceTree = "<group>"; };
+		C297A790501E8E8E3C9C9776 /* Sonic.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sonic.c; sourceTree = "<group>"; };
+		C5A4068CD261C403AEB22B7C /* AirBubbles.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = AirBubbles.c; sourceTree = "<group>"; };
+		C6A8B7173D70944896D90F49 /* SpecialStageBG.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpecialStageBG.c; sourceTree = "<group>"; };
+		C747A6A2AE1D72B227581A55 /* LevelDraw.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LevelDraw.c; sourceTree = "<group>"; };
+		C89E4753B852E7E1109F5F57 /* Types.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Types.h; sourceTree = "<group>"; };
+		C8E2D4A28007FE6D24D06678 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		C9D604C0D98DA09F447F9713 /* BossLabyrinth.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BossLabyrinth.h; sourceTree = "<group>"; };
+		C9E67D6FBF4E1AC8E2AF1CB4 /* BossGreenHill.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BossGreenHill.c; sourceTree = "<group>"; };
+		CB0BDB115178873318B24FB0 /* LevelCollision.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LevelCollision.h; sourceTree = "<group>"; };
+		CBF08CCBCF8B109C5BCC8A79 /* Cannonball.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Cannonball.c; sourceTree = "<group>"; };
+		CC4C849B4A98AA16EBE98EA7 /* Roller.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Roller.h; sourceTree = "<group>"; };
+		CD8C7C4A7233DD06AD5BAAC1 /* Spring.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Spring.c; sourceTree = "<group>"; };
+		CDD409F13448E3BB351ECB0E /* GeyserMaker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeyserMaker.h; sourceTree = "<group>"; };
+		CE6A7CE8683D1BAC5B457F83 /* parse.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = parse.c; sourceTree = "<group>"; };
+		CF8AD4BDD7996AA5863FE58B /* Demo.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Demo.c; sourceTree = "<group>"; };
+		CFEF511120600888CB65716F /* dct64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = dct64.c; sourceTree = "<group>"; };
+		D035F51DC66D1A424D2C4E09 /* LZBlocks.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LZBlocks.h; sourceTree = "<group>"; };
+		D2A1E5F55404CF89D73683A3 /* Saw.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Saw.c; sourceTree = "<group>"; };
+		D383D75DE3B845FD930BA38A /* VanishingPlatform.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VanishingPlatform.h; sourceTree = "<group>"; };
+		D3C85DA0956676553B6A2D04 /* Sonic.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sonic.h; sourceTree = "<group>"; };
+		D438B538929305AFADE63594 /* AirBubbles.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AirBubbles.h; sourceTree = "<group>"; };
+		D4465C725377356D38C8F2F4 /* Harpoon.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Harpoon.c; sourceTree = "<group>"; };
+		D549CEE745C73D13D34A3517 /* GeyserMaker.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GeyserMaker.c; sourceTree = "<group>"; };
+		D54D446D98158B16DEFCB16E /* LavaGeyser.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LavaGeyser.h; sourceTree = "<group>"; };
+		D5DBD822D54853C9709F32D0 /* LevelFixtures.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LevelFixtures.c; sourceTree = "<group>"; };
+		D63C0B4FB2FD5A5D45E70EA9 /* HiddenBonus.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = HiddenBonus.c; sourceTree = "<group>"; };
+		D73495FAFF1DE7965D664C78 /* tabinit.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = tabinit.c; sourceTree = "<group>"; };
+		D846CD973CA566E8ADBC3C40 /* frame.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = frame.c; sourceTree = "<group>"; };
+		D8C18CF33940B1000A803A5F /* PushBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PushBlock.h; sourceTree = "<group>"; };
+		D9D3FE7EC1503319AAABCACD /* BossFinal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BossFinal.h; sourceTree = "<group>"; };
+		DD0A93252538FFC50FABEF5A /* Bomb.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Bomb.h; sourceTree = "<group>"; };
+		DD56FA64026ACB45EEF10DC8 /* PaletteCycle.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PaletteCycle.h; sourceTree = "<group>"; };
+		DD888458A8184FD725ACFDA2 /* Basaran.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Basaran.c; sourceTree = "<group>"; };
+		DE15E2DC39684B0067717E48 /* Explosion.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Explosion.h; sourceTree = "<group>"; };
+		DE21489E07F61172E492F260 /* LargeGrass.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LargeGrass.h; sourceTree = "<group>"; };
+		DE89C915CFEA49031AA9303A /* Yadrin.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Yadrin.c; sourceTree = "<group>"; };
+		DF3E597AED8F196D0379E11D /* SpinPlatform.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpinPlatform.c; sourceTree = "<group>"; };
+		E1D2A0956497CF09354609FA /* LevelCollision.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LevelCollision.c; sourceTree = "<group>"; };
+		E283D3DFBE82AE347B019F0B /* BossFire.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BossFire.h; sourceTree = "<group>"; };
+		E34868D3C6AA6AA594728533 /* Bomb.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Bomb.c; sourceTree = "<group>"; };
+		E36FBFDDA8122F928CFCCD19 /* Teleporter.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Teleporter.c; sourceTree = "<group>"; };
+		E3AE7DFB71E30D01ADC4E9A9 /* Bumper.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Bumper.c; sourceTree = "<group>"; };
+		E4720FF1F8D2EE10C129B720 /* Basaran.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Basaran.h; sourceTree = "<group>"; };
+		E54D414D55E6046F7B178492 /* GlassBlock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlassBlock.h; sourceTree = "<group>"; };
+		E5D9618091815D0CAF43D640 /* BossMarble.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BossMarble.c; sourceTree = "<group>"; };
+		E637E5026729BDF95F5E16EA /* DevConsoleServer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = DevConsoleServer.c; sourceTree = "<group>"; };
+		E661E54F7A0FBBA19AD3A7E3 /* Burrobot.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Burrobot.h; sourceTree = "<group>"; };
+		E92F783B2CB3DA106EEE9BDD /* Staircase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Staircase.h; sourceTree = "<group>"; };
+		E94DD0F7615F293B1FEF35C0 /* HUD.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = HUD.c; sourceTree = "<group>"; };
+		EA9A69C99328E0A3D4F978BA /* Caterkiller.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Caterkiller.h; sourceTree = "<group>"; };
+		EB5D6E7E7D6AA397569D2000 /* LZWaterfall.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LZWaterfall.c; sourceTree = "<group>"; };
+		EBA1264DA38897DE9F953E2D /* index.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = index.c; sourceTree = "<group>"; };
+		EBA57504492C1C290643DC89 /* SpecialStage.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = SpecialStage.c; sourceTree = "<group>"; };
+		EDD3AE48D72267702D1B34E1 /* Button.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Button.h; sourceTree = "<group>"; };
+		F04B75B2A54DA6DC7CBFDF0B /* System.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = System.c; sourceTree = "<group>"; };
+		F1F378410E7A8E84F1F31A3B /* ObjectAssets.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ObjectAssets.c; sourceTree = "<group>"; };
+		F3194320CA0DB363DC4463CB /* BossStarLight.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BossStarLight.c; sourceTree = "<group>"; };
+		F3ACF3FE98039B4274CD4B78 /* SBZConveyor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SBZConveyor.h; sourceTree = "<group>"; };
+		F432E80CBBD630B6A75F02B8 /* GM_Special.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GM_Special.c; sourceTree = "<group>"; };
+		F483F7AC9FA171BFE005B059 /* Burrobot.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Burrobot.c; sourceTree = "<group>"; };
+		F596ED748ABB0941BB82AC14 /* FlapDoor.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = FlapDoor.c; sourceTree = "<group>"; };
+		F64537EB0DF653F245FEFC6C /* LZWaterFeatures.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LZWaterFeatures.c; sourceTree = "<group>"; };
+		F69D9240030642CECEBD85F1 /* TitleCard.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TitleCard.h; sourceTree = "<group>"; };
+		F6CEFA2C3F01CDD929986CD1 /* SpecialStage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpecialStage.h; sourceTree = "<group>"; };
+		F7D04E7E94BD4169818BC1E7 /* LZBlocks.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LZBlocks.c; sourceTree = "<group>"; };
+		FA2CB84EAB10A6BA4543AC14 /* RotatingJunction.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = RotatingJunction.c; sourceTree = "<group>"; };
+		FA472F8AE79FC0637C330E6D /* LavaMaker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LavaMaker.h; sourceTree = "<group>"; };
+		FADC12CE6248C31ECA4ABD65 /* HiddenBonus.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HiddenBonus.h; sourceTree = "<group>"; };
+		FAFA1C1873A61F1F5BAD4E7E /* PLC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PLC.h; sourceTree = "<group>"; };
+		FC042B01BD3E35ACA6093804 /* Electrocuter.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Electrocuter.c; sourceTree = "<group>"; };
+		FC36DCE4D32A1C539B0261D8 /* GHZBridge.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = GHZBridge.c; sourceTree = "<group>"; };
+		FC53E7794212CFC1DE337099 /* layer1.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = layer1.c; sourceTree = "<group>"; };
+		FD7724A351C7AEBA8F366B6E /* stringbuf.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = stringbuf.c; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2F49B6379F47E8FA1A5D0B25 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD6218FDA23966CCD1A8058A /* UIKit.framework in Frameworks */,
+				8C1C60ED7AE258D5C06124F1 /* Foundation.framework in Frameworks */,
+				520E15214D72C7A9D004AEE4 /* CoreFoundation.framework in Frameworks */,
+				2545727401DAF0E239B97097 /* CoreGraphics.framework in Frameworks */,
+				20E556D3908E634FE58A77C1 /* QuartzCore.framework in Frameworks */,
+				E2DAB768DE63AB0411365AE5 /* Metal.framework in Frameworks */,
+				D01F2E793ACFE7610E7DEF5D /* OpenGLES.framework in Frameworks */,
+				8A125D3DD760DB33240119E2 /* CoreVideo.framework in Frameworks */,
+				5BE6B6FA4C9C9A76059F9CF5 /* CoreAudio.framework in Frameworks */,
+				D0662BD12C8F8DBA4A792CB4 /* AudioToolbox.framework in Frameworks */,
+				9A0804A406DC05C3856CD712 /* AVFoundation.framework in Frameworks */,
+				DCB84AB55C092BA86AB92FC8 /* GameController.framework in Frameworks */,
+				3D116366CD617317F7F3A06C /* CoreMotion.framework in Frameworks */,
+				7B03C62FD07797B76DC6862D /* CoreHaptics.framework in Frameworks */,
+				21E14C8A6EC654537BAA7BA8 /* CoreBluetooth.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1B58461506BE8249965C5965 = {
+			isa = PBXGroup;
+			children = (
+				C52A9B1D83C8AFD2CED0AABA /* android */,
+				E7264DFA8B12CF3F941D1951 /* ios */,
+				EF68C3F5D3ED103AF07DA679 /* src */,
+				402A2E4F82ECDA369A8725C5 /* audio_source */,
+				BD6006C05BC6FE40F711CA33 /* Frameworks */,
+				34CA4A5303401FE06CCEAE62 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		34CA4A5303401FE06CCEAE62 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				48F03FDCAC5A1616F7D42A86 /* SoniCPort.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		38D08DB7566A501C3C7699CE /* Object */ = {
+			isa = PBXGroup;
+			children = (
+				C5A4068CD261C403AEB22B7C /* AirBubbles.c */,
+				D438B538929305AFADE63594 /* AirBubbles.h */,
+				9FF6F9F2BA2B940D1CC8234F /* BallHog.c */,
+				3AD7B46B5E171B1E99C7B440 /* BallHog.h */,
+				DD888458A8184FD725ACFDA2 /* Basaran.c */,
+				E4720FF1F8D2EE10C129B720 /* Basaran.h */,
+				E34868D3C6AA6AA594728533 /* Bomb.c */,
+				DD0A93252538FFC50FABEF5A /* Bomb.h */,
+				32C9B9A4E36D1305D01AED2D /* BossBall.c */,
+				B278BF9E7EA6C992B522C8BA /* BossBall.h */,
+				814A511144D977D472733189 /* BossBlock.c */,
+				B4EE2A49EF01EEA13C8FE8C9 /* BossBlock.h */,
+				A7A23A6E990DDE9A5E08586C /* BossFinal.c */,
+				D9D3FE7EC1503319AAABCACD /* BossFinal.h */,
+				54E20D20B4D0628442DE70A1 /* BossFire.c */,
+				E283D3DFBE82AE347B019F0B /* BossFire.h */,
+				C9E67D6FBF4E1AC8E2AF1CB4 /* BossGreenHill.c */,
+				924220841A7864B0EA11DE77 /* BossGreenHill.h */,
+				1247F007AECF2260EC032384 /* BossLabyrinth.c */,
+				C9D604C0D98DA09F447F9713 /* BossLabyrinth.h */,
+				E5D9618091815D0CAF43D640 /* BossMarble.c */,
+				B30CE322B1E351BF9EF51D4F /* BossMarble.h */,
+				41B0923CBF0A2662D0BDEF5F /* BossSpringYard.c */,
+				2D619DBE271C881758ED2485 /* BossSpringYard.h */,
+				F3194320CA0DB363DC4463CB /* BossStarLight.c */,
+				2EF64766EDDC08804D02C21B /* BossStarLight.h */,
+				E3AE7DFB71E30D01ADC4E9A9 /* Bumper.c */,
+				F483F7AC9FA171BFE005B059 /* Burrobot.c */,
+				E661E54F7A0FBBA19AD3A7E3 /* Burrobot.h */,
+				B7FCC47D36FD4C5D931C1D10 /* Button.c */,
+				EDD3AE48D72267702D1B34E1 /* Button.h */,
+				13FD62FBC385A5A0113A86BE /* BuzzBomber.c */,
+				CBF08CCBCF8B109C5BCC8A79 /* Cannonball.c */,
+				7F7171181DCF43196C133784 /* Cannonball.h */,
+				282562F9A9C58BED226FDDF1 /* Capsule.c */,
+				2CE2073764A86ACA7332BB43 /* Caterkiller.c */,
+				EA9A69C99328E0A3D4F978BA /* Caterkiller.h */,
+				B2492D8DEB9C2CB803B858AC /* ChainStomp.c */,
+				6EAFC93B283ED09A1143C7CF /* ChainStomp.h */,
+				717A5535A15E9977D9A45C15 /* Checkpoint.c */,
+				B8B15657CF64B3584D487CCB /* Checkpoint.h */,
+				0901D56281765FA56D65014E /* Chopper.c */,
+				66B6FDB7C103112EAE3BD726 /* Collapse.c */,
+				8BD5A272C9E7686E54930C76 /* Crabmeat.c */,
+				2B4B010A5163DF6EA4ABC82E /* Credits.c */,
+				70B848F9714BF0B38FE3E26B /* DrownCount.c */,
+				A2F4D0B30323C50602D4B9B0 /* DrownCount.h */,
+				FC042B01BD3E35ACA6093804 /* Electrocuter.c */,
+				744E740D0C23BC8FEA0056BB /* Electrocuter.h */,
+				2431C174550BD04D88449276 /* Elevator.c */,
+				254B2192E872B76E9C0CD68D /* Elevator.h */,
+				5A5100E1A2EF8A0727F88895 /* Ending.c */,
+				B74DED0859AD4995DF334410 /* Ending.h */,
+				09C9B301F47B5B2EB2D7DDB3 /* Explosion.c */,
+				DE15E2DC39684B0067717E48 /* Explosion.h */,
+				A474DD08D34D0AEA9CD7AFD6 /* Fan.c */,
+				BA400A125EF20152762B43AB /* Fan.h */,
+				B1D5597FB0EEEE760BBFD709 /* Flamethrower.c */,
+				1F38E2E48C8835A27A1E5B8A /* Flamethrower.h */,
+				F596ED748ABB0941BB82AC14 /* FlapDoor.c */,
+				14103548F0B9AA7C4235C0A7 /* FlapDoor.h */,
+				B5A0E9379B7988E64823F73B /* FloatingBlock.c */,
+				BC665DFDF5594763AFACEA2A /* FloatingBlock.h */,
+				7ED7A2BC24389861705B8ECF /* GameOverCard.c */,
+				916DAC0BF68FE63774383AFE /* Gargoyle.c */,
+				06AA120967312594A0026FAA /* Gargoyle.h */,
+				D549CEE745C73D13D34A3517 /* GeyserMaker.c */,
+				CDD409F13448E3BB351ECB0E /* GeyserMaker.h */,
+				FC36DCE4D32A1C539B0261D8 /* GHZBridge.c */,
+				75B2C299EFE2E4A431A17C1C /* GHZEdge.c */,
+				39536D8B771A4EC5EA4ACD10 /* GHZRock.c */,
+				225DA81DA166CBC57B6381F3 /* GiantRing.c */,
+				84A1C06EFBB2A22495C94B50 /* GiantRing.h */,
+				A09689A1E1705935E701C07D /* GirderBlock.c */,
+				755A7493687621236A0CE6C0 /* GirderBlock.h */,
+				A61AE65B7EEDA6AF82857BCC /* GlassBlock.c */,
+				E54D414D55E6046F7B178492 /* GlassBlock.h */,
+				7452F012617D0CDB4B3CFB05 /* GrassFire.c */,
+				8024F9D0882235EC614D303A /* GrassFire.h */,
+				D4465C725377356D38C8F2F4 /* Harpoon.c */,
+				0909867D4530A91B8B8DF5C4 /* Harpoon.h */,
+				D63C0B4FB2FD5A5D45E70EA9 /* HiddenBonus.c */,
+				FADC12CE6248C31ECA4ABD65 /* HiddenBonus.h */,
+				A30DDC76BC46C0D22AE88027 /* HUD.c */,
+				7E47A56494F940FAEBCEDFAE /* LargeGrass.c */,
+				DE21489E07F61172E492F260 /* LargeGrass.h */,
+				087D0CA4F400BA8EF38A667B /* LavaBall.c */,
+				48443BB4DEB64B9041EE1A3E /* LavaBall.h */,
+				BA91C35B6DA42F248A625628 /* LavaGeyser.c */,
+				D54D446D98158B16DEFCB16E /* LavaGeyser.h */,
+				8E636EDBB52F75BCB2E26EED /* LavaMaker.c */,
+				FA472F8AE79FC0637C330E6D /* LavaMaker.h */,
+				693585B8ACC77278097591E6 /* LavaWall.c */,
+				7D79740833C670FBC901D4F0 /* LavaWall.h */,
+				D5DBD822D54853C9709F32D0 /* LevelFixtures.c */,
+				F7D04E7E94BD4169818BC1E7 /* LZBlocks.c */,
+				D035F51DC66D1A424D2C4E09 /* LZBlocks.h */,
+				A2D70583CA6707E5850C407D /* LZConveyor.c */,
+				AA14CC30CF81E3E4549CAEC4 /* LZConveyor.h */,
+				EB5D6E7E7D6AA397569D2000 /* LZWaterfall.c */,
+				757DFB3C103AC629067E9CBB /* LZWaterfall.h */,
+				172FDC5049555058AD0BC307 /* MarbleBrick.c */,
+				54F79DC2E2613E91DD4E6542 /* MarbleBrick.h */,
+				9D290A231ED5EB4E59CC4A28 /* Monitor.c */,
+				65BD2C928C25718CB015474A /* Motobug.c */,
+				07CEDF06D15C5AE904B48B1B /* MovingBlock.c */,
+				201401F0E65643EF7294A744 /* MovingBlock.h */,
+				4A8EFF05613B68984A24489D /* Newtron.c */,
+				F1F378410E7A8E84F1F31A3B /* ObjectAssets.c */,
+				C1DF1FF5F55AB8BCAF38BD05 /* ObjectAssets.h */,
+				870B02A23272390825FDA9FF /* Orbinaut.c */,
+				2687C16E4D2FCFFC2078C3D2 /* Orbinaut.h */,
+				1F57BDB1C87C1F595D888381 /* Platform.c */,
+				77F7B586AEFE0B66C04B7C16 /* Pole.c */,
+				AD0A8D8B4A8D79055E505022 /* Pole.h */,
+				1345FD52E177678DCEE6FF05 /* PSB.c */,
+				865EB30FDD6A524647610E7B /* PushBlock.c */,
+				D8C18CF33940B1000A803A5F /* PushBlock.h */,
+				1AB58BEBAACB1A9F496D6AA8 /* Ring.c */,
+				8BEA10EAF314ACB599B571B4 /* Roller.c */,
+				CC4C849B4A98AA16EBE98EA7 /* Roller.h */,
+				FA2CB84EAB10A6BA4543AC14 /* RotatingJunction.c */,
+				AB107AEF4720B5F021D32844 /* RotatingJunction.h */,
+				68A2ACB989649BBDBFC195A1 /* RunningDisc.c */,
+				ACD6E1855DFF33DF24253C93 /* RunningDisc.h */,
+				D2A1E5F55404CF89D73683A3 /* Saw.c */,
+				474058C6EAF5CC7ECFB5FAE4 /* Saw.h */,
+				B98A64AB71C0D8CABB13F16A /* SBZConveyor.c */,
+				F3ACF3FE98039B4274CD4B78 /* SBZConveyor.h */,
+				6B5AA8215A1CABEDA816E342 /* ScrapEggman.c */,
+				02ED9177FCFC7E3A493FFDB0 /* ScrapEggman.h */,
+				40E24326734FFE34828FB4B6 /* ScrapStomp.c */,
+				267E22D88E5FA249EB420753 /* ScrapStomp.h */,
+				0FAB90C25B3D7FB57FEE5093 /* Seesaw.c */,
+				18DC6FD9DCBC4E8C585B0D50 /* Seesaw.h */,
+				17A0FAD29D85886E66911DC0 /* ShieldInvincibility.c */,
+				1D06C76E3258975D413EB068 /* Signpost.c */,
+				5B5A84500B8AE30E9754294B /* SmallDoor.c */,
+				A6507F53D754D500AA08C08C /* SmallDoor.h */,
+				BC03E50803A61785D3D2F520 /* SmashBlock.c */,
+				3D06734F2F915BA3622AB522 /* SmashBlock.h */,
+				C297A790501E8E8E3C9C9776 /* Sonic.c */,
+				D3C85DA0956676553B6A2D04 /* Sonic.h */,
+				874B669A66B63AB0B16E57BC /* SpecialResult.c */,
+				C11DE926F26C1542B09F6259 /* SpecialResult.h */,
+				0E4EE34D5B9504B2286964F8 /* SpecialSonic.c */,
+				30A56C7384B78F714D6AB3E0 /* SpecialSonic.h */,
+				8378103A1607B5B9E65D2228 /* SpikeBall.c */,
+				22D09FFF1DC253666DBC626C /* SpikeBall.h */,
+				53A9D253C1F27F9057AD482F /* Spikes.c */,
+				103041D09A63ACA3641E7CBE /* SpinConveyor.c */,
+				2FDCABA76F5A63ACDD993CC6 /* SpinConveyor.h */,
+				DF3E597AED8F196D0379E11D /* SpinPlatform.c */,
+				952FFE711F55C1C6FBCC5F5B /* SpinPlatform.h */,
+				CD8C7C4A7233DD06AD5BAAC1 /* Spring.c */,
+				3E90FF1FC7FFC933EA7C4903 /* Staircase.c */,
+				E92F783B2CB3DA106EEE9BDD /* Staircase.h */,
+				E36FBFDDA8122F928CFCCD19 /* Teleporter.c */,
+				2118D772BC3420F2BEDA9282 /* Teleporter.h */,
+				01E399D81B50151AA16C93B2 /* TitleCard.c */,
+				F69D9240030642CECEBD85F1 /* TitleCard.h */,
+				27B34B4F67405553BEA6ECB2 /* TitleSonic.c */,
+				1A38B9E2101BA44F25327917 /* VanishingPlatform.c */,
+				D383D75DE3B845FD930BA38A /* VanishingPlatform.h */,
+				74BB6578EADB7A635A51C427 /* WaterSurface.c */,
+				8B554E03A1F5B41150607C53 /* WaterSurface.h */,
+				DE89C915CFEA49031AA9303A /* Yadrin.c */,
+				BD571255155B9F378C48A2EA /* Yadrin.h */,
+			);
+			path = Object;
+			sourceTree = "<group>";
+		};
+		3AEC97D4AE87066F794AB530 /* compat */ = {
+			isa = PBXGroup;
+			children = (
+				53827088DF38B128F908E37F /* compat_str.c */,
+				59094DA2A74175609AE61576 /* compat.c */,
+			);
+			path = compat;
+			sourceTree = "<group>";
+		};
+		425E660F9E2F93F9CA313A41 /* SDL2 */ = {
+			isa = PBXGroup;
+			children = (
+				23EDA49DC55D078C1AE7A5B3 /* Input.c */,
+				BC83961D810241FCA82C1001 /* Menu.c */,
+				5A06961D810241FCA82C1001 /* Storage.c */,
+				BC83961D810241FCA82C1002 /* SafeArea.m */,
+				4717974B39C68EF4C7DAB226 /* Render.c */,
+				A8CC01C7AFBFBEEB4E03C2F9 /* Render.h */,
+				0CE3409323BB8A346E2EFB30 /* Sound.c */,
+				F04B75B2A54DA6DC7CBFDF0B /* System.c */,
+			);
+			path = SDL2;
+			sourceTree = "<group>";
+		};
+		4913315C86946CE27D6988BE /* libmpg123 */ = {
+			isa = PBXGroup;
+			children = (
+				CFEF511120600888CB65716F /* dct64.c */,
+				6F8D767D1F58FA0EDA4BD60D /* dither.c */,
+				870D20EAE04E833B90D1F55A /* equalizer.c */,
+				41D9074DBCB2D468217676DC /* feature.c */,
+				8ADA04FD0D6D8EEEF7ECF946 /* format.c */,
+				D846CD973CA566E8ADBC3C40 /* frame.c */,
+				11E1BEE910DB15DE16F36DB1 /* icy.c */,
+				2854755F4D9607ABD5675E8F /* icy2utf8.c */,
+				785E8051D657B94BCEAA973E /* id3.c */,
+				EBA1264DA38897DE9F953E2D /* index.c */,
+				FC53E7794212CFC1DE337099 /* layer1.c */,
+				9402E2394482188FB288B08D /* layer2.c */,
+				52FC33E4402F882B6D46855F /* layer3.c */,
+				610D4F976DFFCCA86082F547 /* lfs_wrap.c */,
+				7CD7A0571BADCA0AFCD364D6 /* libmpg123.c */,
+				1E34AC0D95FCE3DCF09174B0 /* ntom.c */,
+				05EC52DA6F6AD59B8A5733EC /* optimize.c */,
+				CE6A7CE8683D1BAC5B457F83 /* parse.c */,
+				4B17F18006C61CAF695DC0D6 /* readers.c */,
+				FD7724A351C7AEBA8F366B6E /* stringbuf.c */,
+				74A216B532CE34CD785A372B /* synth.c */,
+				D73495FAFF1DE7965D664C78 /* tabinit.c */,
+			);
+			path = libmpg123;
+			sourceTree = "<group>";
+		};
+		4BA6E726139037AB1F30B2F1 /* jni */ = {
+			isa = PBXGroup;
+			children = (
+				E32828AB3496D43CBA267E81 /* mpg123 */,
+			);
+			path = jni;
+			sourceTree = "<group>";
+		};
+		54D90844779FF18940EBC693 /* resources */ = {
+			isa = PBXGroup;
+			children = (
+				69EA05D6D62AF0FBE44C9FE1 /* AppIcon.png */,
+			);
+			path = resources;
+			sourceTree = "<group>";
+		};
+		B03B2B2D661B1BFD61707A8F /* app */ = {
+			isa = PBXGroup;
+			children = (
+				4BA6E726139037AB1F30B2F1 /* jni */,
+			);
+			path = app;
+			sourceTree = "<group>";
+		};
+		BD6006C05BC6FE40F711CA33 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				2B4E1FA370D9D140D18814B5 /* AudioToolbox.framework */,
+				3C05DDE966CBE200C85F6C30 /* AVFoundation.framework */,
+				03D1BCA52204FDD77D6C8C50 /* CoreAudio.framework */,
+				33ADAB3934ABBCE414D1F9C5 /* CoreBluetooth.framework */,
+				4394101388EC29BFB85A91DB /* CoreFoundation.framework */,
+				43C966381C9D10AA14FDDCF6 /* CoreGraphics.framework */,
+				4438535546DA27E5DD430C58 /* CoreHaptics.framework */,
+				217F2EF11F87DF076DFA23D1 /* CoreMotion.framework */,
+				06BB576C4B165AA192785A22 /* CoreVideo.framework */,
+				1C78D8D6C3B06A2C78E4C0D2 /* Foundation.framework */,
+				9ED91E516B4B3F9D29AB67C6 /* GameController.framework */,
+				C8E2D4A28007FE6D24D06678 /* Metal.framework */,
+				1380DAC082B50C79606DFDCB /* OpenGLES.framework */,
+				2AD0A88E21706BE6160D6DCE /* QuartzCore.framework */,
+				B88DBEB3EDF484F853A2C105 /* UIKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C52A9B1D83C8AFD2CED0AABA /* android */ = {
+			isa = PBXGroup;
+			children = (
+				B03B2B2D661B1BFD61707A8F /* app */,
+			);
+			path = android;
+			sourceTree = "<group>";
+		};
+		E32828AB3496D43CBA267E81 /* mpg123 */ = {
+			isa = PBXGroup;
+			children = (
+				3AEC97D4AE87066F794AB530 /* compat */,
+				4913315C86946CE27D6988BE /* libmpg123 */,
+			);
+			path = mpg123;
+			sourceTree = "<group>";
+		};
+		E7264DFA8B12CF3F941D1951 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				54D90844779FF18940EBC693 /* resources */,
+			);
+			path = ios;
+			sourceTree = "<group>";
+		};
+		E99AA9AE91D664529461D75F /* Backend */ = {
+			isa = PBXGroup;
+			children = (
+				425E660F9E2F93F9CA313A41 /* SDL2 */,
+				39D0A4BC9CBD2C27FE66A44F /* Joypad.c */,
+				9DD682CA00D0432848B7C893 /* Joypad.h */,
+				2FCD634A6B8253058D724116 /* MegaDrive.c */,
+				9E5AD5B9C23277205D875ABA /* MegaDrive.h */,
+				35F043678FE8EF4DE8DE143A /* Sound.h */,
+				4F8FC5C4FB9011371C009F9E /* VDP.c */,
+				C145C80340DFC464FA83C6B2 /* VDP.h */,
+			);
+			path = Backend;
+			sourceTree = "<group>";
+		};
+		EF68C3F5D3ED103AF07DA679 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				E99AA9AE91D664529461D75F /* Backend */,
+				38D08DB7566A501C3C7699CE /* Object */,
+				64B649DA7BDEE483792F40C3 /* Constants.h */,
+				CF8AD4BDD7996AA5863FE58B /* Demo.c */,
+				57E50D7877A006ECEEE22660 /* Demo.h */,
+				35D32777DDCC4247CE0846FB /* DevConsole.h */,
+				5741E4725FBE85BE025C028F /* DevConsoleNet.h */,
+				E637E5026729BDF95F5E16EA /* DevConsoleServer.c */,
+				7F117E8D010C0D6D1696415E /* Game.c */,
+				AA1CA7F5A78A1D620109B9BC /* Game.h */,
+				135A988CFBAF4E837B331C98 /* GM_Ending.c */,
+				A6843519F1C364434E874DDC /* GM_Ending.h */,
+				B5CCC9DC754EA65CBDA3DB95 /* GM_Level.c */,
+				29D2698AAAF5E94DB3661903 /* GM_Level.h */,
+				5C542182F3F827F9346AB583 /* GM_Sega.c */,
+				936B336DFD2972D133C2DC45 /* GM_Sega.h */,
+				F432E80CBBD630B6A75F02B8 /* GM_Special.c */,
+				296BDE3576C0BE4592DB2C2E /* GM_Special.h */,
+				84144148F74C8B61BBB28AA4 /* GM_Title.c */,
+				5A034148F74C8B61BBB28AA4 /* SaveGame.c */,
+				B886E249CDC97C5AAF7BB3E9 /* GM_Title.h */,
+				E94DD0F7615F293B1FEF35C0 /* HUD.c */,
+				89DDD1C50D5CAE6E241E9876 /* HUD.h */,
+				C0A09BF6BF8396BBAFD0F05B /* Kosinski.c */,
+				1E2CCEE7D945B54105FD77BC /* Kosinski.h */,
+				7D97F750A6B1C74F3C4643E6 /* Level.c */,
+				5CE09A2FB6B94CFFF8BC0A28 /* Level.h */,
+				E1D2A0956497CF09354609FA /* LevelCollision.c */,
+				CB0BDB115178873318B24FB0 /* LevelCollision.h */,
+				C747A6A2AE1D72B227581A55 /* LevelDraw.c */,
+				B77D03D9D82ED6D11C286C58 /* LevelDraw.h */,
+				A21AF55E7D5B82927DE31E3A /* LevelScroll.c */,
+				BF27281505CF374FECC466AC /* LevelScroll.h */,
+				F64537EB0DF653F245FEFC6C /* LZWaterFeatures.c */,
+				482F0BC4F30869DD4470FCFB /* LZWaterFeatures.h */,
+				9797601E55E78CD8A77C876E /* Macros.h */,
+				A01D8040B8CA5AEC4C2ABCA4 /* Main.c */,
+				1AA8888657FFAC12CCD5395E /* MathUtil.c */,
+				0FD37D29B242C7729FD847F1 /* MathUtil.h */,
+				B933B6F9B6E3E240908F5B4B /* Nemesis.c */,
+				3BBA03579B7AA0889335F1B4 /* Nemesis.h */,
+				ABD9E3756C1FEDBC3C616E41 /* Object.c */,
+				826FA4772480A43CBC1E2AB7 /* Object.h */,
+				47CFE4BE9BB908E499B38D1C /* Palette.c */,
+				751F553910397D691965112F /* Palette.h */,
+				1C347A8ADA32593082B15F34 /* PaletteCycle.c */,
+				DD56FA64026ACB45EEF10DC8 /* PaletteCycle.h */,
+				18F0391B90037E858B85E315 /* PLC.c */,
+				FAFA1C1873A61F1F5BAD4E7E /* PLC.h */,
+				EBA57504492C1C290643DC89 /* SpecialStage.c */,
+				F6CEFA2C3F01CDD929986CD1 /* SpecialStage.h */,
+				C6A8B7173D70944896D90F49 /* SpecialStageBG.c */,
+				C89E4753B852E7E1109F5F57 /* Types.h */,
+				ABAF9719EE1C7007A66ED4C4 /* Video.c */,
+				4C850C104EC115AA0E5AB95D /* Video.h */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		794049E818CAC0E6DBBD1DB4 /* SoniCPort */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EA22DA6B36A9E110E6AAB288 /* Build configuration list for PBXNativeTarget "SoniCPort" */;
+			buildPhases = (
+				63C38FBCB58A5897B175C34F /* Build SDL2 static library */,
+				D71170257ECA1FC7C456E86D /* Sources */,
+				6C791EE6B13F8AB72874989A /* Resources */,
+				2F49B6379F47E8FA1A5D0B25 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SoniCPort;
+			packageProductDependencies = (
+			);
+			productName = SoniCPort;
+			productReference = 48F03FDCAC5A1616F7D42A86 /* SoniCPort.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		54509A200CA56BB751724A35 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					794049E818CAC0E6DBBD1DB4 = {
+						DevelopmentTeam = 9Z4MPTMZNP;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 6CEB93818852CF3A80C880CE /* Build configuration list for PBXProject "SoniCPort" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1B58461506BE8249965C5965;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 54;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				794049E818CAC0E6DBBD1DB4 /* SoniCPort */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6C791EE6B13F8AB72874989A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E29740D77B4AE0CD85E4FE5 /* AppIcon.png in Resources */,
+				D2D0075981CF559F6669334C /* audio_source in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		63C38FBCB58A5897B175C34F /* Build SDL2 static library */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build SDL2 static library";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nOUT=\"$SRCROOT/build-ios/xcode-sdl/${PLATFORM_NAME}\"\nif [ -f \"$OUT/libSDL2.a\" ] && xcrun lipo \"$OUT/libSDL2.a\" -verify_arch $ARCHS; then\n  exit 0\nfi\nmkdir -p \"$OUT\"\necho \"Building SDL2 for ${PLATFORM_NAME}...\"\nxcodebuild -project \"$SRCROOT/lib/SDL/Xcode/SDL/SDL.xcodeproj\" \\\n  -target \"Static Library-iOS\" -configuration Release \\\n  -sdk \"$PLATFORM_NAME\" IPHONEOS_DEPLOYMENT_TARGET=17.0 \\\n  ARCHS=\"$ARCHS\" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO \\\n  SYMROOT=\"$OUT/build\" build\nFOUND=\"$OUT/build/Release-$PLATFORM_NAME/libSDL2.a\"\nif [ ! -f \"$FOUND\" ]; then\n  echo \"error: libSDL2.a not found after building SDL2\" >&2\n  exit 1\nfi\ncp \"$FOUND\" \"$OUT/libSDL2.a\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D71170257ECA1FC7C456E86D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77FF00A39B4D89695AC52D7E /* AirBubbles.c in Sources */,
+				959A0CA3FB31A7FD45907CB6 /* BallHog.c in Sources */,
+				5D5119CCCDDC8DD4AA54B479 /* Basaran.c in Sources */,
+				331E32BC17AF1E018C3B5044 /* Bomb.c in Sources */,
+				781843ECFE7D73467E5E428D /* BossBall.c in Sources */,
+				9A71EA592A83A4AD29B5D297 /* BossBlock.c in Sources */,
+				AF0668E9A0BFB9DDB085B855 /* BossFinal.c in Sources */,
+				02B68D62D2CFD94332DF56BA /* BossFire.c in Sources */,
+				250C342F0CFDAC4D3CC47BEA /* BossGreenHill.c in Sources */,
+				0F77754444D73D48809989CF /* BossLabyrinth.c in Sources */,
+				00DD5DE8603D731725215086 /* BossMarble.c in Sources */,
+				307E0D6DBEAEF98B38175AC9 /* BossSpringYard.c in Sources */,
+				347C29A15F307A75015F5CC9 /* BossStarLight.c in Sources */,
+				F0E0EA11CB802B88510FEEAC /* Bumper.c in Sources */,
+				6D62AD85E5B99C1540A2E676 /* Burrobot.c in Sources */,
+				DE9D76C9703C96C7E0DC02CE /* Button.c in Sources */,
+				C9EBCBAC4A1699F9A59252A3 /* BuzzBomber.c in Sources */,
+				CBE6F4345E4B570883599A33 /* Cannonball.c in Sources */,
+				BAFF838427A0ECE64F7DC989 /* Capsule.c in Sources */,
+				A089D4DD46B957096F090416 /* Caterkiller.c in Sources */,
+				39950A5331E6F334DACE4467 /* ChainStomp.c in Sources */,
+				464B6C8031698FF1772FC510 /* Checkpoint.c in Sources */,
+				A0D4022861273ECF4710FD1D /* Chopper.c in Sources */,
+				99A1CD732B59B9BC4144D036 /* Collapse.c in Sources */,
+				95CA4AE107DE64A48FE0E8B4 /* Crabmeat.c in Sources */,
+				2B99956F3BCF90AECA629C93 /* Credits.c in Sources */,
+				B63EBF359FCDACE3F1A2B627 /* Demo.c in Sources */,
+				ABEC7502308F15277E10814A /* DevConsoleServer.c in Sources */,
+				BBACE20457E41B3D200884AE /* DrownCount.c in Sources */,
+				C462A4251326DEBA3C262F6A /* Electrocuter.c in Sources */,
+				5825B3440827C6A646EAFE59 /* Elevator.c in Sources */,
+				181BA9ACF21744C1FDB2F274 /* Ending.c in Sources */,
+				D644E9A3B392686A683FC7F2 /* Explosion.c in Sources */,
+				D9F0287C294BF8F8632A1BFF /* Fan.c in Sources */,
+				A4C8913EBBD4F26E817E00C8 /* Flamethrower.c in Sources */,
+				655BF9E5674DFC0C0C926A3F /* FlapDoor.c in Sources */,
+				8DCB587CA0510840543E38F8 /* FloatingBlock.c in Sources */,
+				6AC33DE685C39CB2D793E340 /* GHZBridge.c in Sources */,
+				1A28E0B6CB3E3FF19FD7B372 /* GHZEdge.c in Sources */,
+				E75CEA56CAF6E008E0EAB25C /* GHZRock.c in Sources */,
+				8F000D4B7997E4B2088F0728 /* GM_Ending.c in Sources */,
+				8E5D89561F99B0C2F0856D16 /* GM_Level.c in Sources */,
+				F6219D07A28B89D2A3A101B9 /* GM_Sega.c in Sources */,
+				C6DC0C3AA28AB0F25B5B644B /* GM_Special.c in Sources */,
+				B09B687F0A47374E0E6036BB /* GM_Title.c in Sources */,
+				5A04687F0A47374E0E6036BB /* SaveGame.c in Sources */,
+				21928648A764E02C4DF25421 /* Game.c in Sources */,
+				0D88FA008CA4D8AAD61FB515 /* GameOverCard.c in Sources */,
+				7508202C2DBE01B459B7C294 /* Gargoyle.c in Sources */,
+				B43BAAE51AEE84C0336F17EF /* GeyserMaker.c in Sources */,
+				A3875A5B4AA5F8E6A62F83F3 /* GiantRing.c in Sources */,
+				57065EF769ACCAC3A08D16D5 /* GirderBlock.c in Sources */,
+				15A732C23F1A83E5DDF42B2B /* GlassBlock.c in Sources */,
+				6849D503F7CB8D13E80C7AF0 /* GrassFire.c in Sources */,
+				1D28545F839D06EDE5990619 /* HUD.c in Sources */,
+				4AF3F599285DC22F68B0AE9E /* HUD.c in Sources */,
+				BFFDA15AC9DA4E9141AE358F /* Harpoon.c in Sources */,
+				6ABD81E58CB265CEAAF4EACC /* HiddenBonus.c in Sources */,
+				06A987E6F7ADF5F8813B46FB /* Input.c in Sources */,
+				AB83961D810241FCA82C1001 /* Menu.c in Sources */,
+				5A05961D810241FCA82C1001 /* Storage.c in Sources */,
+				AB83961D810241FCA82C1002 /* SafeArea.m in Sources */,
+				09A0F5D9A1A7B8444F222F95 /* Joypad.c in Sources */,
+				F69E0F00C3F56EBAE05C85FF /* Kosinski.c in Sources */,
+				2FEBF23ED8E56510AAE9FF22 /* LZBlocks.c in Sources */,
+				81B159E86966A82B60405F9C /* LZConveyor.c in Sources */,
+				A27DDF1A1EA93A591C5BC697 /* LZWaterFeatures.c in Sources */,
+				954CD60B8547AAD9DA3C1C39 /* LZWaterfall.c in Sources */,
+				BD0FEA6EC521DC9DD2D0AFA5 /* LargeGrass.c in Sources */,
+				AF79121D628EE7C10A8D0A8F /* LavaBall.c in Sources */,
+				71445E6A7CFD178EFDEFA5AD /* LavaGeyser.c in Sources */,
+				3AABB98D853A87CD3A4AE280 /* LavaMaker.c in Sources */,
+				B6B4E134DE0651A04FBC8E40 /* LavaWall.c in Sources */,
+				B09599B45FDBA85678AC062C /* Level.c in Sources */,
+				388C3F20CC88EF0A64FBC6E4 /* LevelCollision.c in Sources */,
+				305D8374F88A20150CF76C9B /* LevelDraw.c in Sources */,
+				9CBD98614BD0D64A5ADFB35F /* LevelFixtures.c in Sources */,
+				D24A6048B6739356586CA623 /* LevelScroll.c in Sources */,
+				100A014B96280BFD1CC7576B /* Main.c in Sources */,
+				73AD7926D9FB999D15E28A07 /* MarbleBrick.c in Sources */,
+				D42F8EF2AE0081D18AFC07D1 /* MathUtil.c in Sources */,
+				544EB5048A0CA0D0B67DA1E2 /* MegaDrive.c in Sources */,
+				A0AAB9B2CA8EB03E02CB0A67 /* Monitor.c in Sources */,
+				A066B2D650DE3B4078C1A5E9 /* Motobug.c in Sources */,
+				84B8A17C12EF4F1CA63F958E /* MovingBlock.c in Sources */,
+				26EA0C278A6B335193295ADC /* Nemesis.c in Sources */,
+				1609676A1038568F88C3DC22 /* Newtron.c in Sources */,
+				E4583C9FF7D5DC043F8EC036 /* Object.c in Sources */,
+				30DEB4F851B9F76955B533A9 /* ObjectAssets.c in Sources */,
+				AD7284E5CAC952AB3A5B7AA5 /* Orbinaut.c in Sources */,
+				E658EF751A3D9EBB59817890 /* PLC.c in Sources */,
+				D0B6DBB9C629F93BD653967B /* PSB.c in Sources */,
+				68BCCC8ACD69E15971914EB5 /* Palette.c in Sources */,
+				BD991487632E0F0044FFA045 /* PaletteCycle.c in Sources */,
+				6F70BC243C0A945674B003CD /* Platform.c in Sources */,
+				45A18C171C7E6043702B99B9 /* Pole.c in Sources */,
+				DFC5948D98CFDA705E6516FA /* PushBlock.c in Sources */,
+				6C142287DB297E88AAD91E8D /* Render.c in Sources */,
+				DB1AD0CA0C0D48EE7AEB100D /* Ring.c in Sources */,
+				55114C68ADCB2DF94205AFCA /* Roller.c in Sources */,
+				26511A45B64CA85E027AF046 /* RotatingJunction.c in Sources */,
+				45766F29A96B00A299CAC4B9 /* RunningDisc.c in Sources */,
+				1D4A685FB477872578DA7033 /* SBZConveyor.c in Sources */,
+				0886B1D9782A7D47E850DA59 /* Saw.c in Sources */,
+				AB20AA0B4097E3A95FA12F2E /* ScrapEggman.c in Sources */,
+				E3DEDC2126CEB31FD1343D16 /* ScrapStomp.c in Sources */,
+				ED9EA4DD031ED764FDE7E13B /* Seesaw.c in Sources */,
+				481A248A3CDEA643096168D0 /* ShieldInvincibility.c in Sources */,
+				1423522D7F362F5440D87916 /* Signpost.c in Sources */,
+				7D27E0E46A9738B799728CF4 /* SmallDoor.c in Sources */,
+				810159D795E2D6AF19F91D38 /* SmashBlock.c in Sources */,
+				8677DF4BDEF6B3A503D88981 /* Sonic.c in Sources */,
+				B779FD6E0732C4ED5B0295EB /* Sound.c in Sources */,
+				5117815B713852B2A3E92113 /* SpecialResult.c in Sources */,
+				8B44AD410522CB32CBA9924F /* SpecialSonic.c in Sources */,
+				1627DB7D8B0A59DD682E7508 /* SpecialStage.c in Sources */,
+				54E9ADCFBE2C5EB3EF9F0510 /* SpecialStageBG.c in Sources */,
+				345AB1FA45786175FF7528C5 /* SpikeBall.c in Sources */,
+				2FD0BA4BBA925EC35CD9A19B /* Spikes.c in Sources */,
+				505BB50E6228AF2319B2BCE8 /* SpinConveyor.c in Sources */,
+				F0529D4FC02A793BC46C8683 /* SpinPlatform.c in Sources */,
+				35790D1D3044CAAB4F8150B0 /* Spring.c in Sources */,
+				911DCA48BDA6381A9ABA2CA0 /* Staircase.c in Sources */,
+				FE880DACF1D02F41F9C9C576 /* System.c in Sources */,
+				D841117E16EAE595B661BC64 /* Teleporter.c in Sources */,
+				6609B62B36EC6AFAEF4FA152 /* TitleCard.c in Sources */,
+				5C57D08153385F05C608D1BE /* TitleSonic.c in Sources */,
+				FBF5B2A3216A88E00857049A /* VDP.c in Sources */,
+				181AC069D5C9EC9C35673BBC /* VanishingPlatform.c in Sources */,
+				48B2B4CA1A02880F495CC609 /* Video.c in Sources */,
+				26B1E83BF8DB1455482AB522 /* WaterSurface.c in Sources */,
+				656B6F657AE0E0CEEE284E3B /* Yadrin.c in Sources */,
+				290580BDFE06C7C527356CB7 /* compat.c in Sources */,
+				6CE01C2F7BE30F37C5263406 /* compat_str.c in Sources */,
+				D49324F50152A7D88EDDDB87 /* dct64.c in Sources */,
+				5E091CA0165B26A2796CBB24 /* dither.c in Sources */,
+				C839070A7959F47620E247F3 /* equalizer.c in Sources */,
+				5816855A3D208DF1A83A6E58 /* feature.c in Sources */,
+				68778597776A270D34562332 /* format.c in Sources */,
+				C03D79769124B621741E6865 /* frame.c in Sources */,
+				5C9C5A78CCA5918F533E4BFA /* icy.c in Sources */,
+				CE8F4B34D86743A4CAFB14FF /* icy2utf8.c in Sources */,
+				FAF0F268BE2DFB1C7F4066BA /* id3.c in Sources */,
+				D8351A3AAE2B1CEE452174E0 /* index.c in Sources */,
+				FC215E6CF104ADD2263A0179 /* layer1.c in Sources */,
+				89D3C9C0A28379A35FA7CED3 /* layer2.c in Sources */,
+				B04A5E965780114A9EE205C2 /* layer3.c in Sources */,
+				76C5D5EE1518400760E4AA6F /* lfs_wrap.c in Sources */,
+				F4A39B82A7879A30575700AF /* libmpg123.c in Sources */,
+				F9417BE587266BCBE586EF99 /* ntom.c in Sources */,
+				407B08BB06494410C6F82588 /* optimize.c in Sources */,
+				2DAA86BD8695536201008289 /* parse.c in Sources */,
+				66465AB237CD759B8FFDBC54 /* readers.c in Sources */,
+				0987244C7E57CE345E67740C /* stringbuf.c in Sources */,
+				F2B3FD8C34A83B22A4B39F18 /* synth.c in Sources */,
+				1B5C7B3870720E7AB78B4937 /* tabinit.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		08D3EA9503319A420B6AE3C6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				ENABLE_BITCODE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		4AB70D50D2208DDA43826287 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9Z4MPTMZNP;
+				GCC_C_LANGUAGE_STANDARD = c99;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"SCP_REV01=1",
+					"SCP_BACKEND_SDL2=1",
+					"SCP_LIL_ENDIAN=1",
+					"HAVE_CONFIG_H=1",
+					"OPT_GENERIC=1",
+					"REAL_IS_FLOAT=1",
+				);
+				GCC_WARN_ABOUT_RETURN_TYPE = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/Resource",
+					"$(SRCROOT)/lib/SDL/include",
+					"$(SRCROOT)/ios/config",
+					"$(SRCROOT)/android/app/jni/mpg123/include",
+					"$(SRCROOT)/android/app/jni/mpg123",
+					"$(SRCROOT)/android/app/jni/mpg123/libmpg123",
+					"$(SRCROOT)/android/app/jni/mpg123/common",
+					"$(SRCROOT)/android/app/jni/mpg123/compat",
+				);
+				INFOPLIST_FILE = ios/Info.plist;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/build-ios/xcode-sdl/$(PLATFORM_NAME)",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lSDL2",
+					"-liconv",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = hk.GameHub.SoniCPort;
+				PRODUCT_NAME = SoniCPort;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9D6CA36F0C85877647D1B245 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				ENABLE_BITCODE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		C63A598B128F813E55687860 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9Z4MPTMZNP;
+				GCC_C_LANGUAGE_STANDARD = c99;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"SCP_REV01=1",
+					"SCP_BACKEND_SDL2=1",
+					"SCP_LIL_ENDIAN=1",
+					"HAVE_CONFIG_H=1",
+					"OPT_GENERIC=1",
+					"REAL_IS_FLOAT=1",
+				);
+				GCC_WARN_ABOUT_RETURN_TYPE = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/Resource",
+					"$(SRCROOT)/lib/SDL/include",
+					"$(SRCROOT)/ios/config",
+					"$(SRCROOT)/android/app/jni/mpg123/include",
+					"$(SRCROOT)/android/app/jni/mpg123",
+					"$(SRCROOT)/android/app/jni/mpg123/libmpg123",
+					"$(SRCROOT)/android/app/jni/mpg123/common",
+					"$(SRCROOT)/android/app/jni/mpg123/compat",
+				);
+				INFOPLIST_FILE = ios/Info.plist;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/build-ios/xcode-sdl/$(PLATFORM_NAME)",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lSDL2",
+					"-liconv",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = hk.GameHub.SoniCPort;
+				PRODUCT_NAME = SoniCPort;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6CEB93818852CF3A80C880CE /* Build configuration list for PBXProject "SoniCPort" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				08D3EA9503319A420B6AE3C6 /* Debug */,
+				9D6CA36F0C85877647D1B245 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EA22DA6B36A9E110E6AAB288 /* Build configuration list for PBXNativeTarget "SoniCPort" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4AB70D50D2208DDA43826287 /* Debug */,
+				C63A598B128F813E55687860 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 54509A200CA56BB751724A35 /* Project object */;
+}

@@ -1,0 +1,12 @@
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/CMakeFiles/SoniCPort.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/CMakeFiles/DeveloperConsole.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/CMakeFiles/bin2h.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/CMakeFiles/edit_cache.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/CMakeFiles/rebuild_cache.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/lib/SDL/CMakeFiles/sdl_headers_copy.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/lib/SDL/CMakeFiles/SDL2main.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/lib/SDL/CMakeFiles/SDL2-static.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/lib/SDL/CMakeFiles/SDL2_test.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/lib/SDL/CMakeFiles/uninstall.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/lib/SDL/CMakeFiles/edit_cache.dir
+/Users/hakosh/Downloads/sonic-source-only 2/github/build/lib/SDL/CMakeFiles/rebuild_cache.dir

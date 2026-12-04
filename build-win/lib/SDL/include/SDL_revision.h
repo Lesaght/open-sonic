@@ -1,0 +1,6 @@
+#define SDL_REVISION "@9b81b0a3763c336b85b915805b8f0abf3982aa3b"
+#define SDL_REVISION_NUMBER 0
+
+#ifndef SDL_REVISION
+#define SDL_REVISION ""
+#endif

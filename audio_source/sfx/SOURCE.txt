@@ -1,0 +1,4 @@
+Sound-effect WAV renders for Sonic 1 Genesis REV00, sourced from COSOM Game Preservation.
+Source catalog: https://www.cosomenterprise.com/genesis/sonic-the-hedgehog/sound-effects/
+The catalog states these were rendered through Genesis Plus GX from its unchanged REV00 source ROM.
+Audio remains property of its respective creators.

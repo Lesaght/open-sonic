@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/hakosh/Downloads/sonic-source-only 2/github/build-win/cmake_install.cmake",
+		"/Users/hakosh/Downloads/sonic-source-only 2/github/build-win/lib/SDL/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

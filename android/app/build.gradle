@@ -1,0 +1,57 @@
+def buildAsLibrary = project.hasProperty('BUILD_AS_LIBRARY');
+def buildAsApplication = !buildAsLibrary
+if (buildAsApplication) {
+    apply plugin: 'com.android.application'
+} else {
+    apply plugin: 'com.android.library'
+}
+
+// Keep the APK path used by SDL_RWFromFile while sharing the desktop soundtrack.
+def audioAssets = tasks.register('stageAudioAssets', Sync) {
+    from('../../audio_source') {
+        include '*.mp3', 'sfx/*.wav', 'sfx/SOURCE.txt'
+        into 'audio_source'
+    }
+    into layout.buildDirectory.dir('generated/gameAssets')
+}
+
+android {
+    compileSdkVersion 31
+    ndkVersion "23.1.7779620"
+    defaultConfig {
+        if (buildAsApplication) {
+            applicationId "com.sonicport.game"
+        }
+        minSdkVersion 16
+        targetSdkVersion 31
+        versionCode 1
+        versionName "1.0"
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_APP_PLATFORM=android-16", "-DANDROID_STL=c++_static"
+                abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/gameAssets'))
+    preBuild.dependsOn(audioAssets)
+    if (!project.hasProperty('EXCLUDE_NATIVE_LIBS')) {
+        sourceSets.main.jniLibs.srcDir 'libs'
+        externalNativeBuild {
+            cmake {
+                path 'jni/CMakeLists.txt'
+            }
+        }
+    }
+    lintOptions { abortOnError false }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+}

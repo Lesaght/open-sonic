@@ -1,0 +1,104 @@
+Animation/BallHog	_anim/Ball Hog.asm
+Animation/Basaran	_anim/Basaran.asm
+Animation/Bomb	_anim/Bomb Enemy.asm
+Animation/Bubbles	_anim/Bubbles.asm
+Animation/Burrobot	_anim/Burrobot.asm
+Animation/DrowningCountdown	_anim/Drowning Countdown.asm
+Animation/Eggman	_anim/Eggman.asm
+Animation/Electrocuter	_anim/Electrocuter.asm
+Animation/FZEggInShip	_anim/FZ Eggman in Ship.asm
+Animation/Fireballs	_anim/Fireballs.asm
+Animation/Flamethrower	_anim/Flamethrower.asm
+Animation/FlappingDoor	_anim/Flapping Door.asm
+Animation/GrassFire	_anim/Burning Grass.asm
+Animation/Harpoon	_anim/Harpoon.asm
+Animation/LZWaterfalls	_anim/Waterfalls.asm
+Animation/LavaGeyser	_anim/Lava Geyser.asm
+Animation/LavaWall	_anim/Wall of Lava.asm
+Animation/Orbinaut	_anim/Orbinaut.asm
+Animation/PlasmaBallLauncher	_anim/Plasma Ball Launcher.asm
+Animation/PlasmaBalls	_anim/Plasma Balls.asm
+Animation/Roller	_anim/Roller.asm
+Animation/ScrapEggman	_anim/Eggman - Scrap Brain 2 & Final.asm
+Animation/SmallDoor	_anim/SBZ Small Door.asm
+Animation/SpinConveyor	_anim/SBZ Spin Platform Conveyor.asm
+Animation/SpinPlatform	_anim/SBZ Spinning Platforms.asm
+Animation/VanishingPlatforms	_anim/SBZ Vanishing Platforms.asm
+Animation/Yadrin	_anim/Yadrin.asm
+Mappings/ActCards	_maps/Title Cards.asm
+Mappings/BallHog	_maps/Ball Hog.asm
+Mappings/Basaran	_maps/Basaran.asm
+Mappings/Bomb	_maps/Bomb Enemy.asm
+Mappings/BossItems	_maps/Boss Items.asm
+Mappings/BossSpikeball	_maps/SLZ Boss Spikeball.asm
+Mappings/Bubbles	_maps/Bubbles.asm
+Mappings/Burrobot	_maps/Burrobot.asm
+Mappings/Button	_maps/Button.asm
+Mappings/Caterkiller	_maps/Caterkiller.asm
+Mappings/ChainedStompers	_maps/Chained Stompers.asm
+Mappings/Checkpoint	_maps/Lamppost.asm
+Mappings/Eggman	_maps/Eggman.asm
+Mappings/EggmanTrapFloor	_maps/SBZ Eggman's Crumbling Floor.asm
+Mappings/Electrocuter	_maps/Electrocuter.asm
+Mappings/Elevator	_maps/SLZ Elevators.asm
+Mappings/Explosions	_maps/Explosions.asm
+Mappings/FZDamagedEggmobile	_maps/FZ Damaged Eggmobile.asm
+Mappings/FZEggmanCylinders	_maps/FZ Eggman's Cylinders.asm
+Mappings/FZEggmobileLegs	_maps/FZ Eggmobile Legs.asm
+Mappings/Fan	_maps/Fan.asm
+Mappings/Fireballs	_maps/Fireballs.asm
+Mappings/Flamethrower	_maps/Flamethrower.asm
+Mappings/FlappingDoor	_maps/Flapping Door.asm
+Mappings/FloatingBlock	_maps/Floating Blocks and Doors.asm
+Mappings/Gargoyle	_maps/Gargoyle.asm
+Mappings/GiantRing	_maps/Giant Ring.asm
+Mappings/GirderBlock	_maps/Girder Block.asm
+Mappings/Harpoon	_maps/Harpoon.asm
+Mappings/HiddenBonuses	_maps/Hidden Bonuses.asm
+Mappings/LZBlocks	_maps/LZ Blocks.asm
+Mappings/LZConveyor	_maps/LZ Conveyor.asm
+Mappings/LZMovingBlocks	_maps/Moving Blocks (LZ).asm
+Mappings/LZWaterfalls	_maps/Waterfalls.asm
+Mappings/LavaGeyser	_maps/Lava Geyser.asm
+Mappings/LavaWall	_maps/Wall of Lava.asm
+Mappings/MZBricks	_maps/MZ Bricks.asm
+Mappings/MZLargeGrassyPlatforms	_maps/MZ Large Grassy Platforms.asm
+Mappings/MZLargeGreenGlassBlocks	_maps/MZ Large Green Glass Blocks.asm
+Mappings/MovingBlocks	_maps/Moving Blocks (MZ and SBZ).asm
+Mappings/Orbinaut	_maps/Orbinaut.asm
+Mappings/PlasmaBallLauncher	_maps/Plasma Ball Launcher.asm
+Mappings/PlasmaBalls	_maps/Plasma Balls.asm
+Mappings/PoleThatBreaks	_maps/Pole that Breaks.asm
+Mappings/PushableBlocks	_maps/Pushable Blocks.asm
+Mappings/RingFlash	_maps/Ring Flash.asm
+Mappings/Roller	_maps/Roller.asm
+Mappings/RotatingJunction	_maps/Rotating Junction.asm
+Mappings/RunningDisc	_maps/Running Disc.asm
+Mappings/SYZBossBlocks	_maps/SYZ Boss Blocks.asm
+Mappings/SawsPizzaCutters	_maps/Saws and Pizza Cutters.asm
+Mappings/ScrapEggman	_maps/Eggman - Scrap Brain 2.asm
+Mappings/Seesaw	_maps/Seesaw.asm
+Mappings/SeesawBall	_maps/Seesaw Ball.asm
+Mappings/SmallDoor	_maps/SBZ Small Door.asm
+Mappings/SmashableGreenBlock	_maps/Smashable Green Block.asm
+Mappings/SpikeBallLZ	_maps/Spiked Ball and Chain (LZ).asm
+Mappings/SpikeBallSYZ	_maps/Spiked Ball and Chain (SYZ).asm
+Mappings/SpinningPlatforms	_maps/SBZ Spinning Platforms.asm
+Mappings/Staircase	_maps/Staircase.asm
+Mappings/StomperDoor	_maps/SBZ Stomper and Door.asm
+Mappings/Trapdoor	_maps/Trapdoor.asm
+Mappings/VanishingPlatforms	_maps/SBZ Vanishing Platforms.asm
+Mappings/WaterSurface	_maps/Water Surface.asm
+Mappings/Yadrin	_maps/Yadrin.asm
+
+Animation/EndingSonic	_anim/Ending Sequence Sonic.asm
+
+Animation/TryAgainEggman	_anim/Try Again & End Eggman.asm
+
+Mappings/EndingEmeralds	_maps/Ending Sequence Emeralds.asm
+
+Mappings/EndingSTH	_maps/Ending Sequence STH.asm
+
+Mappings/EndingSonic	_maps/Ending Sequence Sonic.asm
+
+Mappings/TryAgainEggman	_maps/Try Again & End Eggman.asm
