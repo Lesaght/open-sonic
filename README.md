@@ -102,16 +102,16 @@
 
 1. Скачайте архив для своей операционной системы.
 2. Распакуйте его в отдельную папку.
-3. Не перемещайте и не удаляйте папку audio_source/, если она находится рядом с исполняемым файлом или каталогом игры.
-4. Запустите приложение.
+3. Оставьте папку audio_source/ рядом с исполняемым файлом — именно оттуда игра загружает музыку и эффекты.
+4. Запустите приложение (в архивах релиза исполняемый файл лежит в корне распакованной папки).
 
-**Важно для запуска из исходного репозитория:** запускайте настольную сборку из корня репозитория, чтобы относительный путь к audio_source/ разрешался корректно:
+**Запуск из исходного репозитория:**
 
 ~~~sh
 ./bin/SoniCPort
 ~~~
 
-В Windows запустите bin/SoniCPort.exe.
+В Windows запустите bin/SoniCPort.exe. Игра проверяет оба варианта расположения аудио: рядом с исполняемым файлом и на один уровень выше, поэтому старая раскладка с `bin/` тоже работает.
 
 ### iOS и Android
 
@@ -397,7 +397,7 @@ cmake --build build-debug --parallel
 <details>
 <summary><strong>Игра не находит музыку или звуковые эффекты</strong></summary>
 
-Проверьте, что каталог audio_source/ находится в ожидаемом месте. При запуске настольной сборки из репозитория запускайте исполняемый файл из корня проекта, а не меняйте рабочий каталог на bin/.
+Проверьте, что каталог audio_source/ лежит рядом с исполняемым файлом или на один уровень выше (старая раскладка с `bin/`). Имя папки и имена файлов внутри не меняйте.
 
 </details>
 
@@ -485,7 +485,7 @@ cmake --build build --config Release --parallel
 ./bin/SoniCPort
 ~~~
 
-Run the desktop executable from the repository root so that the relative audio_source/ path remains valid.
+The game looks for audio_source/ next to the executable or one level above it; keep the folder in one of those places.
 
 - **Downloads:** [GitHub Releases](https://github.com/Lesaght/open-sonic/releases)
 - **Full-quality audio builds:** [Telegram](https://t.me/sonic28/107)

@@ -207,13 +207,44 @@ static char *BuildAudioPath(const char *relative_path)
 	if (base_path == NULL)
 		return NULL;
 
-	static const char audio_directory[] = "../audio_source/";
-	size_t length = strlen(base_path) + sizeof(audio_directory) + strlen(relative_path);
-	char *path = (char*)malloc(length);
-	if (path != NULL)
-		snprintf(path, length, "%s%s%s", base_path, audio_directory, relative_path);
+	/* Support both layouts: audio_source next to the executable (release
+	   archives) and one directory above it (running bin/SoniCPort from the
+	   project root). */
+	static const char *const audio_directories[] =
+	{
+		"audio_source/",
+		"../audio_source/",
+	};
+	char *paths[2] = {NULL, NULL};
+	int found = -1;
+
+	for (size_t i = 0; i < 2; ++i)
+	{
+		const char *audio_directory = audio_directories[i];
+		size_t length = strlen(base_path) + strlen(audio_directory) + strlen(relative_path) + 1;
+		paths[i] = (char*)malloc(length);
+		if (paths[i] == NULL)
+			continue;
+		snprintf(paths[i], length, "%s%s%s", base_path, audio_directory, relative_path);
+
+		if (found < 0)
+		{
+			SDL_RWops *test = SDL_RWFromFile(paths[i], "rb");
+			if (test != NULL)
+			{
+				SDL_RWclose(test);
+				found = (int)i;
+			}
+		}
+	}
+
 	SDL_free(base_path);
-	return path;
+
+	for (size_t i = 0; i < 2; ++i)
+		if ((int)i != found)
+			free(paths[i]);
+
+	return found < 0 ? paths[0] : paths[found];
 #endif
 }
 
