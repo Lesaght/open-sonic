@@ -1,7 +1,0 @@
-/Users/hakosh/Downloads/sonic-source-only 2/github/build-win/bin2h-prefix/src/bin2h-build/CMakeFiles/bin2h.dir
-/Users/hakosh/Downloads/sonic-source-only 2/github/build-win/bin2h-prefix/src/bin2h-build/CMakeFiles/edit_cache.dir
-/Users/hakosh/Downloads/sonic-source-only 2/github/build-win/bin2h-prefix/src/bin2h-build/CMakeFiles/rebuild_cache.dir
-/Users/hakosh/Downloads/sonic-source-only 2/github/build-win/bin2h-prefix/src/bin2h-build/CMakeFiles/list_install_components.dir
-/Users/hakosh/Downloads/sonic-source-only 2/github/build-win/bin2h-prefix/src/bin2h-build/CMakeFiles/install.dir
-/Users/hakosh/Downloads/sonic-source-only 2/github/build-win/bin2h-prefix/src/bin2h-build/CMakeFiles/install/local.dir
-/Users/hakosh/Downloads/sonic-source-only 2/github/build-win/bin2h-prefix/src/bin2h-build/CMakeFiles/install/strip.dir

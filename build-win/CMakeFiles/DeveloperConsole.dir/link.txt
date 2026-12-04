@@ -1,3 +1,0 @@
-/opt/homebrew/bin/cmake -E rm -f CMakeFiles/DeveloperConsole.dir/objects.a
-/opt/homebrew/bin/x86_64-w64-mingw32-ar qc CMakeFiles/DeveloperConsole.dir/objects.a @CMakeFiles/DeveloperConsole.dir/objects1.rsp
-/opt/homebrew/bin/x86_64-w64-mingw32-gcc -O3 -DNDEBUG -s -Wl,--whole-archive CMakeFiles/DeveloperConsole.dir/objects.a -Wl,--no-whole-archive -o "/Users/hakosh/Downloads/sonic-source-only 2/github/bin/DeveloperConsole.exe" -Wl,--out-implib,libDeveloperConsole.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles/DeveloperConsole.dir/linkLibs.rsp
