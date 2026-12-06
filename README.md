@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌀 SoniCPort
+# 🌀 openSonic
 
 ### Sonic the Hedgehog · классический Sonic 1 на современных платформах
 
