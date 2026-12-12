@@ -19,6 +19,7 @@ add_library(main SHARED
     ${SRC_ROOT}/src/GM_Sega.c
     ${SRC_ROOT}/src/GM_Title.c
     ${SRC_ROOT}/src/SaveGame.c
+    ${SRC_ROOT}/src/StageList.c
     ${SRC_ROOT}/src/GM_Level.c
     ${SRC_ROOT}/src/GM_Special.c
     ${SRC_ROOT}/src/Level.c
@@ -132,7 +133,10 @@ add_library(main SHARED
     ${SRC_ROOT}/src/Backend/Joypad.c
     ${SRC_ROOT}/src/Backend/SDL2/System.c
     ${SRC_ROOT}/src/Backend/SDL2/Render.c
+    ${SRC_ROOT}/src/Backend/SDL2/DesktopIcon.c
     ${SRC_ROOT}/src/Backend/SDL2/Input.c
+    ${SRC_ROOT}/src/Backend/SDL2/Gamepad.c
+    ${SRC_ROOT}/src/Backend/SDL2/Feedback.c
     ${SRC_ROOT}/src/Backend/SDL2/Menu.c
     ${SRC_ROOT}/src/Backend/SDL2/Storage.c
     ${SRC_ROOT}/src/Backend/SDL2/Sound.c

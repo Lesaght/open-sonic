@@ -65,7 +65,9 @@ void ReadJoypads()
 // Keep displaying the last game frame while the pause menu owns input.
 int Game_PauseRequested(void)
 {
-	if (demo || !(jpad1_press1 & JPAD_START) || (jpad1_hold1 & JPAD_A))
+	// The pause menu may open even while jump is held: on PC the pause key
+	// is a separate key and START+A no longer triggers a debug warp.
+	if (demo || !(jpad1_press1 & JPAD_START))
 		return 0;
 	uint8_t mode = gamemode;
 	Sound_SetPaused(1);
@@ -92,7 +94,13 @@ void EntryPoint()
 	DevConsole_Init();
 	
 	//Initialize game state
+#if defined(__ANDROID__) || defined(__linux__)
+	// Android and Linux play the custom intro video before launching the game.
+	gamemode = GameMode_Title;
+#else
+	// Everywhere else keep the classic SEGA splash and its jingle.
 	gamemode = GameMode_Sega;
+#endif
 	
 	//Run game loop
 	while (1)
@@ -121,7 +129,7 @@ void EntryPoint()
 		#endif
 			default:
 				VDPSetupGame();
-				gamemode = GameMode_Sega;
+				gamemode = GameMode_Title;
 				break;
 		}
 	}

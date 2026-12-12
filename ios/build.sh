@@ -61,7 +61,8 @@ MPG_INC=(-I"$ROOT/ios/config" -I"$MPG_SRC/include" -I"$MPG_SRC"
 	-I"$MPG_SRC/libmpg123" -I"$MPG_SRC/common" -I"$MPG_SRC/compat")
 for f in "$MPG_SRC"/libmpg123/*.c "$MPG_SRC"/compat/compat.c "$MPG_SRC"/compat/compat_str.c; do
 	case "$f" in
-		*/dct64_altivec.c|*/dct64_i386.c|*/dct64_i486.c|*/dct64_neon*.c) continue;;
+		*/dct64_altivec.c|*/dct64_i386.c|*/dct64_i486.c|*/dct64_neon*.c|\
+		*/dct64_2.c|*/dct64_vector.c) continue;;
 		*/getcpuflags*.c|*/testcpu.c|*/calctables.c) continue;;
 		*/synth_8bit.c|*/synth_s32.c|*/synth_real.c|*/synth_altivec.c|*/synth_i486.c) continue;;
 	esac

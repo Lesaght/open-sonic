@@ -1,10 +1,13 @@
 #include "Render.h"
 #include "Menu.h"
+#include "Gamepad.h"
+#include "Feedback.h"
 #include "SDL_timer.h"
 
 #include "../VDP.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 //Render compile options
@@ -18,10 +21,23 @@
 	#define TEXTURE_HEIGHT SCREEN_HEIGHT
 #endif
 
-//Icon
-static uint8_t icon_data[] = {
-	#include "Resource/Icon.h"
-};
+//App icon: one embedded RGBA image (the pixel Sonic), used for the window
+//icon and the desktop launcher entry.
+#include "AppIcons.h"
+#include "DesktopIcon.h"
+
+static SDL_Surface *CreateIconSurface(void)
+{
+	// app_icon_pixels holds raw RGBA bytes; SDL_PIXELFORMAT_RGBA32 maps that
+	// byte order on the current platform (RGBA8888 is packed 0xRRGGBBAA and
+	// would swizzle channels / wreck alpha on little-endian machines).
+	SDL_Surface *s = SDL_CreateRGBSurfaceWithFormat(0, APP_ICON_W, APP_ICON_H, 32, SDL_PIXELFORMAT_RGBA32);
+	if (!s) return NULL;
+	SDL_LockSurface(s);
+	memcpy(s->pixels, app_icon_pixels[0], APP_ICON_W * APP_ICON_H * 4);
+	SDL_UnlockSurface(s);
+	return s;
+}
 
 //Window and renderer
 static SDL_Window *window = NULL;
@@ -70,13 +86,9 @@ int Render_Init(const MD_Header *header)
 		return -1;
 	}
 	
-	//Load icon
-	SDL_Surface *icon_surface;
-	if ((icon_surface = SDL_CreateRGBSurfaceWithFormatFrom((void*)icon_data, 16, 16, 24, 16*3, SDL_PIXELFORMAT_RGB24)) == NULL)
-	{
-		printf("Render_Init: %s\n", SDL_GetError());
-	}
-	else
+	//Load the window icon
+	SDL_Surface *icon_surface = CreateIconSurface();
+	if (icon_surface)
 	{
 		SDL_SetWindowIcon(window, icon_surface);
 		SDL_FreeSurface(icon_surface);
@@ -84,6 +96,9 @@ int Render_Init(const MD_Header *header)
 	
 	//Show window now that the icon's been loaded
 	SDL_ShowWindow(window);
+
+	// Keep the desktop launcher entry pointing at the app icon.
+	DesktopIcon_Sync();
 	
 	//Check if VSync should be used
 	SDL_DisplayMode display_mode = {0};
@@ -100,6 +115,10 @@ int Render_Init(const MD_Header *header)
 		return -1;
 	}
 	UpdateLayout();
+	// Input devices are opened only after the window/renderer exist. These
+	// subsystems are optional; failures are logged and never stop rendering.
+	Gamepad_Init();
+	Feedback_Init();
 	Menu_LoadSettings();
 	
 	//Create screen texture
@@ -183,10 +202,54 @@ void Render_Screen(const uint32_t *screen)
 		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 		if (menu_page != MenuClosed)
 			Menu_Draw(renderer);
-#if SCP_TOUCH_UI
-		else
+		if (menu_page == MenuClosed || Input_TouchMoveActive())
 			Input_DrawControls(renderer);
-#endif
+		if (Input_TouchMoveActive())
+			Menu_DrawMoveHint(renderer);
 		SDL_RenderPresent(renderer);
 	}
+
+	// Frame dump including the SDL overlay (menus and touch controls), used by
+	// the developer console to inspect a menu that the VDP dump cannot show.
+	const char *overlay_capture = getenv("SONIC_OVERLAY_CAPTURE");
+	if (overlay_capture)
+	{
+		int w, h;
+		if (SDL_GetRendererOutputSize(renderer, &w, &h) == 0 && w > 0 && h > 0)
+		{
+			SDL_Surface *shot = SDL_CreateRGBSurfaceWithFormat(0, w, h, 32, SDL_PIXELFORMAT_RGBA32);
+			if (shot && SDL_RenderReadPixels(renderer, NULL, SDL_PIXELFORMAT_RGBA32, shot->pixels, shot->pitch) == 0)
+			{
+				FILE *out = fopen(overlay_capture, "wb");
+				if (out)
+				{
+					fprintf(out, "P6\n%d %d\n255\n", w, h);
+					for (int y = 0; y < h; y++)
+					{
+						const uint8_t *row = (const uint8_t *)shot->pixels + y * shot->pitch;
+						for (int x = 0; x < w; x++)
+						{
+							uint8_t rgb[3] = {row[x*4], row[x*4+1], row[x*4+2]};
+							fwrite(rgb, 1, 3, out);
+						}
+					}
+					fclose(out);
+				}
+			}
+			if (shot) SDL_FreeSurface(shot);
+		}
+	}
 }
+
+const char *Render_AppIconName(void)
+{
+	return app_icon_names[0];
+}
+
+const unsigned char *Render_AppIconPixels(void)
+{
+	return app_icon_pixels[0];
+}
+
+int Render_AppIconWidth(void)  { return APP_ICON_W; }
+int Render_AppIconHeight(void) { return APP_ICON_H; }

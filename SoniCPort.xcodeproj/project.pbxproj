@@ -12,6 +12,11 @@
 		06A987E6F7ADF5F8813B46FB /* Input.c in Sources */ = {isa = PBXBuildFile; fileRef = 23EDA49DC55D078C1AE7A5B3 /* Input.c */; };
 		AB83961D810241FCA82C1001 /* Menu.c in Sources */ = {isa = PBXBuildFile; fileRef = BC83961D810241FCA82C1001 /* Menu.c */; };
 		5A05961D810241FCA82C1001 /* Storage.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A06961D810241FCA82C1001 /* Storage.c */; };
+		A10000000000000000000002 /* StageList.c in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* StageList.c */; };
+		A10000000000000000000003 /* DesktopIcon.c in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* DesktopIcon.c */; };
+		A10000000000000000000004 /* Feedback.c in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* Feedback.c */; };
+		A10000000000000000000005 /* Gamepad.c in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* Gamepad.c */; };
+		A10000000000000000000006 /* Haptics.m in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* Haptics.m */; };
 		AB83961D810241FCA82C1002 /* SafeArea.m in Sources */ = {isa = PBXBuildFile; fileRef = BC83961D810241FCA82C1002 /* SafeArea.m */; };
 		0886B1D9782A7D47E850DA59 /* Saw.c in Sources */ = {isa = PBXBuildFile; fileRef = D2A1E5F55404CF89D73683A3 /* Saw.c */; };
 		0987244C7E57CE345E67740C /* stringbuf.c in Sources */ = {isa = PBXBuildFile; fileRef = FD7724A351C7AEBA8F366B6E /* stringbuf.c */; };
@@ -228,6 +233,14 @@
 		23EDA49DC55D078C1AE7A5B3 /* Input.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Input.c; sourceTree = "<group>"; };
 		BC83961D810241FCA82C1001 /* Menu.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Menu.c; sourceTree = "<group>"; };
 		5A06961D810241FCA82C1001 /* Storage.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Storage.c; sourceTree = "<group>"; };
+		B10000000000000000000003 /* StageList.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = StageList.c; sourceTree = "<group>"; };
+		B10000000000000000000004 /* StageList.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StageList.h; sourceTree = "<group>"; };
+		B10000000000000000000005 /* DesktopIcon.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = DesktopIcon.c; sourceTree = "<group>"; };
+		B10000000000000000000006 /* DesktopIcon.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DesktopIcon.h; sourceTree = "<group>"; };
+		B10000000000000000000007 /* Feedback.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Feedback.c; sourceTree = "<group>"; };
+		B10000000000000000000008 /* Gamepad.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Gamepad.c; sourceTree = "<group>"; };
+		B10000000000000000000009 /* Haptics.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Haptics.m; sourceTree = "<group>"; };
+		B1000000000000000000000A /* Haptics.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Haptics.h; sourceTree = "<group>"; };
 		BC83961D810241FCA82C1002 /* SafeArea.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SafeArea.m; sourceTree = "<group>"; };
 		2431C174550BD04D88449276 /* Elevator.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Elevator.c; sourceTree = "<group>"; };
 		254B2192E872B76E9C0CD68D /* Elevator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Elevator.h; sourceTree = "<group>"; };
@@ -699,6 +712,12 @@
 				23EDA49DC55D078C1AE7A5B3 /* Input.c */,
 				BC83961D810241FCA82C1001 /* Menu.c */,
 				5A06961D810241FCA82C1001 /* Storage.c */,
+				B10000000000000000000005 /* DesktopIcon.c */,
+				B10000000000000000000006 /* DesktopIcon.h */,
+				B10000000000000000000007 /* Feedback.c */,
+				B10000000000000000000008 /* Gamepad.c */,
+				B10000000000000000000009 /* Haptics.m */,
+				B1000000000000000000000A /* Haptics.h */,
 				BC83961D810241FCA82C1002 /* SafeArea.m */,
 				4717974B39C68EF4C7DAB226 /* Render.c */,
 				A8CC01C7AFBFBEEB4E03C2F9 /* Render.h */,
@@ -878,6 +897,8 @@
 				EBA57504492C1C290643DC89 /* SpecialStage.c */,
 				F6CEFA2C3F01CDD929986CD1 /* SpecialStage.h */,
 				C6A8B7173D70944896D90F49 /* SpecialStageBG.c */,
+				B10000000000000000000003 /* StageList.c */,
+				B10000000000000000000004 /* StageList.h */,
 				C89E4753B852E7E1109F5F57 /* Types.h */,
 				ABAF9719EE1C7007A66ED4C4 /* Video.c */,
 				4C850C104EC115AA0E5AB95D /* Video.h */,
@@ -1042,6 +1063,11 @@
 				06A987E6F7ADF5F8813B46FB /* Input.c in Sources */,
 				AB83961D810241FCA82C1001 /* Menu.c in Sources */,
 				5A05961D810241FCA82C1001 /* Storage.c in Sources */,
+				A10000000000000000000003 /* DesktopIcon.c in Sources */,
+				A10000000000000000000004 /* Feedback.c in Sources */,
+				A10000000000000000000005 /* Gamepad.c in Sources */,
+				A10000000000000000000006 /* Haptics.m in Sources */,
+				A10000000000000000000002 /* StageList.c in Sources */,
 				AB83961D810241FCA82C1002 /* SafeArea.m in Sources */,
 				09A0F5D9A1A7B8444F222F95 /* Joypad.c in Sources */,
 				F69E0F00C3F56EBAE05C85FF /* Kosinski.c in Sources */,

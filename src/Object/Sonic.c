@@ -12,7 +12,10 @@
 
 #include <string.h>
 
-#define DEMO_WARP
+// Debug level warp (START+A). Disabled because the PC keyboard maps START
+// to Enter/P and jump to Space, so holding jump and pressing pause would
+// teleport the player to a demo level instead of pausing.
+//#define DEMO_WARP
 
 //Sonic mappings
 const uint8_t map_sonic[] = {

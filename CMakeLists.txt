@@ -8,6 +8,9 @@ option(REV01 "Compile REV01 ROM" ON)
 option(JAPANESE "Compile Japanese ROM" OFF)
 option(FIX_BUGS "Fix bugs (completely screwed up code, not gameplay bugs)" OFF)
 option(SPLASH "Enable the SSRG splash screen (for my own demo releases)" OFF)
+# Development aid: draw the touch overlay on a desktop build so its layout can
+# be inspected without a phone.
+option(TOUCH_UI_TEST "Force the touch control overlay on desktop builds" OFF)
 
 option(SANITIZE "Enable sanitization" OFF)
 option(LTO "Enable link-time optimization" OFF)
@@ -18,7 +21,7 @@ option(MSVC_LINK_STATIC_RUNTIME "Link the static MSVC runtime library (Visual St
 #########
 
 # Define project, source, and includes
-project(SoniCPort LANGUAGES C)
+project(SoniCPort VERSION 1.1.0 LANGUAGES C)
 
 add_executable(SoniCPort WIN32
 	# Game
@@ -49,6 +52,8 @@ add_executable(SoniCPort WIN32
 	"src/GM_Sega.h"
 	"src/GM_Title.c"
 	"src/SaveGame.c"
+	"src/StageList.c"
+	"src/StageList.h"
 	"src/GM_Title.h"
 	"src/GM_Level.c"
 	"src/GM_Level.h"
@@ -179,6 +184,11 @@ add_executable(SoniCPort WIN32
 	"src/Backend/Joypad.h"
 	"src/Backend/Sound.h"
 )
+
+# Windows executable icon (ignored on other platforms).
+if(WIN32)
+	target_sources(SoniCPort PRIVATE "resources/windows/icon.rc")
+endif()
 
 add_executable(DeveloperConsole "src/DevConsoleClient.c")
 target_include_directories(DeveloperConsole PRIVATE "src")
@@ -793,10 +803,16 @@ find_package(PkgConfig REQUIRED)
 
 if(BACKEND MATCHES "SDL2")
 	target_compile_definitions(SoniCPort PRIVATE SCP_BACKEND_SDL2)
+	if(TOUCH_UI_TEST)
+		target_compile_definitions(SoniCPort PRIVATE SCP_FORCE_TOUCH_UI)
+	endif()
 	target_sources(SoniCPort PRIVATE
 		"src/Backend/SDL2/System.c"
 		"src/Backend/SDL2/Render.c"
+		"src/Backend/SDL2/DesktopIcon.c"
 		"src/Backend/SDL2/Input.c"
+		"src/Backend/SDL2/Gamepad.c"
+		"src/Backend/SDL2/Feedback.c"
 		"src/Backend/SDL2/Menu.c"
 		"src/Backend/SDL2/Storage.c"
 		"src/Backend/SDL2/Sound.c"
@@ -804,6 +820,11 @@ if(BACKEND MATCHES "SDL2")
 	pkg_check_modules(MPG123 REQUIRED IMPORTED_TARGET libmpg123)
 	target_link_libraries(SoniCPort PRIVATE PkgConfig::MPG123)
 	target_link_directories(SoniCPort PRIVATE ${MPG123_LIBRARY_DIRS})
+	# Static libmpg123 on Windows pulls path helpers from shlwapi; it must
+	# follow the archive on the linker command line.
+	if(WIN32)
+		target_link_libraries(SoniCPort PRIVATE shlwapi)
+	endif()
 
 	# Compile and link SDL2
 	set(SDL_SHARED_ENABLED_BY_DEFAULT OFF)

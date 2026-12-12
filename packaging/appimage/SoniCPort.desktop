@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SoniCPort
+Comment=Unofficial Sonic the Hedgehog port
+Exec=SoniCPort
+Icon=SoniCPort
+Categories=Game;ArcadeGame;
+Terminal=false
+StartupNotify=true

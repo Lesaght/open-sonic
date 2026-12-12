@@ -2,7 +2,7 @@
 
 #include <stdint.h>
 
-typedef enum { MenuClosed, MenuHome, MenuSlots, MenuSlotActions, MenuDeleteConfirm, MenuStages, MenuOptions, MenuPause, MenuReplace } MenuPage;
+typedef enum { MenuClosed, MenuHome, MenuSlots, MenuSlotActions, MenuDeleteConfirm, MenuStages, MenuOptions, MenuControls, MenuPadControls, MenuPause, MenuNewGameSlot } MenuPage;
 typedef enum { MenuStay, MenuPlay, MenuPlayStage, MenuResume, MenuExitLevel, MenuContinue } MenuAction;
 
 extern MenuPage menu_page;

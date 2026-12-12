@@ -1,0 +1,6 @@
+#!/bin/sh
+# AppImage entry point: audio_source/ is resolved relative to the working
+# directory, so run from the bundled data directory instead of the caller's.
+HERE="$(dirname "$(readlink -f "$0")")"
+cd "$HERE/usr/share/SoniCPort" || exit 1
+exec "$HERE/usr/bin/SoniCPort" "$@"

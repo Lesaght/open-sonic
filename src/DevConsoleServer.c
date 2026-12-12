@@ -1,6 +1,7 @@
 #include "DevConsole.h"
 #include "Backend/Sound.h"
 #include "SaveGame.h"
+#include "StageList.h"
 
 #include "DevConsoleNet.h"
 #include "Game.h"
@@ -9,6 +10,14 @@
 #include "Object.h"
 #include "SpecialStage.h"
 #include "GM_Special.h"
+
+#ifdef SCP_BACKEND_SDL2
+	#include "Backend/SDL2/Menu.h"
+	#include "Backend/SDL2/Render.h"
+	#ifdef __ANDROID__
+		#include <sys/system_properties.h>
+	#endif
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -20,10 +29,12 @@ static DevSocket client_socket = DEV_INVALID_SOCKET;
 static char command_buffer[512];
 static size_t command_size;
 
-static const char *ZoneName(uint16_t zone)
+// Report the stage exactly as the menu and the save file label it, so a
+// console check can never disagree with what the player sees.
+static const char *StageName(uint16_t zone, uint8_t act)
 {
-	static const char *const names[] = {"GHZ", "LZ", "MZ", "SLZ", "SYZ", "SBZ", "END"};
-	return zone < sizeof(names) / sizeof(names[0]) ? names[zone] : "UNKNOWN";
+	int level = StageList_Find((uint8_t)zone, act);
+	return level < 0 ? "UNKNOWN" : StageList_Name(level, true);
 }
 
 static void Reply(const char *message)
@@ -35,7 +46,7 @@ static void Reply(const char *message)
 
 static int ParseZone(const char *name, uint16_t *zone)
 {
-	static const char *const names[] = {"GHZ", "LZ", "MZ", "SLZ", "SYZ", "SBZ", "END"};
+	static const char *const names[] = {"GHZ", "LZ", "MZ", "SLZ", "SYZ", "SBZ", "END", "FZ"};
 	char normalized[16];
 	size_t length = strlen(name);
 	if (length >= sizeof(normalized))
@@ -75,7 +86,11 @@ static void ProcessCommand(char *line)
 
 	if (strcmp(command, "help") == 0)
 	{
-		Reply("Commands: help, status, level <GHZ|LZ|MZ|SLZ|SYZ|SBZ> <act>, special <1-6>, warp <x> <y>, pause, resume\n");
+		Reply("Commands: help, status, level <GHZ|LZ|MZ|SLZ|SYZ|SBZ|FZ> <act>, special <1-6>, warp <x> <y>, pause, resume"
+#ifdef SCP_BACKEND_SDL2
+		      ", menu <home|slots|stages|options|controls|pause|close>, touchmove <control> <x> <y>, touchdone"
+#endif
+		      "\n");
 	}
 	else if (strcmp(command, "capture") == 0)
 	{
@@ -87,8 +102,10 @@ static void ProcessCommand(char *line)
 		if ((gamemode & 0x7F) == GameMode_Level || (gamemode & 0x7F) == GameMode_Demo)
 		{
 			char response[192];
-			snprintf(response, sizeof(response), "mode=level zone=%s act=%u x=%d y=%d rings=%u lives=%u paused=%u camera=%d,%d frame=%u ready=%d boss=%u\n",
-				ZoneName(LEVEL_ZONE(level_id)), (unsigned int)LEVEL_ACT(level_id) + 1,
+			snprintf(response, sizeof(response), "mode=level stage=\"%s\" act=%u zone=%u x=%d y=%d rings=%u lives=%u paused=%u camera=%d,%d frame=%u ready=%d boss=%u\n",
+				StageName(LEVEL_ZONE(level_id), LEVEL_ACT(level_id)),
+				(unsigned int)StageList_ActLabel(StageList_Find(LEVEL_ZONE(level_id), LEVEL_ACT(level_id))),
+				(unsigned int)LEVEL_ZONE(level_id),
 				player->pos.l.x.f.u, player->pos.l.y.f.u, rings, lives, game_paused != 0,
 				scrpos_x.f.u, scrpos_y.f.u, frame_count,
 				!restart && !(gamemode & 0x80) && player->type == ObjId_Sonic, boss_status);
@@ -113,10 +130,17 @@ static void ProcessCommand(char *line)
 		uint16_t zone;
 		if (sscanf(line, "%*s %15s %d", zone_name, &act) != 2 || !ParseZone(zone_name, &zone))
 		{
-			Reply("Usage: level <GHZ|LZ|MZ|SLZ|SYZ|SBZ> <act>\n");
+			Reply("Usage: level <GHZ|LZ|MZ|SLZ|SYZ|SBZ|FZ> <act>\n");
 			return;
 		}
-		int max_act = zone == ZoneId_LZ ? 4 : (zone == ZoneId_EndZ ? 2 : 3);
+		// Final Zone is stored as Scrap Brain act 2; the request is translated
+		// here so the console speaks the same names as the menu.
+		if (zone == 7)
+		{
+			zone = ZoneId_SBZ;
+			act = 3;
+		}
+		int max_act = zone == ZoneId_LZ ? 4 : 3;
 		if (zone == ZoneId_EndZ || act < 1 || act > max_act)
 		{
 			Reply("Invalid zone or act. LZ accepts acts 1-4; other zones accept 1-3.\n");
@@ -175,6 +199,53 @@ static void ProcessCommand(char *line)
 		Sound_SetPaused(0);
 		Reply("Resumed.\n");
 	}
+#ifdef SCP_BACKEND_SDL2
+	else if (strcmp(command, "menu") == 0)
+	{
+		/* Menu pages are drawn by the SDL backend on top of the VDP frame, so
+		 * this lets a headless check open a page and screenshot the overlay. */
+		char page[16] = {0};
+		if (sscanf(line, "%*s %15s", page) != 1)
+		{
+			Reply("Usage: menu <home|slots|stages|options|controls|pause|close>\n");
+			return;
+		}
+		for (size_t i = 0; page[i]; i++) page[i] = (char)tolower((unsigned char)page[i]);
+		if (strcmp(page, "home") == 0) Menu_Open(MenuHome);
+		else if (strcmp(page, "slots") == 0) Menu_Open(MenuSlots);
+		else if (strcmp(page, "stages") == 0) Menu_Open(MenuStages);
+		else if (strcmp(page, "options") == 0) Menu_Open(MenuOptions);
+		else if (strcmp(page, "controls") == 0) Menu_Open(MenuControls);
+		else if (strcmp(page, "pause") == 0) Menu_Open(MenuPause);
+		else if (strcmp(page, "close") == 0) Menu_Open(MenuClosed);
+		else
+		{
+			Reply("Unknown page.\n");
+			return;
+		}
+		Reply("Menu page set.\n");
+	}
+	else if (strcmp(command, "touchmove") == 0)
+	{
+		int control;
+		float x, y;
+		if (sscanf(line, "%*s %d %f %f", &control, &x, &y) != 3 ||
+		    control < 0 || control >= TouchControlCount || x < 0 || x > 1 || y < 0 || y > 1)
+		{
+			Reply("Usage: touchmove <0=pad|1=jump|2=pause> <x 0-1> <y 0-1>\n");
+			return;
+		}
+		Input_TouchMoveStart(control);
+		Input_TouchMoveTo(screen_layout.safe.x + x * screen_layout.safe.w,
+		                  screen_layout.safe.y + y * screen_layout.safe.h);
+		Reply("Touch control moved.\n");
+	}
+	else if (strcmp(command, "touchdone") == 0)
+	{
+		Input_TouchMoveFinish();
+		Reply("Touch layout saved.\n");
+	}
+#endif
 	else
 	{
 		Reply("Unknown command. Type help.\n");

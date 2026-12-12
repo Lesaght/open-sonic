@@ -1,7 +1,10 @@
 #include "Menu.h"
 #include "Storage.h"
 #include "SaveGame.h"
+#include "StageList.h"
 #include "Render.h"
+#include "Gamepad.h"
+#include "Feedback.h"
 #include "../Joypad.h"
 #include "../Sound.h"
 
@@ -13,6 +16,16 @@ static int language;
 static int selected, tapped = -1, tap_step;
 static SDL_bool back_requested;
 static SDL_bool slot_delete_tapped;
+static int binding = -1;          // Action currently waiting for a new key.
+static Uint32 bind_start;         // Timeout so touch users cannot get stuck.
+static int pad_binding = -1;      // Action waiting for a gamepad button.
+static Uint32 pad_bind_start;
+
+// Display order of the Options page on all platforms.
+enum {
+	OptMusic, OptSfx, OptSize, OptLanguage,
+	OptOpacity, OptHaptics, OptStick, OptBack, OptCount
+};
 
 static bool has_save;
 static uint8_t saved_zone, saved_act;
@@ -22,83 +35,138 @@ static bool choose_new_save;
 static bool replace_from_new_save;
 static uint8_t focused_slot;
 static MenuPage options_parent = MenuHome;
+static MenuPage controls_parent = MenuOptions; // Where the Controls tab returns to.
 
-// The engine stores Scrap Brain 3 as LZ4 and Final Zone as SBZ3.
-static const struct { const char *ru, *en; int zone, first_act, count; } zones[] = {
-	{"ГРИН ХИЛЛ", "GREEN HILL", 0, 0, 3}, {"МАРБЛ", "MARBLE", 2, 0, 3},
-	{"СПРИНГ ЯРД", "SPRING YARD", 4, 0, 3}, {"ЛАБИРИНТ", "LABYRINTH", 1, 0, 3},
-	{"СТАР ЛАЙТ", "STAR LIGHT", 3, 0, 3}, {"СКРАП БРЕЙН", "SCRAP BRAIN", 5, 0, 3},
-	{"ФИНАЛЬНАЯ ЗОНА", "FINAL ZONE", 5, 2, 1}, {"СПЕЦЭТАП", "SPECIAL STAGE", 6, 0, 6}
-};
+void Menu_ResetStage(void) { menu_zone = menu_act = 0; }
+
+// The menu walks the shared stage table, so what it prints is exactly what the
+// game will load and what the save file records.
+void Menu_GetStage(int *zone, int *act)
+{
+	const StageGroup *group = StageList_Group(menu_zone);
+	int level = group->first + menu_act;
+	const StageLevel *stage = StageList_Level(level);
+	if (!stage) {
+		*zone = 0;
+		*act = 0;
+		return;
+	}
+	*zone = stage->zone;
+	*act = stage->act;
+}
 
 static const char *LanguageText(const char *russian, const char *english)
 {
 	return language ? english : russian;
 }
 
-void Menu_ResetStage(void) { menu_zone = menu_act = 0; }
-
-void Menu_GetStage(int *zone, int *act)
+// Both save previews resolve through StageList, so a slot can only ever print
+// the stage the save actually points at.
+static void SaveLocation(char *dst, size_t size, uint8_t zone, uint8_t act)
 {
-	*zone = zones[menu_zone].zone;
-	*act = zones[menu_zone].first_act + menu_act;
-	if (menu_zone == 5 && menu_act == 2) {
-		*zone = 1;
-		*act = 3;
+	int level = StageList_Find(zone, act);
+	if (level < 0) {
+		SDL_snprintf(dst, size, "%s", LanguageText("НЕИЗВЕСТНЫЙ УРОВЕНЬ", "UNKNOWN LEVEL"));
+		return;
 	}
+	SDL_snprintf(dst, size, "%s - %s %d",
+	             LanguageText("ПРОДОЛЖИТЬ", "CONTINUE"),
+	             StageList_Name(level, language != 0), StageList_ActLabel(level));
 }
+
+static void SaveLocationShort(char *dst, size_t size, uint8_t zone, uint8_t act)
+{
+	int level = StageList_Find(zone, act);
+	if (level < 0) {
+		SDL_snprintf(dst, size, "%s", LanguageText("НЕИЗВЕСТНО", "UNKNOWN"));
+		return;
+	}
+	SDL_snprintf(dst, size, "%s %d", StageList_Name(level, language != 0), StageList_ActLabel(level));
+}
+
 static const char *const amounts[] = {"0%", "25%", "50%", "75%", "100%"};
 static const char *const sizes_ru[] = {"МАЛЫЕ", "СРЕДНИЕ", "БОЛЬШИЕ"};
 static const char *const sizes_en[] = {"SMALL", "MEDIUM", "LARGE"};
+static const char *const opacity_amounts[] = {"25%", "50%", "75%", "100%"};
+static const char *const off_on_ru[] = {"ВЫКЛ", "ВКЛ"};
+static const char *const off_on_en[] = {"OFF", "ON"};
+static const char *const pad_mode_ru[] = {"КРЕСТОВИНА", "ДЖОЙСТИК"};
+static const char *const pad_mode_en[] = {"D-PAD", "STICK"};
 
 void Menu_LoadSettings(void)
 {
-	Uint8 data[5];
-	if (Storage_Read("settings.bin", data, sizeof(data)) && data[0] == 1 &&
-	    data[1] <= 4 && data[2] <= 4 && data[3] <= 2 && data[4] <= 1) {
+	Uint8 data[8];
+	// Version 2 adds opacity, haptics and touch mode. Older files are still
+	// read with their defaults so an app update never resets the settings.
+	if (Storage_Read("settings.bin", data, sizeof(data)) && data[0] == 2 &&
+	    data[1] <= 4 && data[2] <= 4 && data[3] <= 2 && data[4] <= 1 &&
+	    data[5] <= 3 && data[6] <= 1 && data[7] <= 1) {
 		music = data[1];
 		effects = data[2];
 		control_size = data[3];
 		language = data[4];
+		Input_SetOpacity(data[5]);
+		Input_SetHaptics(data[6]);
+		Input_SetTouchMode(data[7]);
 	} else {
-		Uint8 old_data[4];
-		if (Storage_Read("settings.bin", old_data, sizeof(old_data)) && old_data[0] == 1 &&
-		    old_data[1] <= 4 && old_data[2] <= 4 && old_data[3] <= 2) {
-			music = old_data[1];
-			effects = old_data[2];
-			control_size = old_data[3];
+		Uint8 old[6];
+		// 6-byte files stored a now-removed icon choice; 4-byte files predate
+		// the language setting. Both use magic 1.
+		if ((Storage_Read("settings.bin", old, 6) || Storage_Read("settings.bin", old, 5)) &&
+		    old[0] == 1 && old[1] <= 4 && old[2] <= 4 && old[3] <= 2 && old[4] <= 1) {
+			music = old[1];
+			effects = old[2];
+			control_size = old[3];
+			language = old[4];
+		} else if (Storage_Read("settings.bin", old, 4) && old[0] == 1 &&
+		           old[1] <= 4 && old[2] <= 4 && old[3] <= 2) {
+			music = old[1];
+			effects = old[2];
+			control_size = old[3];
 		}
 	}
 	Sound_SetLevels(music * 25, effects * 25);
+	Input_LoadKeys();
+	Input_LoadControls();
+	Gamepad_LoadButtons();
 }
 
 static void SaveSettings(void)
 {
-	Uint8 data[] = {1, (Uint8)music, (Uint8)effects, (Uint8)control_size, (Uint8)language};
+	Uint8 data[8] = {
+		2, (Uint8)music, (Uint8)effects, (Uint8)control_size, (Uint8)language,
+		(Uint8)Input_GetOpacity(), (Uint8)Input_GetHaptics(), (Uint8)Input_GetTouchMode()
+	};
 	Storage_Write("settings.bin", data, sizeof(data));
 }
 
 void Menu_Open(MenuPage page)
 {
 	menu_page = page;
+	if (page != MenuControls) binding = -1;
 	if (page == MenuHome) has_save = SaveGame_Read(&saved_zone, &saved_act);
-	selected = 0;
+	selected = page == MenuHome ? 1 : 0;
 	tapped = -1;
 	slot_delete_tapped = SDL_FALSE;
 	back_requested = SDL_FALSE;
+	if (page != MenuControls && page != MenuPadControls) pad_binding = -1;
 	Input_ClearTouch();
 }
 
 static int RowCount(void)
 {
 	switch (menu_page) {
-	case MenuHome: return 4;
+	case MenuHome: return 5; // Save slot plus a 2x2 button block.
 	case MenuSlots: return SAVE_SLOT_COUNT + 1;
 	case MenuSlotActions: return 3;
 	case MenuDeleteConfirm: return 2;
-	case MenuReplace: return 2;
-	case MenuPause: return 3;
-	case MenuOptions: return SCP_TOUCH_UI ? 5 : 4;
+	case MenuNewGameSlot: return 3;
+	case MenuPause: return 4;
+	case MenuOptions: return OptCount;
+	// Touch builds position the on-screen buttons; desktop rebinds keys.
+	// Both get a GAMEPAD row, a RESET row and BACK.
+	case MenuControls: return (SCP_TOUCH_UI ? TouchControlCount : CtrlCount) + 3;
+	case MenuPadControls: return PadCount + 2;
 	case MenuStages: return 4;
 	default: return 0;
 	}
@@ -106,16 +174,25 @@ static int RowCount(void)
 
 static int IsStepper(int row)
 {
-	return (menu_page == MenuStages && row < 2) ||
-	       (menu_page == MenuOptions && row < RowCount() - 1);
+	if (menu_page == MenuStages) return row < 2;
+	if (menu_page == MenuOptions) return row < OptBack;
+	return 0;
+}
+
+static float RowHeight(void)
+{
+	if (menu_page == MenuControls || menu_page == MenuPadControls) return 20;
+	if (menu_page == MenuOptions) return 21;
+	return 31;
 }
 
 static SDL_FRect Panel(void)
 {
 	SDL_FRect area = screen_layout.safe;
 	float w = SDL_min(area.w - 16, menu_page == MenuHome ? 372 : 310);
-	float h = menu_page == MenuHome ? 62 : 38 + RowCount() * 31;
-	float y = menu_page == MenuHome ? area.y + area.h - h - 5 : area.y + (area.h - h) / 2;
+	bool compact = menu_page == MenuOptions || menu_page == MenuControls || menu_page == MenuPadControls;
+	float h = menu_page == MenuHome ? 96 : (compact ? 30 : 38) + RowCount() * RowHeight();
+	float y = menu_page == MenuHome ? area.y + area.h - h - 6 : area.y + (area.h - h) / 2;
 	return (SDL_FRect){area.x + (area.w - w) / 2, y, w, h};
 }
 
@@ -123,16 +200,30 @@ static SDL_FRect Row(int index)
 {
 	SDL_FRect p = Panel();
 	if (menu_page == MenuHome) {
-		if (index == 0) return (SDL_FRect){p.x + 6, p.y + 31, p.w - 12, 26};
-		float w = (p.w - 20) / 3;
-		index--;
-		return (SDL_FRect){p.x + 6 + index * (w + 4), p.y + 3, w, 25};
+		if (index == 0) return (SDL_FRect){p.x + 8, p.y + 61, p.w - 16, 28};
+		// The upper block is a 2x2 grid of equal halves.
+		float w = (p.w - 36) / 2;
+		int cell = index - 1;
+		return (SDL_FRect){p.x + 16 + (cell % 2) * (w + 4),
+		                   p.y + 8 + (cell / 2) * 25, w, 22};
 	}
-	return (SDL_FRect){p.x + 7, p.y + 31 + index * 31, p.w - 14, 28};
+	if (menu_page == MenuControls || menu_page == MenuPadControls)
+		return (SDL_FRect){p.x + 7, p.y + 24 + index * RowHeight(), p.w - 14, RowHeight() - 2};
+	float rh = RowHeight();
+	return (SDL_FRect){p.x + 7, p.y + (rh < 25 ? 24 : 31) + index * rh, p.w - 14, rh - 3};
 }
 
 void Menu_Pointer(float x, float y)
 {
+	// A tap is the only way to abort a pending key/button binding on touch.
+	if (menu_page == MenuControls && binding >= 0) {
+		binding = -1;
+		return;
+	}
+	if (menu_page == MenuPadControls && pad_binding >= 0) {
+		pad_binding = -1;
+		return;
+	}
 	SDL_FPoint point = {x, y};
 	for (int i = 0; i < RowCount(); i++) {
 		SDL_FRect r = Row(i);
@@ -167,20 +258,52 @@ static void Adjust(int row, int step)
 {
 	if (menu_page == MenuStages) {
 		if (row == 0) {
-			menu_zone = Cycle(menu_zone, step, SDL_arraysize(zones));
+			menu_zone = Cycle(menu_zone, step, StageList_GroupCount());
 			menu_act = 0;
 		} else {
-			menu_act = Cycle(menu_act, step, zones[menu_zone].count);
+			menu_act = Cycle(menu_act, step, StageList_Group(menu_zone)->count);
 		}
 	} else {
-		if (row == 0) music = SDL_clamp(music + step, 0, 4);
-		else if (row == 1) effects = SDL_clamp(effects + step, 0, 4);
-		else if (SCP_TOUCH_UI && row == 2) control_size = SDL_clamp(control_size + step, 0, 2);
-		else language = (language + 1) % 2;
+		if (row == OptMusic) music = SDL_clamp(music + step, 0, 4);
+		else if (row == OptSfx) effects = SDL_clamp(effects + step, 0, 4);
+		else if (row == OptSize) control_size = SDL_clamp(control_size + step, 0, 2);
+		else if (row == OptLanguage) language = (language + 1) % 2;
+		else if (row == OptOpacity) Input_SetOpacity(Input_GetOpacity() + step);
+		else if (row == OptHaptics) Input_SetHaptics(!Input_GetHaptics());
+		else if (row == OptStick) Input_SetTouchMode(!Input_GetTouchMode());
 		Sound_SetLevels(music * 25, effects * 25);
 		SaveSettings();
-		if (row == 1) Sound_PlaySfx(sfx_Ring);
+		if (row == OptSfx || row == OptHaptics || row == OptStick)
+			Sound_PlaySfx(sfx_Ring);
+		if (row == OptHaptics || row == OptStick)
+			Feedback_Tap(0.30f, 25); // Let the player feel a toggle immediately.
 	}
+}
+
+// Movement inside the main menu: the save bar is full width, the buttons form
+// a 2x2 grid above it. Horizontal stays inside a grid row, vertical moves
+// between rows and drops out to the save bar.
+static int HomeStep(int index, int horizontal, int vertical)
+{
+	if (horizontal) {
+		if (index >= 1 && index <= 4) {
+			int cell = index - 1;
+			if ((cell % 2) + horizontal >= 0 && (cell % 2) + horizontal <= 1)
+				return index + horizontal;
+		}
+		return index;
+	}
+	if (vertical) {
+		if (vertical > 0) {
+			if (index == 0) return 1;          // Save bar -> first button row.
+			if (index <= 2) return index + 2;  // Upper row -> lower row.
+			return 0;                          // Lower row -> save bar.
+		}
+		if (index == 0) return 3;              // Save bar -> lower row.
+		if (index >= 3) return index - 2;      // Lower row -> upper row.
+		return 0;                              // Upper row -> save bar.
+	}
+	return index;
 }
 
 static MenuAction Start(MenuAction action)
@@ -198,6 +321,7 @@ static void CancelReplacement(void)
 		replace_from_new_save = false;
 		choose_new_save = true;
 		Menu_Open(MenuSlots);
+		selected = focused_slot;
 		return;
 	}
 	Menu_Open(replacement == MenuPlayStage ? MenuStages : MenuHome);
@@ -207,10 +331,61 @@ MenuAction Menu_Update(uint8_t pressed)
 {
 	int count = RowCount();
 	if (!count) return MenuStay;
+#if SCP_TOUCH_UI
+	// While a button is being repositioned only BACK is honoured.
+	if (Input_TouchMoveActive()) {
+		if (back_requested) {
+			back_requested = SDL_FALSE;
+			Input_TouchMoveCancel();
+		}
+		return MenuStay;
+	}
+#endif
+	if (menu_page == MenuControls && binding >= 0) {
+		int scancode = Input_TakePressedScancode();
+		// Escape, a tap, or a five-second timeout cancels rebinding; any
+		// other key press is the new binding (even the old "back" key).
+		if (scancode == SDL_SCANCODE_ESCAPE || scancode == SDL_SCANCODE_AC_BACK) {
+			back_requested = SDL_FALSE;
+			binding = -1;
+			return MenuStay;
+		}
+		if (scancode >= 0) {
+			if (Input_SetKey((ControlKey)binding, scancode))
+				Sound_PlaySfx(sfx_Ring);
+			binding = -1;
+			return MenuStay;
+		}
+		if (back_requested || SDL_GetTicks() - bind_start > 5000) {
+			back_requested = SDL_FALSE;
+			binding = -1;
+		}
+		return MenuStay;
+	}
+	if (menu_page == MenuPadControls && pad_binding >= 0) {
+		int button = Gamepad_TakePressedButton();
+		// BACK/HOME, Escape, a tap or five seconds cancels the rebinding.
+		if (button == SDL_CONTROLLER_BUTTON_BACK || button == SDL_CONTROLLER_BUTTON_GUIDE) {
+			back_requested = SDL_FALSE;
+			pad_binding = -1;
+			return MenuStay;
+		}
+		if (button >= 0) {
+			if (Gamepad_SetButton((PadAction)pad_binding, button))
+				Sound_PlaySfx(sfx_Ring);
+			pad_binding = -1;
+			return MenuStay;
+		}
+		if (back_requested || SDL_GetTicks() - pad_bind_start > 5000) {
+			back_requested = SDL_FALSE;
+			pad_binding = -1;
+		}
+		return MenuStay;
+	}
 	if (back_requested || (pressed & JPAD_B)) {
 		back_requested = SDL_FALSE;
 		if (menu_page == MenuPause) return MenuResume;
-		if (menu_page == MenuReplace) CancelReplacement();
+		if (menu_page == MenuNewGameSlot) CancelReplacement();
 		else if (menu_page == MenuDeleteConfirm) Menu_Open(MenuSlotActions);
 		else if (menu_page == MenuSlotActions) {
 			Menu_Open(MenuSlots);
@@ -221,6 +396,7 @@ MenuAction Menu_Update(uint8_t pressed)
 			Menu_Open(MenuHome);
 		}
 		else if (menu_page == MenuOptions) Menu_Open(options_parent);
+		else if (menu_page == MenuControls || menu_page == MenuPadControls) Menu_Open(controls_parent);
 		else if (menu_page == MenuStages) Menu_Open(MenuHome);
 		return MenuStay;
 	}
@@ -242,11 +418,11 @@ MenuAction Menu_Update(uint8_t pressed)
 	} else {
 		int vertical = !!(pressed & JPAD_DOWN) - !!(pressed & JPAD_UP);
 		int horizontal = !!(pressed & JPAD_RIGHT) - !!(pressed & JPAD_LEFT);
-		if (menu_page == MenuHome && has_save && vertical)
+		if (menu_page == MenuHome) {
+			// Row 0 is the wide save bar; rows 1-4 are the 2x2 button grid.
+			selected = HomeStep(selected, horizontal, vertical);
+		} else {
 			selected = Cycle(selected, vertical, count);
-		else {
-			int movement = menu_page == MenuHome && horizontal ? horizontal : vertical;
-			selected = Cycle(selected, movement, count);
 		}
 		if (menu_page != MenuHome) step = horizontal;
 	}
@@ -266,6 +442,7 @@ MenuAction Menu_Update(uint8_t pressed)
 		case 0: return Start(MenuPlay);
 		case 1: Menu_Open(MenuStages); break;
 		case 2: options_parent = MenuHome; Menu_Open(MenuOptions); break;
+		case 3: controls_parent = MenuHome; Menu_Open(MenuControls); break;
 		}
 		break;
 	case MenuSlots:
@@ -281,7 +458,7 @@ MenuAction Menu_Update(uint8_t pressed)
 			if (has_save) {
 				replacement = new_save_action;
 				replace_from_new_save = true;
-				Menu_Open(MenuReplace);
+				Menu_Open(MenuNewGameSlot);
 				return MenuStay;
 			}
 			Menu_Open(MenuHome);
@@ -319,20 +496,79 @@ MenuAction Menu_Update(uint8_t pressed)
 		if (selected == 2) return Start(MenuPlayStage);
 		Menu_Open(MenuHome);
 		break;
-	case MenuReplace:
+	case MenuNewGameSlot:
+		// An occupied slot reached from "New Game" offers to continue it,
+		// overwrite it, or go back to the slot list.
+		if (selected == 0) {
+			replace_from_new_save = false;
+			Menu_Open(MenuHome);
+			return MenuContinue;
+		}
 		if (selected == 1) {
 			replace_from_new_save = false;
 			return replacement;
 		}
 		CancelReplacement();
 		break;
-	case MenuOptions: Menu_Open(options_parent); break;
+	case MenuOptions:
+		// Every other row is a stepper, so only BACK lands here.
+		Menu_Open(options_parent);
+		break;
+	case MenuControls: {
+#if SCP_TOUCH_UI
+		int pad_row = TouchControlCount;
+#else
+		int pad_row = CtrlCount;
+#endif
+		if (selected < pad_row) {
+#if SCP_TOUCH_UI
+			// Hide the panel and let the next drag place the button.
+			Input_TouchMoveStart(selected);
+#else
+			binding = selected;
+			bind_start = SDL_GetTicks();
+			Input_DiscardPressedScancode(); // The activating key isn't the new binding.
+#endif
+		} else if (selected == pad_row) {
+			Menu_Open(MenuPadControls);
+		} else if (selected == pad_row + 1) {
+#if SCP_TOUCH_UI
+			Input_ResetControlLayout();
+#else
+			Input_ResetKeys();
+#endif
+			Sound_PlaySfx(sfx_Ring);
+		} else {
+			Menu_Open(controls_parent);
+		}
+		break;
+	}
+	case MenuPadControls:
+		if (selected < PadCount) {
+			pad_binding = selected;
+			pad_bind_start = SDL_GetTicks();
+			Gamepad_DiscardPressedButton();
+		} else if (selected == PadCount) {
+			Gamepad_ResetButtons();
+			Sound_PlaySfx(sfx_Ring);
+		} else {
+			Menu_Open(controls_parent);
+		}
+		break;
 	case MenuPause:
 		if (selected == 0) return MenuResume;
-		if (selected == 2) return MenuExitLevel;
-		options_parent = MenuPause;
-		Menu_Open(MenuOptions);
-		break;
+		if (selected == 1) {
+			options_parent = MenuPause;
+			Menu_Open(MenuOptions);
+			break;
+		}
+		if (selected == 2) {
+			controls_parent = MenuPause;
+			Menu_Open(MenuControls);
+			break;
+		}
+		return MenuExitLevel;
+
 	default: break;
 	}
 	return MenuStay;
@@ -407,6 +643,8 @@ static void Text(SDL_Renderer *r, const char *str, float x, float y, float size,
 	while (*s) {
 		const Uint8 *glyph = NULL;
 		if (*s == 0xD0 && s[1] >= 0x90 && s[1] <= 0xAF) glyph = letters[*++s - 0x90];
+		else if (*s == 0xD0 && s[1] == 0x81) { s++; glyph = letters[5]; }      // Ё -> Е
+		else if (*s == 0xD1 && s[1] == 0x91) { s++; glyph = letters[5]; }      // ё -> Е
 		else if (*s >= 'a' && *s <= 'z') glyph = latin[*s - 'a'];
 		else if (*s >= 'A' && *s <= 'Z') glyph = latin[*s - 'A'];
 		else if (*s >= '0' && *s <= '9') glyph = digits[*s - '0'];
@@ -440,44 +678,237 @@ static void Text(SDL_Renderer *r, const char *str, float x, float y, float size,
 	SDL_RenderSetScale(r, sx, sy);
 }
 
+// Width of a pixel-font string, in the same units Text() advances by.
+static float TextWidth(const char *str, float size)
+{
+	int count = 0;
+	for (const Uint8 *p = (const Uint8 *)str; *p; p++)
+		if ((*p & 0xC0) != 0x80) count++;
+	return (6 * count - 1) * size;
+}
+
+// Right-align a label so its last pixel stops at `right`.
+static void TextRight(SDL_Renderer *r, const char *str, float right, float y, float size,
+                      SDL_Color color)
+{
+	Text(r, str, right - TextWidth(str, size) / 2, y, size, color, 1);
+}
+
+
 static const SDL_Color navy = {9, 25, 52, 248}, blue = {30, 55, 87, 255};
 static const SDL_Color gold = {255, 206, 74, 255}, white = {236, 248, 255, 255};
 
+// Shown while a touch button is being repositioned: the panel is hidden so the
+// overlay stays visible, and this bar explains what the next tap does.
+void Menu_DrawMoveHint(SDL_Renderer *r)
+{
+	SDL_FRect area = screen_layout.safe;
+	float w = SDL_min(area.w - 16, 300), h = 22;
+	SDL_FRect bar = {area.x + (area.w - w) / 2, area.y + 6, w, h};
+	Fill(r, bar, navy);
+	Fill(r, (SDL_FRect){bar.x, bar.y, bar.w, 1.5f}, gold);
+	Text(r, LanguageText("ПЕРЕТАЩИТЕ КНОПКУ И ОТПУСТИТЕ", "DRAG THE BUTTON AND RELEASE"),
+	     bar.x + bar.w / 2, bar.y + (h - 7) / 2, 0.72f, gold, 1);
+}
+
+// Explicit short labels: the pixel font has no glyph for many characters
+// returned by SDL_GetKeyName, which used to render as dots/question marks.
+#if !SCP_TOUCH_UI
+static const char *ScancodeLabel(int sc)
+{
+	switch (sc) {
+	case SDL_SCANCODE_A: return "A";
+	case SDL_SCANCODE_B: return "B";
+	case SDL_SCANCODE_C: return "C";
+	case SDL_SCANCODE_D: return "D";
+	case SDL_SCANCODE_E: return "E";
+	case SDL_SCANCODE_F: return "F";
+	case SDL_SCANCODE_G: return "G";
+	case SDL_SCANCODE_H: return "H";
+	case SDL_SCANCODE_I: return "I";
+	case SDL_SCANCODE_J: return "J";
+	case SDL_SCANCODE_K: return "K";
+	case SDL_SCANCODE_L: return "L";
+	case SDL_SCANCODE_M: return "M";
+	case SDL_SCANCODE_N: return "N";
+	case SDL_SCANCODE_O: return "O";
+	case SDL_SCANCODE_P: return "P";
+	case SDL_SCANCODE_Q: return "Q";
+	case SDL_SCANCODE_R: return "R";
+	case SDL_SCANCODE_S: return "S";
+	case SDL_SCANCODE_T: return "T";
+	case SDL_SCANCODE_U: return "U";
+	case SDL_SCANCODE_V: return "V";
+	case SDL_SCANCODE_W: return "W";
+	case SDL_SCANCODE_X: return "X";
+	case SDL_SCANCODE_Y: return "Y";
+	case SDL_SCANCODE_Z: return "Z";
+	case SDL_SCANCODE_0: return "0";
+	case SDL_SCANCODE_1: return "1";
+	case SDL_SCANCODE_2: return "2";
+	case SDL_SCANCODE_3: return "3";
+	case SDL_SCANCODE_4: return "4";
+	case SDL_SCANCODE_5: return "5";
+	case SDL_SCANCODE_6: return "6";
+	case SDL_SCANCODE_7: return "7";
+	case SDL_SCANCODE_8: return "8";
+	case SDL_SCANCODE_9: return "9";
+	case SDL_SCANCODE_SPACE: return "SPACE";
+	case SDL_SCANCODE_RETURN: return "ENTER";
+	case SDL_SCANCODE_ESCAPE: return "ESC";
+	case SDL_SCANCODE_TAB: return "TAB";
+	case SDL_SCANCODE_BACKSPACE: return "BACK";
+	case SDL_SCANCODE_LSHIFT: return "LSHIFT";
+	case SDL_SCANCODE_RSHIFT: return "RSHIFT";
+	case SDL_SCANCODE_LCTRL: return "LCTRL";
+	case SDL_SCANCODE_RCTRL: return "RCTRL";
+	case SDL_SCANCODE_LALT: return "LALT";
+	case SDL_SCANCODE_RALT: return "RALT";
+	case SDL_SCANCODE_UP: return "UP";
+	case SDL_SCANCODE_DOWN: return "DOWN";
+	case SDL_SCANCODE_LEFT: return "LEFT";
+	case SDL_SCANCODE_RIGHT: return "RIGHT";
+	default: return "KEY";
+	}
+}
+
+static void KeyLabel(char *dst, size_t size, ControlKey key)
+{
+	const char *label = ScancodeLabel(Input_GetKey(key));
+	SDL_strlcpy(dst, label, size);
+}
+#endif
+
+static const char *OptionValue(int option_row)
+{
+	switch (option_row) {
+	case OptMusic: return amounts[music];
+	case OptSfx: return amounts[effects];
+	case OptSize: return language ? sizes_en[control_size] : sizes_ru[control_size];
+	case OptLanguage: return language ? "ENGLISH" : "РУССКИЙ";
+	case OptOpacity: return opacity_amounts[Input_GetOpacity()];
+	case OptHaptics: return language ? off_on_en[Input_GetHaptics() != 0] : off_on_ru[Input_GetHaptics() != 0];
+	case OptStick: return language ? pad_mode_en[Input_GetTouchMode() != 0] : pad_mode_ru[Input_GetTouchMode() != 0];
+	default: return "";
+	}
+}
+
+// Two pixel steps at each corner give the panel and its controls a tile-like edge.
+static void HomePlate(SDL_Renderer *r, SDL_FRect b, SDL_Color color)
+{
+	Fill(r, (SDL_FRect){b.x + 3, b.y, b.w - 6, b.h}, color);
+	Fill(r, (SDL_FRect){b.x + 1, b.y + 1, b.w - 2, b.h - 2}, color);
+	Fill(r, (SDL_FRect){b.x, b.y + 3, b.w, b.h - 6}, color);
+}
+
+static SDL_FRect Inset(SDL_FRect b, float n)
+{
+	return (SDL_FRect){b.x+n, b.y+n, b.w-2*n, b.h-2*n};
+}
+
+// Each row describes eight pixels, from the leftmost bit to the rightmost.
+static void HomeIcon(SDL_Renderer *r, int button, float x, float y, SDL_Color ink)
+{
+	static const Uint8 icons[][8] = {
+		{0x80,0xc0,0xf0,0xfc,0xfc,0xf0,0xc0,0x80}, // Play
+		{0x18,0x3c,0x24,0xbd,0xdb,0x99,0x81,0xff}, // Map with pin
+		{0x18,0x5a,0x7e,0xe7,0xe7,0x7e,0x5a,0x18}, // Gear
+		{0x00,0x66,0x7e,0xdb,0x8d,0xdb,0xe7,0xc3}, // Gamepad
+	};
+	for (int row = 0; row < 8; row++)
+		for (int col = 0; col < 8; col++)
+			if (icons[button][row] & (0x80 >> col))
+				Fill(r, (SDL_FRect){x + col*1.5f,y + row*1.5f,1.5f,1.5f}, ink);
+}
+
+static void DrawHome(SDL_Renderer *r)
+{
+	static const char *const home_ru[] = {"НОВАЯ ИГРА", "ВЫБОР ЗОНЫ", "НАСТРОЙКИ", "УПРАВЛЕНИЕ"};
+	static const char *const home_en[] = {"NEW GAME", "SELECT ZONE", "SETTINGS", "CONTROLS"};
+	const SDL_Color outline = {7, 12, 40, 255}, panel_blue = {9, 29, 80, 255};
+	const SDL_Color border = {88, 132, 224, 255}, button_blue = {16, 46, 114, 255};
+	const SDL_Color yellow = {255, 202, 39, 255};
+	SDL_FRect panel = Panel();
+	HomePlate(r, panel, outline);
+	HomePlate(r, Inset(panel, 1), border);
+	HomePlate(r, Inset(panel, 2), panel_blue);
+	for (int i = 1; i <= 4; i++) {
+		SDL_FRect b = Row(i);
+		bool focus = selected == i;
+		HomePlate(r, b, focus ? yellow : border);
+		HomePlate(r, Inset(b, focus ? 2 : 1), button_blue);
+		HomeIcon(r, i-1, b.x + 12, b.y + 5, focus ? yellow : white);
+		const char *label = LanguageText(home_ru[i-1], home_en[i-1]);
+		float size = SDL_min(1.55f, (b.w - 37) / TextWidth(label, 1));
+		Text(r, label, b.x + 32, b.y + (b.h - 7*size)/2, size, white, 0);
+	}
+
+	SDL_FRect slot = Row(0);
+	HomePlate(r, slot, selected == 0 ? white : outline);
+	HomePlate(r, Inset(slot, selected == 0 ? 2 : 1), yellow);
+	float x = slot.x + 12, y = slot.y + 6;
+	Fill(r, (SDL_FRect){x,y,16,16}, outline);
+	Fill(r, (SDL_FRect){x+1,y+1,14,14}, button_blue);
+	Fill(r, (SDL_FRect){x+4,y+1,8,5}, white);
+	Fill(r, (SDL_FRect){x+9,y+1,2,3}, outline);
+	Fill(r, (SDL_FRect){x+3,y+9,10,6}, white);
+	Fill(r, (SDL_FRect){x+5,y+11,6,1}, border);
+	char title[24], location[80];
+	SDL_snprintf(title, sizeof(title), LanguageText("СЛОТ %d", "SLOT %d"), SaveGame_GetSlot() + 1);
+	if (has_save)
+		SaveLocation(location, sizeof(location), saved_zone, saved_act);
+	else
+		SDL_strlcpy(location, LanguageText("ПУСТО - ВЫБЕРИТЕ СЛОТ", "EMPTY - SELECT A SAVE"), sizeof(location));
+	Text(r, title, slot.x + 39, slot.y + 4, 1.45f, outline, 0);
+	float detail_size = SDL_min(1.0f, (slot.w - 62) / TextWidth(location, 1));
+	Text(r, location, slot.x + 39, slot.y + 17, detail_size, outline, 0);
+	for (int i = 0; i < 5; i++) {
+		Fill(r, (SDL_FRect){slot.x+slot.w-17+i,slot.y+8+i,3,2}, outline);
+		Fill(r, (SDL_FRect){slot.x+slot.w-17+i,slot.y+17-i,3,2}, outline);
+	}
+}
+
 void Menu_Draw(SDL_Renderer *r)
 {
-	static const char *const home_ru[] = {"ИГРАТЬ", "ВЫБОР ЗОНЫ", "НАСТРОЙКИ"};
-	static const char *const home_en[] = {"PLAY", "SELECT ZONE", "SETTINGS"};
-	static const char *const replace_ru[] = {"НАЗАД", "ЗАМЕНИТЬ СОХРАНЕНИЕ"};
-	static const char *const replace_en[] = {"BACK", "REPLACE SAVE"};
+#if SCP_TOUCH_UI
+	// Repositioning a button hides the panel so the overlay stays visible.
+	if (Input_TouchMoveActive()) return;
+#endif
+	if (menu_page == MenuHome) {
+		DrawHome(r);
+		return;
+	}
+	static const char *const replace_ru[] = {"ИГРАТЬ", "ЗАМЕНИТЬ", "НАЗАД"};
+	static const char *const replace_en[] = {"PLAY", "REPLACE", "BACK"};
 	static const char *const stages_ru[] = {"ЗОНА", "АКТ", "ИГРАТЬ", "НАЗАД"};
 	static const char *const stages_en[] = {"ZONE", "ACT", "PLAY", "BACK"};
-	static const char *const options_ru[] = {"МУЗЫКА", "ЭФФЕКТЫ", "КНОПКИ", "ЯЗЫК", "НАЗАД"};
-	static const char *const options_en[] = {"MUSIC", "SFX", "CONTROLS", "LANGUAGE", "BACK"};
-	static const char *const pause_ru[] = {"ПРОДОЛЖИТЬ", "НАСТРОЙКИ", "В ГЛАВНОЕ МЕНЮ"};
-	static const char *const pause_en[] = {"RESUME", "SETTINGS", "MAIN MENU"};
-	const char *const *home = language ? home_en : home_ru;
+	static const char *const options_ru[] = {"МУЗЫКА", "ЭФФЕКТЫ", "РАЗМЕР", "ЯЗЫК", "ПРОЗРАЧНОСТЬ", "ВИБРАЦИЯ", "ДЖОЙСТИК", "НАЗАД"};
+	static const char *const options_en[] = {"MUSIC", "SFX", "SIZE", "LANGUAGE", "OPACITY", "HAPTICS", "STICK", "BACK"};
+	static const char *const pause_ru[] = {"ПРОДОЛЖИТЬ", "НАСТРОЙКИ", "УПРАВЛЕНИЕ", "В ГЛАВНОЕ МЕНЮ"};
+	static const char *const pause_en[] = {"RESUME", "SETTINGS", "CONTROLS", "MAIN MENU"};
 	const char *const *replace = language ? replace_en : replace_ru;
 	const char *const *stages = language ? stages_en : stages_ru;
 	const char *const *options = language ? options_en : options_ru;
 	const char *const *pause = language ? pause_en : pause_ru;
-	const char *const languages[] = {"РУССКИЙ", "ENGLISH"};
 	SDL_FRect panel = Panel();
-	if (menu_page != MenuHome) {
-		Fill(r, (SDL_FRect){0, 0, screen_layout.width, screen_layout.height}, (SDL_Color){5,14,33,145});
-	}
+	Fill(r, (SDL_FRect){0, 0, screen_layout.width, screen_layout.height}, (SDL_Color){5,14,33,145});
 	Fill(r, panel, navy);
 	Fill(r, (SDL_FRect){panel.x, panel.y, panel.w, 1.5f}, gold);
-	if (menu_page != MenuHome) {
-		const char *heading = menu_page == MenuReplace ? LanguageText("ЗАМЕНИТЬ СОХРАНЕНИЕ", "REPLACE SAVE") :
+	{
+		const char *heading = menu_page == MenuNewGameSlot ? LanguageText("СЛОТ", "SAVE SLOT") :
 		                      menu_page == MenuDeleteConfirm ? LanguageText("УДАЛИТЬ СОХРАНЕНИЕ?", "DELETE SAVE?") :
 		                      menu_page == MenuSlotActions ? LanguageText("СЛОТ", "SAVE SLOT") :
 		                      menu_page == MenuSlots ? (choose_new_save ? LanguageText("НОВАЯ ИГРА", "NEW GAME") : LanguageText("СОХРАНЕНИЯ", "SAVES")) :
 		                      menu_page == MenuOptions ? LanguageText("НАСТРОЙКИ", "SETTINGS") :
+		                      menu_page == MenuControls ? LanguageText("УПРАВЛЕНИЕ", "CONTROLS") :
+		                      menu_page == MenuPadControls ? LanguageText("ГЕЙМПАД", "GAMEPAD") :
 	                      menu_page == MenuStages ? LanguageText("ВЫБОР ЗОНЫ", "SELECT ZONE") : LanguageText("ПАУЗА", "PAUSE");
 		if (menu_page == MenuSlotActions || menu_page == MenuDeleteConfirm) {
 			char slot_title[24];
 			SDL_snprintf(slot_title, sizeof(slot_title), language ? "SLOT %d" : "СЛОТ %d", focused_slot + 1);
 			Text(r, menu_page == MenuDeleteConfirm ? LanguageText("УДАЛИТЬ СОХРАНЕНИЕ?", "DELETE SAVE?") : slot_title, panel.x + 12, panel.y + 10, 1.8f, gold, 0);
+		} else if (menu_page == MenuControls || menu_page == MenuPadControls) {
+			Text(r, heading, panel.x + 10, panel.y + 5, 1.3f, gold, 0);
 		} else {
 		Text(r, heading, panel.x + 12, panel.y + 10, 1.8f, gold, 0);
 		}
@@ -486,43 +917,62 @@ void Menu_Draw(SDL_Renderer *r)
 	for (int i = 0; i < count; i++) {
 		SDL_FRect row = Row(i);
 		SDL_Color fg = i == selected ? navy : white;
-		if (menu_page == MenuHome && i == 0) {
-			Fill(r, row, i == selected ? gold : blue);
-			float x = row.x + 8, y = row.y + (row.h - 16)/2;
-			SDL_Color ink = i == selected ? navy : gold;
-			// A shutter and a paper label distinguish the pixel-art floppy disk.
-			Fill(r, (SDL_FRect){x,y,14,16}, ink);
-			Fill(r, (SDL_FRect){x+14,y+2,2,14}, ink);
-			Fill(r, (SDL_FRect){x+3,y,8,6}, blue);
-			Fill(r, (SDL_FRect){x+8,y+1,2,4}, ink);
-			Fill(r, (SDL_FRect){x+3,y+9,10,6}, navy);
-			Fill(r, (SDL_FRect){x+5,y+11,6,1}, ink);
-			char slot_label[24], location[80];
-			SDL_snprintf(slot_label, sizeof(slot_label), language ? "SLOT %d" : "СЛОТ %d", SaveGame_GetSlot() + 1);
-			Text(r, slot_label, row.x + 34, row.y + 3, 1.05f, fg, 0);
-			if (!has_save) {
-				SDL_strlcpy(location, LanguageText("ПУСТО - ВЫБЕРИТЕ СЛОТ", "EMPTY - SELECT A SAVE"), sizeof(location));
-			} else {
-				int zone = 0, act = saved_act + 1;
-				if (saved_zone == 1 && saved_act == 3) { zone = 5; act = 3; }
-				else if (saved_zone == 5 && saved_act == 2) zone = 6;
-				else while (zones[zone].zone != saved_zone) zone++;
-				SDL_snprintf(location, sizeof(location), "%s - %s %d",
-				             language ? "CONTINUE" : "ПРОДОЛЖИТЬ",
-				             language ? zones[zone].en : zones[zone].ru, act);
-			}
-			Text(r, location, row.x + 34, row.y + 14, 0.72f, fg, 0);
-			SDL_FPoint arrow[] = {{row.x + row.w - 16, row.y + 9},
-			                      {row.x + row.w - 11, row.y + row.h/2},
-			                      {row.x + row.w - 16, row.y + row.h - 9}};
-			Ink(r, fg);
-			SDL_RenderDrawLinesF(r, arrow, 3);
-			continue;
-		}
 		SDL_Color button = i == selected ? gold : blue;
-		if (menu_page == MenuSlotActions && i == 1)
+		if ((menu_page == MenuSlotActions || menu_page == MenuNewGameSlot) && i == 1)
 			button = i == selected ? (SDL_Color){235, 102, 79, 255} : (SDL_Color){100, 45, 50, 255};
 		Fill(r, row, button);
+		if (menu_page == MenuControls || menu_page == MenuPadControls) {
+			float cy = row.y + row.h / 2;
+			static const char *const actions_ru[] = {"ВЛЕВО", "ВПРАВО", "ВВЕРХ", "ВНИЗ", "ПРЫЖОК", "РАЗВОРОТ", "ПАУЗА"};
+			static const char *const actions_en[] = {"LEFT", "RIGHT", "UP", "DOWN", "JUMP", "SPIN DASH", "PAUSE"};
+			const char *const *actions = language ? actions_en : actions_ru;
+			if (menu_page == MenuPadControls) {
+				if (i < PadCount) {
+					Text(r, actions[i], row.x + 7, cy - 3.5f, 0.85f, fg, 0);
+					if (pad_binding == i)
+						TextRight(r, LanguageText("КНОПКА...", "PRESS BUTTON..."), row.x + row.w - 7, cy - 3.5f, 0.85f, gold);
+					else
+						TextRight(r, Gamepad_ButtonName(Gamepad_GetButton((PadAction)i)),
+						          row.x + row.w - 7, cy - 3.5f, 0.85f, fg);
+				} else {
+					const char *action = i == PadCount ? LanguageText("СБРОС", "RESET") : LanguageText("НАЗАД", "BACK");
+					Text(r, action, row.x + row.w / 2, cy - 3.5f, 0.85f, fg, 1);
+				}
+			} else {
+#if SCP_TOUCH_UI
+				// Touch builds move the drawn buttons instead of rebinding keys.
+				static const char *const touch_ru[] = {"КНОПКА ХОДЬБЫ", "КНОПКА ПРЫЖКА", "КНОПКА ПАУЗЫ"};
+				static const char *const touch_en[] = {"MOVEMENT PAD", "JUMP BUTTON", "PAUSE BUTTON"};
+				const char *const *touch = language ? touch_en : touch_ru;
+				if (i < TouchControlCount) {
+					Text(r, touch[i], row.x + 7, cy - 3.5f, 0.85f, fg, 0);
+					TextRight(r, LanguageText("ДВИГАТЬ", "MOVE"), row.x + row.w - 7, cy - 3.5f, 0.85f, fg);
+				} else if (i == TouchControlCount) {
+					Text(r, LanguageText("ГЕЙМПАД", "GAMEPAD"), row.x + row.w / 2, cy - 3.5f, 0.85f, fg, 1);
+				} else {
+					const char *action = i == TouchControlCount + 1 ? LanguageText("СБРОС", "RESET") : LanguageText("НАЗАД", "BACK");
+					Text(r, action, row.x + row.w / 2, cy - 3.5f, 0.85f, fg, 1);
+				}
+#else
+				if (i < CtrlCount) {
+					char key[32];
+					Text(r, actions[i], row.x + 7, cy - 3.5f, 0.85f, fg, 0);
+					if (binding == i)
+						TextRight(r, LanguageText("КЛАВИША...", "PRESS KEY..."), row.x + row.w - 7, cy - 3.5f, 0.85f, gold);
+					else {
+						KeyLabel(key, sizeof(key), (ControlKey)i);
+						TextRight(r, key, row.x + row.w - 7, cy - 3.5f, 0.85f, fg);
+					}
+				} else if (i == CtrlCount) {
+					Text(r, LanguageText("ГЕЙМПАД", "GAMEPAD"), row.x + row.w / 2, cy - 3.5f, 0.85f, fg, 1);
+				} else {
+					const char *action = i == CtrlCount + 1 ? LanguageText("СБРОС", "RESET") : LanguageText("НАЗАД", "BACK");
+					Text(r, action, row.x + row.w / 2, cy - 3.5f, 0.85f, fg, 1);
+				}
+#endif
+			}
+			continue;
+		}
 		if (menu_page == MenuSlots && i < SAVE_SLOT_COUNT) {
 			uint8_t zone, act;
 			char label[64];
@@ -531,9 +981,7 @@ void Menu_Draw(SDL_Renderer *r)
 			Text(r, label, row.x + 12, row.y + 5, 1.25f, fg, 0);
 			if (occupied) {
 				char location[64];
-				const char *zone_name = zone == 6 ? LanguageText("СПЕЦЭТАП", "SPECIAL") :
-				                        (language ? zones[zone].en : zones[zone].ru);
-				SDL_snprintf(location, sizeof(location), "%s %d", zone_name, act + 1);
+				SaveLocationShort(location, sizeof(location), zone, act);
 				Fill(r, (SDL_FRect){row.x + row.w - 66, row.y + 2, 62, row.h - 4}, (SDL_Color){119, 43, 48, 255});
 				Text(r, location, row.x + row.w * 0.32f, row.y + 5, 0.85f, fg, 0);
 				Text(r, LanguageText("УДАЛИТЬ", "DELETE"), row.x + row.w - 35, row.y + 8, 1.0f, white, 1);
@@ -557,20 +1005,16 @@ void Menu_Draw(SDL_Renderer *r)
 			continue;
 		}
 		const char *label = menu_page == MenuSlots ? LanguageText("НАЗАД", "BACK") :
-		                    menu_page == MenuReplace ? replace[i] : menu_page == MenuHome ?
-		                    (i == 1 ? LanguageText("НОВАЯ ИГРА", "NEW GAME") : home[i - 1]) :
+		                    menu_page == MenuNewGameSlot ? replace[i] :
 		                    menu_page == MenuStages ? stages[i] : menu_page == MenuPause ? pause[i] :
-		                    menu_page == MenuOptions ?
-		                    (i == count - 1 ? options[4] :
-		                     (!SCP_TOUCH_UI && i == 2 ? LanguageText("ЯЗЫК", "LANGUAGE") : options[i])) : "";
+		                    menu_page == MenuOptions ? options[i] : "";
 		float cy = row.y + row.h / 2;
 		if (IsStepper(i)) {
 			char act[4];
 			SDL_snprintf(act, sizeof(act), "%d", menu_act + 1);
-			const char *value = menu_page == MenuStages ? (i == 0 ? (language ? zones[menu_zone].en : zones[menu_zone].ru) : act) :
-			                    menu_page == MenuOptions ?
-			                    (i == 0 ? amounts[music] : i == 1 ? amounts[effects] :
-			                     SCP_TOUCH_UI && i == 2 ? (language ? sizes_en[control_size] : sizes_ru[control_size]) : languages[language]) : act;
+			const char *value = menu_page == MenuStages ?
+			                    (i == 0 ? (language ? StageList_Group(menu_zone)->en : StageList_Group(menu_zone)->ru) : act) :
+			                    menu_page == MenuOptions ? OptionValue(i) : act;
 			Text(r, label, row.x + (menu_page == MenuOptions ? 9 : 18), cy-4, 1.15f, fg, 0);
 			Text(r, value, row.x + row.w * 0.69f, cy-4, 1.15f, fg, 1);
 			Ink(r, fg);

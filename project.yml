@@ -38,6 +38,8 @@ targets:
           - "dct64_altivec.c"
           - "dct64_i386.c"
           - "dct64_i486.c"
+          - "dct64_2.c"
+          - "dct64_vector.c"
           - "synth_8bit.c"
           - "synth_s32.c"
           - "synth_real.c"
@@ -50,6 +52,7 @@ targets:
       - path: android/app/jni/mpg123/compat/compat_str.c
       - path: ios/resources/AppIcon.png
         buildPhase: resources
+      - path: ios/resources/Assets.xcassets
       - path: audio_source
         type: folder
     settings:

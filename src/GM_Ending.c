@@ -297,7 +297,7 @@ static void TryAgainEnd(void) {
         if ((gamemode & 0x7F) != GameMode_Credits)
             break;
     }
-    gamemode = GameMode_Sega;
+    gamemode = GameMode_Title;
 }
 
 void GM_Credits(void) {

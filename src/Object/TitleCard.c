@@ -177,7 +177,7 @@ void Obj_GotThroughCard(Object *obj) {
         if (next == 0) {
             // Matches the original: an unconfigured entry (GHZ1) returns to
             // the Sega screen instead. Dead code in practice.
-            gamemode = GameMode_Sega;
+            gamemode = GameMode_Title;
         } else {
             last_lamp = 0;
 

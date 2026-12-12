@@ -182,8 +182,8 @@ static const MusicTrack *FindMusicTrack(uint8_t id)
 static char *BuildAudioPath(const char *relative_path)
 {
 #if defined(__IPHONEOS__)
-	/* On iOS SDL_GetBasePath() returns the app bundle directory, which is
-	   where the soundtrack is copied by the Xcode project. */
+	/* On iOS SDL_GetBasePath() returns the app bundle directory,
+	   which is where the soundtrack is copied by the build script. */
 	char *base_path = SDL_GetBasePath();
 	if (base_path == NULL)
 		return NULL;
@@ -207,44 +207,13 @@ static char *BuildAudioPath(const char *relative_path)
 	if (base_path == NULL)
 		return NULL;
 
-	/* Support both layouts: audio_source next to the executable (release
-	   archives) and one directory above it (running bin/SoniCPort from the
-	   project root). */
-	static const char *const audio_directories[] =
-	{
-		"audio_source/",
-		"../audio_source/",
-	};
-	char *paths[2] = {NULL, NULL};
-	int found = -1;
-
-	for (size_t i = 0; i < 2; ++i)
-	{
-		const char *audio_directory = audio_directories[i];
-		size_t length = strlen(base_path) + strlen(audio_directory) + strlen(relative_path) + 1;
-		paths[i] = (char*)malloc(length);
-		if (paths[i] == NULL)
-			continue;
-		snprintf(paths[i], length, "%s%s%s", base_path, audio_directory, relative_path);
-
-		if (found < 0)
-		{
-			SDL_RWops *test = SDL_RWFromFile(paths[i], "rb");
-			if (test != NULL)
-			{
-				SDL_RWclose(test);
-				found = (int)i;
-			}
-		}
-	}
-
+	static const char audio_directory[] = "../audio_source/";
+	size_t length = strlen(base_path) + sizeof(audio_directory) + strlen(relative_path);
+	char *path = (char*)malloc(length);
+	if (path != NULL)
+		snprintf(path, length, "%s%s%s", base_path, audio_directory, relative_path);
 	SDL_free(base_path);
-
-	for (size_t i = 0; i < 2; ++i)
-		if ((int)i != found)
-			free(paths[i]);
-
-	return found < 0 ? paths[0] : paths[found];
+	return path;
 #endif
 }
 

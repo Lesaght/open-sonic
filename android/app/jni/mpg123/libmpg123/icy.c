@@ -9,7 +9,6 @@
 
 #include "icy.h"
 
-#ifndef NO_ICY
 void INT123_init_icy(struct icy_meta *icy)
 {
 	icy->data = NULL;
@@ -26,7 +25,6 @@ void INT123_reset_icy(struct icy_meta *icy)
 	INT123_clear_icy(icy);
 	INT123_init_icy(icy);
 }
-#endif
 /*void set_icy(struct icy_meta *icy, char* new_data)
 {
 	if(icy->data) free(icy->data);

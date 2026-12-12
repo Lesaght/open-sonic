@@ -1,0 +1,38 @@
+# Flatpak manifest. Build from a checkout with:
+#   flatpak install flathub org.freedesktop.Platform//23.08 org.freedesktop.Sdk//23.08
+#   flatpak-builder --force-clean --user build-flatpak packaging/flatpak/org.sonicport.SoniCPort.yml
+id: org.sonicport.SoniCPort
+runtime: org.freedesktop.Platform
+runtime-version: "23.08"
+sdk: org.freedesktop.Sdk
+command: SoniCPort-wrapper
+
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=all        # gamepads / haptic feedback
+  - --allow=devel       # SDL joystick access on some hosts
+
+modules:
+  - name: SoniCPort
+    buildsystem: cmake
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DSDL_PIPEWIRE=OFF
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    sources:
+      - type: dir
+        path: ../..
+    post-install:
+      - install -Dm755 packaging/flatpak/SoniCPort-wrapper.sh /app/bin/SoniCPort-wrapper
+      - install -dm755 /app/share/SoniCPort
+      - cp -a audio_source /app/share/SoniCPort/
+      - install -Dm644 packaging/appimage/SoniCPort.desktop /app/share/applications/org.sonicport.SoniCPort.desktop
+      - install -Dm644 ios/resources/AppIcon.png /app/share/icons/hicolor/256x256/apps/org.sonicport.SoniCPort.png
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /share/pkgconfig
+      - /share/man

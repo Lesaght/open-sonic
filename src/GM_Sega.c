@@ -41,6 +41,7 @@ void GM_Sega()
 	ClearScreen();
 	
 	VDP_SeekVRAM(0x0000);
+	// SEGA art is Nemesis-compressed; decode it before writing to VRAM.
 	NemDec(art_sega);
 	
 	CopyTilemap(&map_sega[0x0000], MAP_PLANE(VRAM_BG, 8, 10) + PLANE_WIDEADD + PLANE_TALLADD, 24, 8);
@@ -49,14 +50,12 @@ void GM_Sega()
 		CopyTilemap(&map_sega[0x0A40], MAP_PLANE(VRAM_FG, 29, 10) + PLANE_WIDEADD + PLANE_TALLADD, 3, 2); //Hide trademark symbol
 	#endif
 	
-	//Load palette and initialize cycle
+	//Load palette and initialize the classic SEGA palette cycle.
 	PalLoad2(PalId_SegaBG);
 	pcyc_num = -10;
 	pcyc_time = 0x0000;
 	pcyc_buffer[6] = 0;
 	pcyc_buffer[5] = 0;
-	
-	//Run palette cycle
 	do
 	{
 		vbla_routine = 0x02;

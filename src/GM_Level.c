@@ -310,7 +310,7 @@ void GM_Level()
 			else if (gamemode != GameMode_Demo) //Condition never met
 			{
 				//Go to SEGA game mode
-				gamemode = GameMode_Sega;
+				gamemode = GameMode_Title;
 				break;
 			}
 		}

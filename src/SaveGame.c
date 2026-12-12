@@ -1,4 +1,5 @@
 #include "SaveGame.h"
+#include "StageList.h"
 #include "Backend/SDL2/Storage.h"
 #include "Game.h"
 #include "Level.h"
@@ -55,7 +56,10 @@ static bool Valid(const SaveFile *file)
 {
 	const SaveData *d = &file->data;
 	if (memcmp(d->signature, "SCP1", 4) || Unpack32(file->checksum) != Checksum(d)) return false;
-	if (d->zone > ZoneId_SBZ || d->act > (d->zone == ZoneId_LZ ? 3 : 2) ||
+	/* A slot may only point at a stage the game can actually load, and the
+	 * stage table is the single place that decides what those pairs are. This
+	 * keeps the label shown in the save list identical to the level played. */
+	if (StageList_Find(d->zone, d->act) < 0 ||
 	    d->special > 1 || d->next_special >= 6 || !d->lives || d->emeralds > 6 ||
 	    d->minutes > 9 || d->seconds >= 60 || d->frames >= 60) return false;
 	unsigned seen = 0;
