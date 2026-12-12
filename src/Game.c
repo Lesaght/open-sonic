@@ -94,13 +94,7 @@ void EntryPoint()
 	DevConsole_Init();
 	
 	//Initialize game state
-#if defined(__ANDROID__) || defined(__linux__)
-	// Android and Linux play the custom intro video before launching the game.
-	gamemode = GameMode_Title;
-#else
-	// Everywhere else keep the classic SEGA splash and its jingle.
 	gamemode = GameMode_Sega;
-#endif
 	
 	//Run game loop
 	while (1)
