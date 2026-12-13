@@ -1,247 +1,197 @@
 <div align="center">
 
-# 🌀 openSonic
+[![Open-Sonic — Соник на фоне пальм и водопадов Green Hill](docs/assets/open-sonic-hero.png)](https://github.com/Lesaght/open-sonic/releases/latest)
 
-**Sonic the Hedgehog · классический Sonic 1 на современных платформах**
+**Open-Sonic** · Неофициальный порт *Sonic the Hedgehog* на C и SDL2<br>Windows · macOS · Linux · Android · iOS
 
-<table>
-  <tr>
-    <td><img src="docs/menu.png" width="392" alt="Главное меню"></td>
-    <td><img src="docs/gameplay.png" width="392" alt="Геймплей"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Меню</sub></td>
-    <td align="center"><sub>Геймплей</sub></td>
-  </tr>
-</table>
-
-[Скачать](https://github.com/Lesaght/open-sonic/releases) · [Issues](https://github.com/Lesaght/open-sonic/issues)
+**[Скачать игру](#скачать-игру)**　·　[Скриншоты](#скриншоты)　·　[Управление](#управление)　·　[Сборка](#сборка)　·　[Сообщить об ошибке](https://github.com/Lesaght/open-sonic/issues)
 
 </div>
 
----
+## Скриншоты
 
-## ✨ Что внутри
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/menu.png"><img src="docs/menu.png" alt="Русское главное меню с выбором зоны и слотом сохранения" width="100%"></a>
+      <br><strong>Главное меню</strong> · Русский интерфейс
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/assets/green-hill.png"><img src="docs/assets/green-hill.png" alt="Соник бежит к кольцам мимо пальм и водопада в Green Hill" width="100%"></a>
+      <br><strong>Green Hill</strong> · Акт 1
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/assets/spring-yard.png"><img src="docs/assets/spring-yard.png" alt="Соник и краб на фоне города в Spring Yard, внизу видны экранные кнопки" width="100%"></a>
+      <br><strong>Spring Yard</strong> · Сенсорное управление
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/assets/special-stage.png"><img src="docs/assets/special-stage.png" alt="Кольца и цветные блоки во вращающемся лабиринте первого спецэтапа" width="100%"></a>
+      <br><strong>Special Stage</strong> · Вращающийся лабиринт
+    </td>
+  </tr>
+</table>
 
-- **Классический Sonic 1** — уровни, противники, объекты и механики оригинальной игры.
-- **Два языка интерфейса** — русский и английский.
-- **Три слота сохранения** и автосохранение; совместимость с progress.bin.
-- **MP3-музыка и WAV-эффекты** с раздельной регулировкой громкости.
-- **Сенсорное управление** на мобильных: крестовик, прыжок и пауза.
-- **Четыре платформы** — macOS, Windows x86-64, iOS 17+ и Android.
-- **Открытый код на C** со встроенным SDL2 и инструментами сборки.
+## С чего начать
 
-## 🎚 Режимы сборки
+- **Новая игра** — начните с Green Hill. Если текущий слот занят, выберите свободный, чтобы сохранить прежнее прохождение. Игра сохраняет прогресс в начале актов, на контрольных точках и при входе на спецэтап.
+- **Выбор зоны** — переходите сразу к нужному акту, финальной битве или одному из шести спецэтапов.
+- **Продолжить** — откройте жёлтую панель внизу главного меню и выберите один из трёх слотов. Старый файл `progress.bin` игра читает как первый слот.
+- **Настройки** — переключайтесь между русским и английским интерфейсом, меняйте громкость музыки и эффектов по отдельности.
 
-| Режим | Поведение | Ощущения / Кому подойдёт |
-| --- | --- | --- |
-| **REV01** · по умолчанию | Поздняя ревизия оригинальной игры | Привычный опыт; большинству игроков |
-| **REV00** · `-DREV01=OFF` | Ранняя ревизия | Тем, кому нужна первая версия |
-| **JAPANESE** · `-DJAPANESE=ON` | Японский вариант ROM | Тем, кто хочет японскую версию |
+## Скачать игру
 
-> Параметры задаются при конфигурации CMake: после изменения выполните конфигурацию заново или пересоздайте каталог сборки.
+В [релизе 1.1.0](https://github.com/Lesaght/open-sonic/releases/tag/v1.1.0) игра называется **SoniCPort**. Выберите файл для своего устройства. На компьютере распакуйте архив целиком, чтобы игра нашла музыку и звуковые эффекты в `audio_source/`.
 
-Остальные параметры CMake:
+| Платформа | Скачать | Как запустить |
+| :--- | :--- | :--- |
+| **Windows** · x64 | [ZIP](https://github.com/Lesaght/open-sonic/releases/download/v1.1.0/SoniCPort-Windows-x86_64.zip) | Откройте `Play.bat`. |
+| **macOS** · Apple Silicon | [ZIP](https://github.com/Lesaght/open-sonic/releases/download/v1.1.0/SoniCPort-macOS-arm64.zip) | Откройте `Play.command`. |
+| **Linux** · x86-64 | [TAR.GZ](https://github.com/Lesaght/open-sonic/releases/download/v1.1.0/SoniCPort-Linux-x86_64.tar.gz) | Установите SDL2 и mpg123, затем выполните `./Play.sh`. Нужна glibc 2.36 или новее. |
+| **Android** · ARMv7, ARM64, x86-64 | [APK](https://github.com/Lesaght/open-sonic/releases/download/v1.1.0/SoniCPort-Android.apk) | Откройте APK на устройстве. Тестовая сборка подписана отладочным ключом. |
+| **iOS 17+** · arm64 | [IPA](https://github.com/Lesaght/open-sonic/releases/download/v1.1.0/SoniCPort-iOS-arm64.ipa) | Перед установкой переподпишите приложение с помощью сертификата Apple и профиля подготовки. |
 
-| Параметр | По умолчанию | Назначение |
-| --- | ---: | --- |
-| `BACKEND` | SDL2 | Выбор backend |
-| `FIX_BUGS` | OFF | Технические исправления кода |
-| `SPLASH` | OFF | Экран SSRG splash |
-| `SANITIZE` | OFF | AddressSanitizer |
-| `LTO` | OFF | Link-time optimization |
-| `MSVC_LINK_STATIC_RUNTIME` | OFF | Статическая MSVC runtime |
+[Все версии](https://github.com/Lesaght/open-sonic/releases) · [Контрольные суммы SHA-256](https://github.com/Lesaght/open-sonic/releases/download/v1.1.0/SHA256SUMS.txt)
 
-## 🚀 Запуск
+## Управление
 
-Нужны macOS, CMake, компилятор C99, SDL2 и mpg123. Для iOS-сборки минимальная версия — iOS 17.0.
+| Действие | Клавиатура | Геймпад |
+| :--- | :--- | :--- |
+| Бежать | <kbd>A</kbd> <kbd>D</kbd> или <kbd>←</kbd> <kbd>→</kbd> | Крестовина или левый стик |
+| Смотреть вверх / присесть | <kbd>W</kbd> <kbd>S</kbd> или <kbd>↑</kbd> <kbd>↓</kbd> | Вверх / вниз |
+| Прыгнуть | <kbd>Пробел</kbd>, <kbd>Z</kbd> или <kbd>C</kbd> | <kbd>A</kbd> или <kbd>X</kbd> |
+| Разворот | <kbd>X</kbd> | <kbd>B</kbd> |
+| Пауза | <kbd>P</kbd> или <kbd>Enter</kbd> | <kbd>Start</kbd> |
 
-```bash
+В меню работают мышь и стрелки. Нажмите <kbd>Enter</kbd> для выбора или <kbd>Esc</kbd> для возврата. Клавиши и кнопки геймпада можно переназначить в разделе **Управление**. Геймпад можно подключить во время игры.
+
+**На телефоне** управляйте движением слева, а для прыжка нажимайте кнопку со стрелкой справа. В **Настройках** можно заменить крестовину стиком, изменить размер и прозрачность кнопок или отключить вибрацию. Чтобы передвинуть кнопки, откройте **Управление**.
+
+## Сборка
+
+Клонируйте репозиторий и выберите свою платформу. Исходники SDL2 уже входят в проект.
+
+```sh
 git clone https://github.com/Lesaght/open-sonic.git
 cd open-sonic
+```
+
+<details>
+<summary><strong>macOS</strong> · Apple Silicon</summary>
+
+Установите инструменты командной строки Xcode и Homebrew. Команды сборки выполняйте из корня проекта.
+
+```sh
 brew install cmake pkg-config mpg123
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build build --config Release --parallel
 ./bin/SoniCPort
 ```
 
-Исполняемый файл создаётся в `bin/`. Каталог `audio_source/` должен лежать рядом с ним или на уровень выше.
+</details>
 
-### Готовые сборки
+<details>
+<summary><strong>Linux</strong> · x86-64</summary>
 
-Скачайте архив для своей платформы на странице [Releases](https://github.com/Lesaght/open-sonic/releases).
+Нужны компилятор C99, CMake, Ninja, pkg-config, заголовки mpg123 и зависимости SDL2. Для Debian и Ubuntu подойдут следующие команды.
 
-| Платформа | Архив |
-| --- | --- |
-| macOS | `SoniCPort-macOS-lite.zip` |
-| Windows x64 | `SoniCPort-Windows-lite.zip` |
-| iOS | `SoniCPort-iOS-lite.zip` |
-| Android | `SoniCPort-Android-lite.zip` |
-
-Распакуйте архив, запустите приложение и не удаляйте `audio_source/` рядом с ним. Имена вложений могут меняться от релиза к релизу.
-
-### Другие платформы
-
-**Windows**, MinGW-w64:
-
-```powershell
-cmake -S . -B build-win -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
-cmake --build build-win --config Release --parallel
+```sh
+sudo apt install build-essential cmake ninja-build pkg-config libmpg123-dev libsdl2-dev
+cmake -S . -B build-linux -G Ninja -DCMAKE_BUILD_TYPE=Release -DSDL_PIPEWIRE=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+cmake --build build-linux --parallel
+./bin/SoniCPort
 ```
 
-**Android**, JDK 11+, NDK 23.1.7779620, SDK Platform 31:
+</details>
 
-```bash
+<details>
+<summary><strong>Windows</strong> · кросс-компиляция из Linux</summary>
+
+Установите MinGW-w64 для x86-64, CMake и Ninja. [Скрипт сборки](scripts/build-windows-mingw.sh) использует исходники mpg123 из `android/app/jni/mpg123/`.
+
+```sh
+./scripts/build-windows-mingw.sh
+```
+
+Готовый файл — `build-win-mingw/bin/SoniCPort.exe`. При переносе на Windows скопируйте вместе с ним папку `audio_source/`.
+
+</details>
+
+<details>
+<summary><strong>Android</strong> · APK</summary>
+
+Потребуются JDK 11, Android SDK Platform 31, NDK 23.1.7779620, CMake и Ninja. Укажите путь к SDK в `android/local.properties` через `sdk.dir` или задайте переменную `ANDROID_SDK_ROOT`.
+
+```sh
 cd android
 ./gradlew assembleDebug
 ```
 
-**iOS**, Xcode, iOS SDK и mpg123:
+APK появится в `android/app/build/outputs/apk/debug/`. Подробности есть в [инструкции для Android](android/README.md).
 
-```bash
-./ios/build.sh Release
+</details>
+
+<details>
+<summary><strong>iOS</strong> · arm64, iOS 17+</summary>
+
+На Mac с Xcode, iOS SDK и CMake запустите [скрипт сборки](ios/build.sh).
+
+```sh
+DEVELOPER_DIR="$(xcode-select -p)" ./ios/build.sh Release
 ```
 
-Подробности по мобильным сборкам — в [android/README.md](android/README.md).
+Результат — `ios/build/Release-iphoneos/SoniCPort.app`. Для установки на устройство нужна подпись.
 
-## 🕹️ Управление
+</details>
 
-### В меню
+<details>
+<summary><strong>Параметры CMake и отладка</strong></summary>
 
-| Действие | Клавиши |
-| --- | --- |
-| Перемещение по пунктам | <kbd>↑</kbd> <kbd>↓</kbd> |
-| Подтвердить | <kbd>Enter</kbd> |
-| Назад | <kbd>Esc</kbd> |
-| Выбор мышью | курсор |
+По умолчанию собирается REV01. Для ранней ревизии REV00 задайте `-DREV01=OFF` при конфигурации.
 
-### В матче
-
-| Действие | Клавиши |
-| --- | --- |
-| Движение | <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> |
-| Прыжок | <kbd>Space</kbd> |
-| Пауза | <kbd>Enter</kbd> |
-| Назад / отмена | <kbd>Esc</kbd> |
-
-### На сенсорном экране
-
-- **Крестовик слева** — движение.
-- **Кнопка справа** — прыжок.
-- **Кнопка в правом верхнем углу** — пауза.
-
-Крестовик и прыжок рассчитаны на одновременное нажатие.
-
-## 📁 Структура
-
-```text
-open-sonic/
-├── src/            игровой код на C
-│   ├── Object/     Соник, противники, боссы
-│   └── Backend/    платформенный слой и SDL2
-├── res/            игровые ресурсы
-├── levels/         данные уровней
-├── audio_source/   MP3-музыка и WAV-эффекты
-├── lib/SDL/        встроенный SDL2
-├── android/        Android-проект на Gradle
-├── ios/            скрипты сборки для iOS
-├── bin2h/          генерация C-заголовков из ресурсов
-├── tools/          вспомогательные скрипты
-├── _maps/          карты и исходные данные
-├── map16/          таблицы тайлов 16×16
-├── map256/         таблицы тайлов 256×256
-├── collide/        данные коллизий
-├── demodata/       демо-последовательности
-├── sound/          звуковые данные
-├── docs/           скриншоты
-├── CMakeLists.txt  основная конфигурация сборки
-├── project.yml     конфигурация Xcode
-└── LICENSE         MIT
+```sh
+cmake -S . -B build-rev00 -DREV01=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+cmake --build build-rev00 --parallel
 ```
 
-Где искать нужный код:
+| Параметр | По умолчанию | Назначение |
+| :--- | :---: | :--- |
+| `REV01` | `ON` | Поздняя ревизия игры |
+| `JAPANESE` | `OFF` | Японская версия |
+| `FIX_BUGS` | `OFF` | Технические исправления |
+| `SPLASH` | `OFF` | Заставка SSRG |
+| `TOUCH_UI_TEST` | `OFF` | Проверка сенсорного интерфейса на компьютере |
+| `SANITIZE` | `OFF` | AddressSanitizer |
+| `LTO` | `OFF` | Оптимизация на этапе компоновки |
+| `MSVC_LINK_STATIC_RUNTIME` | `OFF` | Статическая компоновка среды выполнения MSVC |
 
-- Игровой цикл и инициализация: `src/Main.c`, `src/Game.c`.
-- Соник: `src/Object/Sonic.c`.
-- Уровни и отрисовка: `src/Level.c`, `src/LevelDraw.c`, `src/LevelScroll.c`.
-- Коллизии: `src/LevelCollision.c`.
-- Меню и режимы: `src/GM_*.c`.
-- Сохранения: `src/SaveGame.c`.
-
-## 💾 Сохранения и данные
-
-- Три слота сохранения и автосохранение прогресса.
-- Поддержка прежнего формата `progress.bin`.
-- Музыка хранится в MP3, звуковые эффекты — в WAV.
-- Не удаляйте и не переименовывайте `audio_source/` и её содержимое.
-
-Расположение файла сохранения зависит от платформы и способа запуска.
-
-## 🧪 Разработка и отладка
-
-CMake собирает вместе с игрой отдельную цель **DeveloperConsole** — она нужна для разработки и не является самой игрой.
-
-В `tools/` лежат скрипты проверки данных и анализа ресурсов: `audit_layouts.py`, `audit_plc.py`, `sprite_mapping.py`.
-
-Сборка с AddressSanitizer:
-
-```bash
-cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug -DSANITIZE=ON
-cmake --build build-debug --parallel
-```
-
-## 🧰 Решение проблем
-
-<details>
-<summary><strong>Игра не находит музыку или звуковые эффекты</strong></summary>
-
-Проверьте, что `audio_source/` лежит рядом с исполняемым файлом или на уровень выше. Не меняйте имя папки и имена файлов внутри.
+Вместе с игрой собирается **DeveloperConsole**. Откройте игру, затем запустите `./bin/DeveloperConsole` во втором терминале. Команда `status` покажет текущую зону и координаты, `level GHZ 1` загрузит первый акт Green Hill, а `help` выведет список команд.
 
 </details>
 
 <details>
-<summary><strong>CMake не находит SDL2 или mpg123</strong></summary>
+<summary><strong>Где искать код и ресурсы</strong></summary>
 
-Установите зависимости для своей платформы и проверьте, что CMake и pkg-config их видят. Нестандартные пути укажите в конфигурации сборки.
-
-</details>
-
-<details>
-<summary><strong>Android-сборка падает на mpg123</strong></summary>
-
-Проверьте исходники в `android/app/jni/mpg123` и соответствие библиотек целевым ABI. Подробности — в [android/README.md](android/README.md).
-
-</details>
-
-<details>
-<summary><strong>iOS-приложение не устанавливается на устройство</strong></summary>
-
-Ad-hoc подписи недостаточно для распространения. Переподпишите приложение своим Apple Development сертификатом и provisioning profile.
+| Раздел | Файлы |
+| :--- | :--- |
+| Игровой цикл и уровни | [Game.c](src/Game.c) · [Level.c](src/Level.c) · [StageList.c](src/StageList.c) |
+| Персонаж и объекты | [Sonic.c](src/Object/Sonic.c) · [Object](src/Object/) |
+| Меню, графика, звук и ввод | [Backend/SDL2](src/Backend/SDL2/) |
+| Сохранения | [SaveGame.c](src/SaveGame.c) |
+| Графика, карты и аудио | [res](res/) · [levels](levels/) · [audio_source](audio_source/) |
+| Сборка и проверка ресурсов | [CMakeLists.txt](CMakeLists.txt) · [scripts](scripts/) · [tools](tools/) |
 
 </details>
 
-<details>
-<summary><strong>Сборка прошла, но приложение не запускается</strong></summary>
+## Если что-то пошло не так
 
-Убедитесь, что сборка соответствует платформе и архитектуре, а ресурсы лежат рядом с приложением. Для настольной версии проверьте рабочий каталог и доступность `audio_source/`.
+- **Нет музыки или звуков.** Проверьте, что папка `audio_source/` лежит рядом с исполняемым файлом или на уровень выше. В ней должны остаться MP3-файлы и папка `sfx/` с WAV-эффектами.
+- **CMake не находит mpg123.** Проверьте установку командой `pkg-config --modversion libmpg123`. В Linux для сборки нужен пакет с заголовками библиотеки.
+- **Игра не запускается.** Сверьте архитектуру устройства с таблицей загрузок. Если проблема осталась, проверьте [список ошибок](https://github.com/Lesaght/open-sonic/issues) и укажите в отчёте версию игры, платформу и шаги для повторения ошибки.
 
-</details>
+Предложения по коду приветствуются в [Pull Requests](https://github.com/Lesaght/open-sonic/pulls). Опишите, что изменилось и как вы это проверили.
 
-## 🤝 Участие
+---
 
-1. Проверьте, нет ли уже похожего сообщения в [Issues](https://github.com/Lesaght/open-sonic/issues).
-2. Для ошибки создайте Issue с платформой, версией сборки и шагами воспроизведения.
-3. Изменения делайте в отдельной ветке.
-4. Отправьте Pull Request с описанием изменений и выполненных проверок.
-
-Не публикуйте в отчётах личные данные и секреты.
-
-## 🙏 Благодарности и права
-
-Проект использует **SDL2** для кроссплатформенного слоя и **mpg123** для MP3. Спасибо авторам и сопровождающим этих библиотек.
-
-**Sonic the Hedgehog**, персонажи, музыка и связанные материалы принадлежат их правообладателям. SoniCPort — неофициальный проект и не претендует на эти права.
-
-## 📜 Лицензия
-
-Проект распространяется под лицензией [MIT](LICENSE).
+Код проекта распространяется по [лицензии MIT](https://github.com/Lesaght/open-sonic/blob/main/LICENSE). Open-Sonic — неофициальный фанатский проект. Права на Sonic the Hedgehog, персонажей, музыку и игровые материалы принадлежат их правообладателям. SDL2 и mpg123 распространяются на условиях собственных лицензий.
