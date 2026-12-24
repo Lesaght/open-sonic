@@ -179,6 +179,18 @@ static const MusicTrack *FindMusicTrack(uint8_t id)
 	return NULL;
 }
 
+#ifdef SCP_EMBED_AUDIO
+#include "EmbeddedAudio.h"
+
+static SDL_RWops *OpenAudioFile(const char *name)
+{
+	for (size_t i = 0; i < SDL_arraysize(audio_files); ++i)
+		if (strcmp(name, audio_files[i].name) == 0)
+			return SDL_RWFromConstMem(audio_bytes + audio_files[i].offset, audio_files[i].size);
+	SDL_SetError("Missing embedded audio file %s", name);
+	return NULL;
+}
+#else
 static char *BuildAudioPath(const char *relative_path)
 {
 #if defined(__IPHONEOS__)
@@ -216,6 +228,15 @@ static char *BuildAudioPath(const char *relative_path)
 	return path;
 #endif
 }
+
+static SDL_RWops *OpenAudioFile(const char *name)
+{
+	char *path = BuildAudioPath(name);
+	SDL_RWops *file = path ? SDL_RWFromFile(path, "rb") : NULL;
+	free(path);
+	return file;
+}
+#endif
 
 static void CloseStream(MusicStream *music)
 {
@@ -283,9 +304,7 @@ static MusicStream *OpenStream(const MusicTrack *track)
 	MusicStream *music = calloc(1, sizeof(*music));
 	if (!music) return NULL;
 	music->track = track;
-	char *path = BuildAudioPath(track->filename);
-	if (path) music->file = SDL_RWFromFile(path, "rb");
-	free(path);
+	music->file = OpenAudioFile(track->filename);
 	if (!music->file)
 		SDL_Log("Sound: opening %s: %s", track->filename, SDL_GetError());
 	else
@@ -365,7 +384,6 @@ void Sound_SetPaused(int paused)
 static int LoadSoundEffect(uint8_t id)
 {
 	char relative_path[64];
-	char *path;
 	SDL_AudioSpec source_spec;
 	Uint8 *wav_data = NULL;
 	Uint32 wav_length = 0;
@@ -374,16 +392,12 @@ static int LoadSoundEffect(uint8_t id)
 	Uint32 pcm_length;
 
 	snprintf(relative_path, sizeof(relative_path), "sfx/effect-%02x.wav", id);
-	path = BuildAudioPath(relative_path);
-	if (path == NULL)
-		return -1;
-	if (SDL_LoadWAV(path, &source_spec, &wav_data, &wav_length) == NULL)
+	SDL_RWops *file = OpenAudioFile(relative_path);
+	if (!file || !SDL_LoadWAV_RW(file, 1, &source_spec, &wav_data, &wav_length))
 	{
-		fprintf(stderr, "Sound: cannot load effect %02X (%s): %s\n", id, path, SDL_GetError());
-		free(path);
+		fprintf(stderr, "Sound: cannot load effect %02X (%s): %s\n", id, relative_path, SDL_GetError());
 		return -1;
 	}
-	free(path);
 
 	int conversion = SDL_BuildAudioCVT(&converter, source_spec.format, source_spec.channels, source_spec.freq,
 		AUDIO_S16SYS, AUDIO_CHANNELS, AUDIO_RATE);

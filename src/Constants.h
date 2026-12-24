@@ -3,7 +3,8 @@
 //Screen dimensions
 #define SCREEN_SCALE 2 //TODO: make screen scale a variable
 
-#define SCREEN_WIDTH  320
+// Keep the original scanlines and use the nearest 16-pixel block width to 16:9.
+#define SCREEN_WIDTH  400
 #define SCREEN_HEIGHT 224
 
 #define SCREEN_WIDEADD  (SCREEN_WIDTH - 320)

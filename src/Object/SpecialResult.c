@@ -36,8 +36,8 @@ static void SSR_Main(Object *obj) {
     Object *a1 = obj;
     for (int i = 0; i < count; i++, a1++) {
         a1->type = ObjId_SSResult;
-        a1->pos.s.x = SSR_ItemData[i].x0;
-        SR(a1)->main_x = SSR_ItemData[i].x1;
+        a1->pos.s.x = SSR_ItemData[i].x0 + SCREEN_WIDEADD2;
+        SR(a1)->main_x = SSR_ItemData[i].x1 + SCREEN_WIDEADD2;
         a1->pos.s.y = SSR_ItemData[i].y;
         a1->routine = SSR_ItemData[i].routine;
         a1->frame = SSR_ItemData[i].frame;
@@ -53,8 +53,8 @@ static void SSR_Main(Object *obj) {
         frame = 0;
         if (emeralds == 6) {
             frame = 8;
-            obj->pos.s.x = 0x18;
-            SR(obj)->main_x = 0x118;
+            obj->pos.s.x = 0x18 + SCREEN_WIDEADD2;
+            SR(obj)->main_x = 0x118 + SCREEN_WIDEADD2;
         }
     }
     obj->frame = frame;
@@ -144,7 +144,7 @@ void Obj_SpecialResultEmerald(Object *obj) {
         Object *a1 = obj;
         for (int i = 0; i < emeralds && i < 6; i++, a1++) {
             a1->type = ObjId_SSRChaos;
-            a1->pos.s.x = SSRC_PosData[i];
+            a1->pos.s.x = SSRC_PosData[i] + SCREEN_WIDEADD2;
             a1->pos.s.y = 0xF0;
             uint8_t colour = emerald_list[i];
             a1->frame = colour;

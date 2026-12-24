@@ -97,9 +97,9 @@ void Obj_GotThroughCard(Object *obj) {
         for (int i = 0; i < 7; i++, item++, a1++) {
             Scratch_TitleCard *scratch_a1 = (Scratch_TitleCard*)&a1->scratch;
             a1->type = ObjId_GotThroughCard;
-            a1->pos.s.x = item->x0;
-            scratch_a1->final_x = item->x0;
-            scratch_a1->main_x = item->x1;
+            a1->pos.s.x = item->x0 + SCREEN_WIDEADD2;
+            scratch_a1->final_x = a1->pos.s.x;
+            scratch_a1->main_x = item->x1 + SCREEN_WIDEADD2;
             a1->pos.s.y = item->y;
             a1->routine = item->routine;
 

@@ -231,7 +231,7 @@ int Input_TouchMoveActive(void) { return move_control >= 0; }
 
 void Input_TouchMoveStart(int control)
 {
-	if (control < 0 || control >= ControlCount) return;
+	if (!SCP_TOUCH_UI || control < 0 || control >= ControlCount) return;
 	move_control = control;
 	move_held = SDL_FALSE;
 	Input_ClearTouch();
@@ -319,6 +319,8 @@ static void FingerEvent(const SDL_TouchFingerEvent *event)
 			if (demo || gamemode == GameMode_Sega || gamemode == GameMode_Credits) pending |= JPAD_START;
 			return;
 		}
+		// Desktop clicks still navigate menus, but have no gameplay hit targets.
+		if (!SCP_TOUCH_UI) return;
 		for (int i = 0; i < ControlCount; i++) {
 			Circle c = ControlCircle(i);
 			float dx = x - c.x, dy = y - c.y;

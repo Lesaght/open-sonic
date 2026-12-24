@@ -21,10 +21,19 @@ static Uint32 bind_start;         // Timeout so touch users cannot get stuck.
 static int pad_binding = -1;      // Action waiting for a gamepad button.
 static Uint32 pad_bind_start;
 
-// Display order of the Options page on all platforms.
+// Option IDs index the translated labels. Only touch builds show overlay settings.
 enum {
 	OptMusic, OptSfx, OptSize, OptLanguage,
-	OptOpacity, OptHaptics, OptStick, OptBack, OptCount
+	OptOpacity, OptHaptics, OptStick, OptBack
+};
+static const int option_rows[] = {
+	OptMusic, OptSfx,
+#if SCP_TOUCH_UI
+	OptSize, OptLanguage, OptOpacity, OptHaptics, OptStick,
+#else
+	OptLanguage, OptHaptics,
+#endif
+	OptBack
 };
 
 static bool has_save;
@@ -162,7 +171,7 @@ static int RowCount(void)
 	case MenuDeleteConfirm: return 2;
 	case MenuNewGameSlot: return 3;
 	case MenuPause: return 4;
-	case MenuOptions: return OptCount;
+	case MenuOptions: return SDL_arraysize(option_rows);
 	// Touch builds position the on-screen buttons; desktop rebinds keys.
 	// Both get a GAMEPAD row, a RESET row and BACK.
 	case MenuControls: return (SCP_TOUCH_UI ? TouchControlCount : CtrlCount) + 3;
@@ -175,7 +184,7 @@ static int RowCount(void)
 static int IsStepper(int row)
 {
 	if (menu_page == MenuStages) return row < 2;
-	if (menu_page == MenuOptions) return row < OptBack;
+	if (menu_page == MenuOptions) return option_rows[row] != OptBack;
 	return 0;
 }
 
@@ -264,6 +273,7 @@ static void Adjust(int row, int step)
 			menu_act = Cycle(menu_act, step, StageList_Group(menu_zone)->count);
 		}
 	} else {
+		row = option_rows[row];
 		if (row == OptMusic) music = SDL_clamp(music + step, 0, 4);
 		else if (row == OptSfx) effects = SDL_clamp(effects + step, 0, 4);
 		else if (row == OptSize) control_size = SDL_clamp(control_size + step, 0, 2);
@@ -1007,14 +1017,14 @@ void Menu_Draw(SDL_Renderer *r)
 		const char *label = menu_page == MenuSlots ? LanguageText("НАЗАД", "BACK") :
 		                    menu_page == MenuNewGameSlot ? replace[i] :
 		                    menu_page == MenuStages ? stages[i] : menu_page == MenuPause ? pause[i] :
-		                    menu_page == MenuOptions ? options[i] : "";
+		                    menu_page == MenuOptions ? options[option_rows[i]] : "";
 		float cy = row.y + row.h / 2;
 		if (IsStepper(i)) {
 			char act[4];
 			SDL_snprintf(act, sizeof(act), "%d", menu_act + 1);
 			const char *value = menu_page == MenuStages ?
 			                    (i == 0 ? (language ? StageList_Group(menu_zone)->en : StageList_Group(menu_zone)->ru) : act) :
-			                    menu_page == MenuOptions ? OptionValue(i) : act;
+			                    menu_page == MenuOptions ? OptionValue(option_rows[i]) : act;
 			Text(r, label, row.x + (menu_page == MenuOptions ? 9 : 18), cy-4, 1.15f, fg, 0);
 			Text(r, value, row.x + row.w * 0.69f, cy-4, 1.15f, fg, 1);
 			Ink(r, fg);

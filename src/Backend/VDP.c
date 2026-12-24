@@ -237,7 +237,8 @@ void VDP_SetHIntPosition(int16_t pos)
 //VDP rendering
 #define SCREEN_PITCH SCREEN_WIDTH + (VDP_INTERNAL_PAD * 2)
 
-#define SCANLINE_SPRITES 40
+// The scanline budget is counted in 8-pixel sprite columns.
+#define SCANLINE_SPRITES (SCREEN_WIDTH / 8)
 
 static uint32_t vdp_screen_internal[SCREEN_HEIGHT][SCREEN_PITCH];
 static uint8_t vdp_mask_internal[SCREEN_HEIGHT][SCREEN_PITCH];

@@ -131,6 +131,10 @@ void GM_Level()
 		objects[WATERSURFACE_SLOT_LEFT].pos.l.x.f.u = 0x60;
 		objects[WATERSURFACE_SLOT_RIGHT].type = ObjId_WaterSurface;
 		objects[WATERSURFACE_SLOT_RIGHT].pos.l.x.f.u = 0x120;
+		if (SCREEN_WIDTH > 352) {
+			objects[WATERSURFACE_SLOT_EXTRA].type = ObjId_WaterSurface;
+			objects[WATERSURFACE_SLOT_EXTRA].pos.l.x.f.u = 0x1E0;
+		}
 	}
 	if (demo >= 0)
 		objects[1].type = ObjId_HUD;

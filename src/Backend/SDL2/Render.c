@@ -70,9 +70,9 @@ static void UpdateLayout(void)
 //Backend render interface
 int Render_Init(const MD_Header *header)
 {
-	// Match the native game aspect ratio at startup.
+	// Present the block-aligned game frame in a 16:9 window.
 	int win_w = TEXTURE_WIDTH * SCREEN_SCALE;
-	int win_h = TEXTURE_HEIGHT * SCREEN_SCALE;
+	int win_h = win_w * 9 / 16;
 	Uint32 flags = SDL_WINDOW_HIDDEN | SDL_WINDOW_ALLOW_HIGHDPI;
 #if SCP_TOUCH_UI
 	flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
@@ -192,20 +192,21 @@ void Render_Screen(const uint32_t *screen)
 	SDL_UnlockTexture(texture);
 	
 	UpdateLayout();
-	SDL_FRect dst = {(screen_layout.width - TEXTURE_WIDTH) / 2,
-		(screen_layout.height - TEXTURE_HEIGHT) / 2, TEXTURE_WIDTH, TEXTURE_HEIGHT};
 	for (int i = 0; i < (vsync == 0 ? 1 : vsync); i++)
 	{
 		SDL_SetRenderDrawColor(renderer, 5, 14, 33, 255);
 		SDL_RenderClear(renderer);
-		SDL_RenderCopyF(renderer, texture, NULL, &dst);
+		// Fill the viewport. The overlay keeps its own uniform scale for input.
+		SDL_RenderCopyF(renderer, texture, NULL, NULL);
 		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 		if (menu_page != MenuClosed)
 			Menu_Draw(renderer);
+#if SCP_TOUCH_UI
 		if (menu_page == MenuClosed || Input_TouchMoveActive())
 			Input_DrawControls(renderer);
 		if (Input_TouchMoveActive())
 			Menu_DrawMoveHint(renderer);
+#endif
 		SDL_RenderPresent(renderer);
 	}
 

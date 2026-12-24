@@ -11,6 +11,7 @@ option(SPLASH "Enable the SSRG splash screen (for my own demo releases)" OFF)
 # Development aid: draw the touch overlay on a desktop build so its layout can
 # be inspected without a phone.
 option(TOUCH_UI_TEST "Force the touch control overlay on desktop builds" OFF)
+option(EMBED_AUDIO "Include the soundtrack and effects in a standalone desktop executable" OFF)
 
 option(SANITIZE "Enable sanitization" OFF)
 option(LTO "Enable link-time optimization" OFF)
@@ -803,6 +804,22 @@ find_package(PkgConfig REQUIRED)
 
 if(BACKEND MATCHES "SDL2")
 	target_compile_definitions(SoniCPort PRIVATE SCP_BACKEND_SDL2)
+	if(EMBED_AUDIO)
+		if(MSVC)
+			message(FATAL_ERROR "EMBED_AUDIO needs a compiler supporting GNU assembler .incbin")
+		endif()
+		file(GLOB AUDIO_ASSETS CONFIGURE_DEPENDS
+			"${CMAKE_CURRENT_SOURCE_DIR}/audio_source/*.mp3"
+			"${CMAKE_CURRENT_SOURCE_DIR}/audio_source/sfx/*.wav")
+		set(AUDIO_HEADER "${CMAKE_CURRENT_BINARY_DIR}/EmbeddedAudio.h")
+		add_custom_command(OUTPUT "${AUDIO_HEADER}"
+			COMMAND ${CMAKE_COMMAND} "-DOUTPUT=${AUDIO_HEADER}" -P "${CMAKE_CURRENT_SOURCE_DIR}/scripts/embed-audio.cmake"
+			DEPENDS ${AUDIO_ASSETS} scripts/embed-audio.cmake
+			VERBATIM)
+		target_sources(SoniCPort PRIVATE "${AUDIO_HEADER}")
+		target_include_directories(SoniCPort PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+		target_compile_definitions(SoniCPort PRIVATE SCP_EMBED_AUDIO)
+	endif()
 	if(TOUCH_UI_TEST)
 		target_compile_definitions(SoniCPort PRIVATE SCP_FORCE_TOUCH_UI)
 	endif()

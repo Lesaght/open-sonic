@@ -192,7 +192,9 @@ uint8_t emeralds;
 uint8_t emerald_list[8];
 uint8_t ss_current_stage;
 
-int16_t ss_drawtable[16 * 16 * 2];
+// Cover the viewport diagonal during rotation, including partially visible blocks.
+enum { SS_DRAW_SIDE = 23 };
+static int16_t ss_drawtable[SS_DRAW_SIDE * SS_DRAW_SIDE * 2];
 
 
 uint8_t ss_layout[SS_DIM * SS_DIM]; //SS_DIM x SS_DIM (128x128)
@@ -402,34 +404,38 @@ void SS_ShowLayout(uint8_t sprite_i)
 	int16_t sin, cos;
 	CalcSine(ss_angle.f.u & 0xFC, &sin, &cos); //Remove this AND for smooth rotation
 	
-	int16_t d2 = -((uint16_t)scrpos_x.f.u % 24) - 180;
-	int16_t d3 = -((uint16_t)scrpos_y.f.u % 24) - 180;
-	int16_t d4 = sin * 24;
-	int16_t d5 = cos * 24;
+	// Rotate around the player in layout coordinates, matching the block
+	// offsets used for collision in SpecialSonic.c.
+	int center_x = scrpos_x.f.u + SCREEN_WIDTH / 2 + 20;
+	int center_y = scrpos_y.f.u + SCREEN_HEIGHT / 2 + 20 + 2 * SS_BLOCKSIZE;
+	int first_col = center_x / SS_BLOCKSIZE - SS_DRAW_SIDE / 2;
+	int first_row = center_y / SS_BLOCKSIZE - SS_DRAW_SIDE / 2;
+	int16_t d2 = first_col * SS_BLOCKSIZE - center_x;
+	int16_t d3 = first_row * SS_BLOCKSIZE - center_y;
+	int16_t d4 = sin * SS_BLOCKSIZE;
+	int16_t d5 = cos * SS_BLOCKSIZE;
 	
 	int16_t *to = ss_drawtable;
-	for (int i = 0; i < 16; i++)
+	for (int i = 0; i < SS_DRAW_SIDE; i++)
 	{
 		int32_t d2b = (d2 * cos) + (d3 * -sin);
 		int32_t d1b = (d2 * sin) + (d3 * cos);
-		for (int j = 0; j < 16; j++)
+		for (int j = 0; j < SS_DRAW_SIDE; j++)
 		{
 			*to++ = d2b >> 8;
 			*to++ = d1b >> 8;
 			d2b += d5;
 			d1b += d4;
 		}
-		d3 += 24;
+		d3 += SS_BLOCKSIZE;
 	}
 	
-	int first_col = scrpos_x.f.u / SS_BLOCKSIZE;
-	int first_row = scrpos_y.f.u / SS_BLOCKSIZE;
 	const int16_t *pos = ss_drawtable;
 	uint16_t *sprite = &sprite_buffer[sprite_i][0];
 	
-	for (int i = 0; i < 16; i++)
+	for (int i = 0; i < SS_DRAW_SIDE; i++)
 	{
-		for (int j = 0; j < 16; j++, pos += 2)
+		for (int j = 0; j < SS_DRAW_SIDE; j++, pos += 2)
 		{
 			//Draw block
 			int row = first_row + i, col = first_col + j;
